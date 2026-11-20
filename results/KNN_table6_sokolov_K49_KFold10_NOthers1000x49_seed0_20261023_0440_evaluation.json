@@ -1,0 +1,78 @@
+{
+  "P": {
+    "features": [
+      "HorWind2h",
+      "Hum2h",
+      "DirWind2h",
+      "Rain2h",
+      "MF"
+    ],
+    "TOE": {
+      "low": 0.1469,
+      "mean": 0.1617,
+      "median": 0.1576,
+      "high": 0.1955
+    },
+    "TCE": {
+      "low": 0.1516,
+      "mean": 0.1652,
+      "median": 0.1643,
+      "high": 0.1826
+    },
+    "kappa": {
+      "low": 0.71,
+      "mean": 0.7308,
+      "median": 0.7316,
+      "high": 0.7475
+    }
+  },
+  "O": {
+    "features": [
+      "HorWind2h",
+      "Hum2h",
+      "DirWind2h"
+    ],
+    "TOE": {
+      "low": 0.1484,
+      "mean": 0.158,
+      "median": 0.1574,
+      "high": 0.1686
+    },
+    "TCE": {
+      "low": 0.1501,
+      "mean": 0.1628,
+      "median": 0.1615,
+      "high": 0.1763
+    },
+    "kappa": {
+      "low": 0.7168,
+      "mean": 0.7335,
+      "median": 0.7347,
+      "high": 0.7492
+    }
+  },
+  "first two": {
+    "features": [
+      "HorWind2h",
+      "Hum2h"
+    ],
+    "TOE": {
+      "low": 0.2212,
+      "mean": 0.2346,
+      "median": 0.2338,
+      "high": 0.2536
+    },
+    "TCE": {
+      "low": 0.2268,
+      "mean": 0.2427,
+      "median": 0.2415,
+      "high": 0.2618
+    },
+    "kappa": {
+      "low": 0.5365,
+      "mean": 0.5642,
+      "median": 0.564,
+      "high": 0.5884
+    }
+  }
+}
