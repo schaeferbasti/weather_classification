@@ -9,6 +9,12 @@ Last updated: 2026-12-04
 
 ## Current status (2026-12-04)
 
+- **Phase-2 result** (`results/phase2/20261204_1200/`, full download, linear/KNN/LightGBM, no selection, run by the
+  user 12:00): **no block adds more than ~1 TOE point** for breeze or HWE; most intervals include 0. Few "helps"
+  (LightGBM breeze transition/heating/stability ~-0.6..-0.9; HWE vorticity ~-0.2) are not consistent across models;
+  66 comparisons -> ~3 expected by chance. Fog: moisture aloft (q925) makes it WORSE in all 3 models (+2..+4).
+  Fog gap to the station (13-16 % vs 16-25 %) is not closed. Git: squashed into `main` (`1cc9ea9`, `20298ba`),
+  branches `cerra-phase1-pipeline` and `phase0-sokolov-knn-port` deleted; no Claude co-author in commits.
 - **Phase-2 download running** (user), files land directly in `data/phase2/` (now the default `DEFAULT_PHASE2_DIR`).
   At 12:00: accum 48/48, pl2 an/fc1 complete, fc2 11/16, **skt_an 0/16** (probably last; if the request fails,
   skin temperature as analysis may not exist -> dT_sk / T2mL_TskS would need another source).
