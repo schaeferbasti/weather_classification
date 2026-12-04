@@ -146,6 +146,10 @@ python -m src.phase2.build_dataset --phase0-data-dir ... --without-phase2-downlo
 # 3. experiment -> results/phase2/<timestamp>/
 python -m src.phase2.run_experiment                                   # linear, KNN, LightGBM; all available blocks
 python -m src.phase2.run_experiment --dataset data/phase2/cerra_dataset_phase1_fields/dataset.parquet
+python -m src.phase2.run_experiment --models kumo --out-dir results/phase2/<date>_kumo   # Kumo, several hours
+
+# 4. overview figure: sun, station, CERRA Phase 1 and Phase 2 for every classifier -> results/phase2/overview_all_models.png
+python -m src.phase2.plot_overview --phase2-runs results/phase2/20261204_1200 results/phase2/<date>_kumo
 ```
 
 New columns (`src/phase2/predictors.py`, formulas in `src/phase2/physics.py`):

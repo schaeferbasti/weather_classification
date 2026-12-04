@@ -9,6 +9,11 @@ Last updated: 2026-12-04
 
 ## Current status (2026-12-04)
 
+- **Overview figure** `results/phase2/overview_all_models.png` (+ `.csv`), script `src/phase2/plot_overview.py`
+  (reads reference_with_kumo.csv + Phase-2 summary.csv, `all` set; nothing recomputed). Kumo Phase 2 NOT run:
+  started locally, stopped on request, **the user runs it on the cluster**:
+  `python -m src.phase2.run_experiment --models kumo --out-dir results/phase2/<date>_kumo`; then redraw with
+  `--phase2-runs results/phase2/20261204_1200 results/phase2/<date>_kumo`.
 - **Phase-2 result** (`results/phase2/20261204_1200/`, full download, linear/KNN/LightGBM, no selection, run by the
   user 12:00): **no block adds more than ~1 TOE point** for breeze or HWE; most intervals include 0. Few "helps"
   (LightGBM breeze transition/heating/stability ~-0.6..-0.9; HWE vorticity ~-0.2) are not consistent across models;
