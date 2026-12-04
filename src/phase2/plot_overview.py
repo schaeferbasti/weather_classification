@@ -1,0 +1,117 @@
+"""Overview figure: Phase-1 and Phase-2 CERRA against sun only and the weather station, for every classifier.
+
+One panel per event, one line per classifier; every line compares inputs within ONE classifier only.
+Nothing is recomputed, the numbers come from existing tables:
+
+* sun, station and Phase-1 CERRA: ``reference.csv`` of ``src.phase1.run_station_benchmark --cerra-run``
+  (several files are combined, e.g. one with Kumo);
+* Phase-2 CERRA: the ``all`` set (Phase-1 set + all new predictor blocks) from ``summary.csv`` of one or more
+  ``src.phase2.run_experiment`` folders (e.g. a separate Kumo run). A classifier without a Phase-2 run gets
+  "Phase 2: not run".
+
+All numbers are TOE on the same 10608 hours, every hour counted once. Phase 1 uses in-fold forward selection,
+Phase 2 uses all predictors of the set (no selection, see src/phase2/run_experiment.py).
+
+    python -m src.phase2.plot_overview \\
+        --references results/phase1/20261130_1115/reference_with_kumo.csv \\
+        --phase2-runs results/phase2/20261204_1200 [results/phase2/<kumo run>]
+
+Output: ``results/phase2/overview_all_models.png`` (or ``--out``).
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from src.common.paths import results_dir
+from src.phase1.run_station_benchmark import EVENT_TITLES, MODEL_TITLES
+
+STYLE = {  # label, color, marker
+    "sun": ("Sun only (baseline)", "#eb6834", "o"),
+    "station": ("Weather station (benchmark)", "#2a78d6", "s"),
+    "cerra": ("CERRA Phase 1 (rapid set)", "#1baf7a", "D"),
+    "cerra_p2": ("CERRA Phase 2 (+ all new blocks)", "#7a4fc4", "^"),
+}
+
+
+def load_table(references: list[Path], phase2_runs: list[Path]) -> pd.DataFrame:
+    """event, model, input, TOE (%) for sun / station / cerra / cerra_p2."""
+    ref = pd.concat([pd.read_csv(f) for f in references]).drop_duplicates(["event", "model", "input"], keep="last")
+    parts = [ref[["event", "model", "input", "n_hours", "TOE"]]]
+    for run in phase2_runs:
+        s = pd.read_csv(run / "summary.csv")
+        s = s[s["set"] == "all"].assign(input="cerra_p2")
+        parts.append(s[["event", "model", "input", "n_hours", "TOE"]])
+    table = pd.concat(parts).drop_duplicates(["event", "model", "input"], keep="last")
+    if table["n_hours"].nunique() != 1:
+        raise ValueError(f"Results on different hours: {sorted(table['n_hours'].unique())}")
+    return table.assign(TOE=100 * table["TOE"])
+
+
+def _draw_row(ax, y: float, toe: pd.Series, legend: bool):
+    low, high = sorted([toe["sun"], toe["station"]])
+    ax.plot([low, high], [y, y], color="#e1e0d9", lw=12, solid_capstyle="butt", zorder=1)
+    for name, (label, color, marker) in STYLE.items():
+        if name in toe:
+            ax.plot(toe[name], y, marker, color=color, ms=13, mec="#fcfcfb", zorder=3 if name.startswith("cerra") else 2,
+                    label=label if legend else None)
+    for name in ("sun", "station"):  # reference values above the bar, written outwards if close
+        other = toe["station" if name == "sun" else "sun"]
+        align = "center" if abs(toe[name] - other) >= 4 else ("right" if toe[name] < other else "left")
+        ax.text(toe[name], y - 0.3, f"{toe[name]:.0f} %", ha=align, va="center", fontsize=10, color="#52514e")
+    p2 = f"{toe['cerra_p2']:.0f} %" if "cerra_p2" in toe else "not run"
+    ax.text(1.01, y, f"P1 {toe['cerra']:.0f} %   P2 {p2}", transform=ax.get_yaxis_transform(), va="center",
+            fontsize=11)
+
+
+def plot_overview(table: pd.DataFrame):
+    events = [e for e in EVENT_TITLES if e in set(table["event"])]
+    models = [m for m in MODEL_TITLES if m in set(table["model"])]
+    fig, axes = plt.subplots(len(events), 1, figsize=(12, 1.4 + len(events) * (0.6 + 0.85 * len(models))),
+                             sharex=True, layout="constrained", squeeze=False)
+    for ax, event in zip(axes[:, 0], events):
+        for j, model in enumerate(models):
+            rows = table[(table["event"] == event) & (table["model"] == model)].set_index("input")["TOE"]
+            _draw_row(ax, j, rows, legend=ax is axes[0, 0] and j == 0)
+        ax.set_yticks(range(len(models)), [MODEL_TITLES[m] for m in models], fontsize=12)
+        ax.set_ylim(len(models) - 0.5, -0.7)
+        ax.set_title(EVENT_TITLES[event], loc="left", fontsize=13, fontweight="bold")
+        ax.text(1.01, 1.0, "CERRA", transform=ax.transAxes, va="bottom", fontsize=11, fontweight="bold")
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0, 0].set_xlim(0, max(50.0, table["TOE"].max() + 5))
+    axes[-1, 0].set_xlabel("error (TOE, %), lower is better", fontsize=12)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False, fontsize=12)
+    fig.suptitle("CERRA Phase 1 and Phase 2 against sun only and the weather station\n"
+                 "same hours, each line one classifier; Phase 1 with predictor selection, Phase 2 all predictors",
+                 x=0.01, ha="left", fontsize=13, fontweight="bold")
+    return fig
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--references", type=Path, nargs="+",
+                   default=[results_dir(1) / "20261130_1115" / "reference_with_kumo.csv"])
+    p.add_argument("--phase2-runs", type=Path, nargs="+", default=[results_dir(2) / "20261204_1200"])
+    p.add_argument("--out", type=Path, default=results_dir(2) / "overview_all_models.png")
+    a = p.parse_args()
+    table = load_table(a.references, a.phase2_runs)
+    fig = plot_overview(table)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(a.out, dpi=110)
+    plt.close(fig)
+    table.pivot_table(index=["event", "model"], columns="input", values="TOE").round(1) \
+        .to_csv(a.out.with_suffix(".csv"))
+    print(table.pivot_table(index=["event", "model"], columns="input", values="TOE")
+          .reindex(columns=list(STYLE)).round(1).to_string())
+    print(f"\nWritten to {a.out}")
+
+
+if __name__ == "__main__":
+    main()
