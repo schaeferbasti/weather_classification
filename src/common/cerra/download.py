@@ -5,7 +5,7 @@ Needs a CDS account, the CERRA licence accepted once, and ``~/.cdsapirc``
 
     python -m src.common.cerra.download                  # full period
     python -m src.common.cerra.download --start 2013-10-01 --end 2013-10-02   # quick test
-    python -m src.common.cerra.download --phase 2        # Phase-2 fields -> <Data>/cerra_phase2
+    python -m src.common.cerra.download --phase 2        # Phase-2 fields -> data/phase2
 
 Hourly series are assembled later (Planning.md Appendix C.1):
 
@@ -219,7 +219,7 @@ def main():
     p.add_argument("--phase", type=int, choices=sorted(PHASES), default=1,
                    help="1 = rapid fields (default), 2 = Phase-2 fields (skin temperature, accumulations, 850 hPa)")
     p.add_argument("--local-dir", type=Path, default=None,
-                   help="cropped output files (default <Data>/cerra_rapid, or <Data>/cerra_phase2 with --phase 2)")
+                   help="cropped output files (default data/phase1/cerra_rapid, or data/phase2 with --phase 2)")
     p.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR, help="temporary full-Europe files")
     p.add_argument("--start", default=DOWNLOAD_START)
     p.add_argument("--end", default=DOWNLOAD_END)

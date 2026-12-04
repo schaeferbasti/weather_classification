@@ -134,7 +134,7 @@ Implements Planning Section 6.1–6.3 with Appendices C–E and G.1: new predict
 **one block at a time**, so that the skill of each block can be seen on its own.
 
 ```bash
-# 1. Phase-2 fields (112 requests -> <Data>/cerra_phase2; only after the Phase-1 download, never in parallel)
+# 1. Phase-2 fields (112 requests -> data/phase2/; only after the Phase-1 download, never in parallel)
 python -m src.common.cerra.download --phase 2
 
 # 2. dataset = Phase-1 columns (same values) + new columns -> data/phase2/cerra_dataset/

@@ -14,7 +14,7 @@ from src.common.paths import REPO_ROOT
 # ---------------------------------------------------------------------------
 DEFAULT_DATA_DIR = Path.home() / "Documents" / "1. Studium" / "PhD" / "Data"
 DEFAULT_LOCAL_DIR = REPO_ROOT / "data" / "phase1" / "cerra_rapid"  # cropped Phase-1 files (~0.5 GB, not in git)
-DEFAULT_PHASE2_DIR = REPO_ROOT / "data" / "phase2" / "cerra_phase2"  # cropped Phase-2 files (not in git)
+DEFAULT_PHASE2_DIR = REPO_ROOT / "data" / "phase2"  # cropped Phase-2 files (not in git)
 DEFAULT_RAW_DIR = DEFAULT_DATA_DIR / "cerra_raw"  # full-Europe downloads, deleted after cropping by default
 DEFAULT_LABEL_FILE = DEFAULT_DATA_DIR / "matrice_cluster_usa_AS_PlusFronts.xlsx"
 

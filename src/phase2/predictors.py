@@ -140,8 +140,10 @@ def from_phase2_fields(base: pd.DataFrame, data: dict, phase2: dict, selections:
     rain = hourly_amount("tp", selections["station_land"])
     f["R6h"] = ph.trailing_sum(rain, 6).reindex(f.index)
     if verbose:
-        negative = int((rain < -1e-6).sum())
-        print(f"Precipitation increments < 0 (time-handling check, Appendix C.2): {negative}")
+        # GRIB packing gives increments of about -5e-4 mm; a time-handling error gives whole millimetres
+        negative = int((rain < -0.01).sum())
+        print(f"Precipitation increments < -0.01 mm (time-handling check, Appendix C.2): {negative} "
+              f"(smallest {rain.min():.1e} mm)")
         print(f"Net solar energy < 0 at x_L: {int((solar < -1e-3).sum())} hours")
 
     # skin temperature contrasts (F.1, Table 3): pure land / sea cells only

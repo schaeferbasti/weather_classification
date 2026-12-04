@@ -3,11 +3,27 @@
 Notes for the next session: where the project stands, what was done, what is open.
 **Update this file at the end of every session** (newest status at the top of "Current status").
 
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 
 ---
 
-## Current status (2026-11-30)
+## Current status (2026-12-04)
+
+- **Phase-2 download running** (user), files land directly in `data/phase2/` (now the default `DEFAULT_PHASE2_DIR`).
+  At 12:00: accum 48/48, pl2 an/fc1 complete, fc2 11/16, **skt_an 0/16** (probably last; if the request fails,
+  skin temperature as analysis may not exist -> dT_sk / T2mL_TskS would need another source).
+- Real files match the code: short names ssr/str/tp/skt (accum, J m-2 / kg m-2), t/u/v/r, dimension
+  `pressure_level` [925, 850], u/v flag 1. One-month probe (Oct 2013, scratchpad `probe_phase2_real.py`):
+  no negative solar increments, net solar 0 at night, noon peak 218 W/m2, r = 0.83 with station SolarRad;
+  rain 140 mm vs station 99; LTS850 mean 6.5 K; q925 3-11 g/kg; zeta850 sd 5e-5/s; T925 of pl2 = Phase-1 pl925.
+  12 rain increments of about -5e-4 mm (GRIB packing) -> build check now counts only < -0.01 mm.
+- Group A built on real data -> `data/phase2/cerra_dataset_phase1_fields/` (8 s, no missing values, Phase-1
+  columns identical). Extremes checked: dUn10_1h 18 m/s = cold front 4 Nov 2013 09 UTC; Vg 50 m/s = storm 24 Dec 2013.
+- **When the download is complete:** `python -m src.phase2.build_dataset --phase0-data-dir
+  ~/Downloads/Physics/Data/EventsFromLocalMeteo_2020`, then `python -m src.phase2.run_experiment` (linear, KNN,
+  LightGBM; ~10 min), optionally `--models kumo` (~22 sets x 20 resamples, several hours).
+
+## Status (2026-11-30)
 
 - **Phase-1 download COMPLETE** (done on the cluster). 193 files (480 MB) copied from `~/Downloads/cerra/` to
   `data/phase1/cerra_rapid/` (checksums identical; `*.nc` under `data/` is git-ignored). New defaults in
