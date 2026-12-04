@@ -1,0 +1,1195 @@
+Phase-2 experiment, 2026-12-04 12:00
+Settings: {'dataset': PosixPath('/Users/schaefer.bastian/Programming/ULCO/weather_classification/data/phase2/cerra_dataset/dataset.parquet'), 'events': ['breeze', 'fog', 'hwe'], 'models': ['linear', 'knn', 'lightgbm'], 'blocks': None, 'label': 'tolerant', 'n_resamples': 20, 'others_ratio': 1.0, 'fs': 'none', 'threshold': 0.5, 'knn_k': 15, 'n_boot': 2000, 'seed': 0, 'out_dir': None}
+
+10608 hours, 2013-07-01 00:00:00 .. 2014-09-15 23:00:00
+
+=== breeze: 326 event hours; sets ['base', '+transition', '+pressure', '+convergence', '+heating', '+stability', '+skin', 'all']
+
+--- breeze / linear / base: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.112 (single resamples 0.107 .. 0.120), kappa 0.260 (2 s)
+                         pred. other       pred. event
+    true other         8919 ( 86.7 %)     1363 ( 13.3 %)
+    true event           30 (  9.2 %)      296 ( 90.8 %)
+
+--- breeze / linear / +transition: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.112 (single resamples 0.107 .. 0.120), kappa 0.257 (3 s)
+                         pred. other       pred. event
+    true other         8892 ( 86.5 %)     1390 ( 13.5 %)
+    true event           29 (  8.9 %)      297 ( 91.1 %)
+    added value: -0.0 points [-1.0, +0.9] (442 days)
+
+--- breeze / linear / +pressure: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'gradn_p']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.114 (single resamples 0.108 .. 0.121), kappa 0.259 (3 s)
+                         pred. other       pred. event
+    true other         8914 ( 86.7 %)     1368 ( 13.3 %)
+    true event           31 (  9.5 %)      295 ( 90.5 %)
+    added value: +0.2 points [-0.0, +0.5] (442 days)
+
+--- breeze / linear / +convergence: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'conv10']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.115 (single resamples 0.107 .. 0.120), kappa 0.258 (2 s)
+                         pred. other       pred. event
+    true other         8917 ( 86.7 %)     1365 ( 13.3 %)
+    true event           32 (  9.8 %)      294 ( 90.2 %)
+    added value: +0.3 points [-0.0, +1.1] (442 days)
+
+--- breeze / linear / +heating: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'H_SW']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.114 (single resamples 0.107 .. 0.122), kappa 0.255 (2 s)
+                         pred. other       pred. event
+    true other         8886 ( 86.4 %)     1396 ( 13.6 %)
+    true event           30 (  9.2 %)      296 ( 90.8 %)
+    added value: +0.2 points [-0.9, +1.2] (442 days)
+
+--- breeze / linear / +stability: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'LTS850']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.114 (single resamples 0.109 .. 0.124), kappa 0.259 (2 s)
+                         pred. other       pred. event
+    true other         8920 ( 86.8 %)     1362 ( 13.2 %)
+    true event           31 (  9.5 %)      295 ( 90.5 %)
+    added value: +0.1 points [-1.0, +1.6] (442 days)
+
+--- breeze / linear / +skin: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.110 (single resamples 0.107 .. 0.121), kappa 0.261 (2 s)
+                         pred. other       pred. event
+    true other         8912 ( 86.7 %)     1370 ( 13.3 %)
+    true event           28 (  8.6 %)      298 ( 91.4 %)
+    added value: -0.3 points [-1.0, +0.4] (442 days)
+
+--- breeze / linear / all: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h', 'gradn_p', 'conv10', 'H_SW', 'LTS850', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.118 (single resamples 0.111 .. 0.130), kappa 0.254 (4 s)
+                         pred. other       pred. event
+    true other         8898 ( 86.5 %)     1384 ( 13.5 %)
+    true event           33 ( 10.1 %)      293 ( 89.9 %)
+    added value: +0.6 points [-0.9, +2.3] (442 days)
+
+--- breeze / knn / base: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.120 (single resamples 0.111 .. 0.124), kappa 0.209 (4 s)
+                         pred. other       pred. event
+    true other         8484 ( 82.5 %)     1798 ( 17.5 %)
+    true event           21 (  6.4 %)      305 ( 93.6 %)
+
+--- breeze / knn / +transition: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.124 (single resamples 0.111 .. 0.133), kappa 0.202 (5 s)
+                         pred. other       pred. event
+    true other         8429 ( 82.0 %)     1853 ( 18.0 %)
+    true event           22 (  6.7 %)      304 ( 93.3 %)
+    added value: +0.4 points [-0.2, +1.1] (442 days)
+
+--- breeze / knn / +pressure: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'gradn_p']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.119 (single resamples 0.113 .. 0.125), kappa 0.205 (4 s)
+                         pred. other       pred. event
+    true other         8437 ( 82.1 %)     1845 ( 17.9 %)
+    true event           19 (  5.8 %)      307 ( 94.2 %)
+    added value: -0.1 points [-0.6, +0.4] (442 days)
+
+--- breeze / knn / +convergence: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'conv10']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.116 (single resamples 0.112 .. 0.123), kappa 0.209 (4 s)
+                         pred. other       pred. event
+    true other         8464 ( 82.3 %)     1818 ( 17.7 %)
+    true event           18 (  5.5 %)      308 ( 94.5 %)
+    added value: -0.4 points [-1.0, +0.1] (442 days)
+
+--- breeze / knn / +heating: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'H_SW']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.120 (single resamples 0.115 .. 0.126), kappa 0.203 (4 s)
+                         pred. other       pred. event
+    true other         8414 ( 81.8 %)     1868 ( 18.2 %)
+    true event           19 (  5.8 %)      307 ( 94.2 %)
+    added value: +0.0 points [-0.8, +0.8] (442 days)
+
+--- breeze / knn / +stability: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'LTS850']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.121 (single resamples 0.118 .. 0.126), kappa 0.204 (4 s)
+                         pred. other       pred. event
+    true other         8433 ( 82.0 %)     1849 ( 18.0 %)
+    true event           20 (  6.1 %)      306 ( 93.9 %)
+    added value: +0.1 points [-0.5, +0.6] (442 days)
+
+--- breeze / knn / +skin: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.121 (single resamples 0.114 .. 0.126), kappa 0.209 (4 s)
+                         pred. other       pred. event
+    true other         8488 ( 82.6 %)     1794 ( 17.4 %)
+    true event           22 (  6.7 %)      304 ( 93.3 %)
+    added value: +0.1 points [-0.4, +0.7] (442 days)
+
+--- breeze / knn / all: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h', 'gradn_p', 'conv10', 'H_SW', 'LTS850', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'Un10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'Un10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.122 (single resamples 0.117 .. 0.131), kappa 0.193 (7 s)
+                         pred. other       pred. event
+    true other         8300 ( 80.7 %)     1982 ( 19.3 %)
+    true event           17 (  5.2 %)      309 ( 94.8 %)
+    added value: +0.3 points [-1.0, +1.4] (442 days)
+
+--- breeze / lightgbm / base: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.100 (single resamples 0.101 .. 0.122), kappa 0.300 (26 s)
+                         pred. other       pred. event
+    true other         9131 ( 88.8 %)     1151 ( 11.2 %)
+    true event           29 (  8.9 %)      297 ( 91.1 %)
+
+--- breeze / lightgbm / +transition: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.094 (single resamples 0.095 .. 0.114), kappa 0.305 (34 s)
+                         pred. other       pred. event
+    true other         9136 ( 88.9 %)     1146 ( 11.1 %)
+    true event           25 (  7.7 %)      301 ( 92.3 %)
+    added value: -0.6 points [-1.3, -0.1] (442 days)
+
+--- breeze / lightgbm / +pressure: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'gradn_p']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.101 (single resamples 0.102 .. 0.126), kappa 0.303 (29 s)
+                         pred. other       pred. event
+    true other         9154 ( 89.0 %)     1128 ( 11.0 %)
+    true event           30 (  9.2 %)      296 ( 90.8 %)
+    added value: +0.0 points [-0.2, +0.4] (442 days)
+
+--- breeze / lightgbm / +convergence: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'conv10']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.098 (single resamples 0.102 .. 0.119), kappa 0.304 (29 s)
+                         pred. other       pred. event
+    true other         9146 ( 89.0 %)     1136 ( 11.0 %)
+    true event           28 (  8.6 %)      298 ( 91.4 %)
+    added value: -0.2 points [-0.9, +0.5] (442 days)
+
+--- breeze / lightgbm / +heating: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'H_SW']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.092 (single resamples 0.096 .. 0.116), kappa 0.314 (29 s)
+                         pred. other       pred. event
+    true other         9181 ( 89.3 %)     1101 ( 10.7 %)
+    true event           25 (  7.7 %)      301 ( 92.3 %)
+    added value: -0.9 points [-1.6, -0.1] (442 days)
+
+--- breeze / lightgbm / +stability: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'LTS850']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.095 (single resamples 0.097 .. 0.120), kappa 0.305 (29 s)
+                         pred. other       pred. event
+    true other         9141 ( 88.9 %)     1141 ( 11.1 %)
+    true event           26 (  8.0 %)      300 ( 92.0 %)
+    added value: -0.5 points [-1.1, -0.0] (442 days)
+
+--- breeze / lightgbm / +skin: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.104 (single resamples 0.104 .. 0.127), kappa 0.298 (28 s)
+                         pred. other       pred. event
+    true other         9130 ( 88.8 %)     1152 ( 11.2 %)
+    true event           31 (  9.5 %)      295 ( 90.5 %)
+    added value: +0.3 points [-0.0, +0.8] (442 days)
+
+--- breeze / lightgbm / all: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h', 'gradn_p', 'conv10', 'H_SW', 'LTS850', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'Un10']
+    fold 10: ranking ['dT_LS', 'Un10']
+    TOE 0.097 (single resamples 0.095 .. 0.116), kappa 0.307 (48 s)
+                         pred. other       pred. event
+    true other         9163 ( 89.1 %)     1119 ( 10.9 %)
+    true event           28 (  8.6 %)      298 ( 91.4 %)
+    added value: -0.3 points [-1.1, +0.5] (442 days)
+
+=== fog: 155 event hours; sets ['base', '+history', '+shear', '+cooling', '+rain', '+moisture', '+air-sea', 'all']
+
+--- fog / linear / base: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.234 (single resamples 0.203 .. 0.299), kappa 0.079 (2 s)
+                         pred. other       pred. event
+    true other         8601 ( 82.3 %)     1852 ( 17.7 %)
+    true event           45 ( 29.0 %)      110 ( 71.0 %)
+
+--- fog / linear / +history: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  3: ranking ['V10', 'RH2m_max3h']
+    fold  4: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  5: ranking ['V10_mean3h', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  8: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  9: ranking ['V10_mean3h', 'DTd_min3h']
+    fold 10: ranking ['V10_mean3h', 'LTS925']
+    TOE 0.243 (single resamples 0.210 .. 0.307), kappa 0.076 (3 s)
+                         pred. other       pred. event
+    true other         8604 ( 82.3 %)     1849 ( 17.7 %)
+    true event           48 ( 31.0 %)      107 ( 69.0 %)
+    added value: +1.0 points [-0.1, +2.3] (442 days)
+
+--- fog / linear / +shear: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'dV100_10']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.233 (single resamples 0.189 .. 0.294), kappa 0.088 (2 s)
+                         pred. other       pred. event
+    true other         8812 ( 84.3 %)     1641 ( 15.7 %)
+    true event           48 ( 31.0 %)      107 ( 69.0 %)
+    added value: -0.0 points [-2.6, +4.1] (442 days)
+
+--- fog / linear / +cooling: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'C_LW3h']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.232 (single resamples 0.191 .. 0.297), kappa 0.081 (2 s)
+                         pred. other       pred. event
+    true other         8642 ( 82.7 %)     1811 ( 17.3 %)
+    true event           45 ( 29.0 %)      110 ( 71.0 %)
+    added value: -0.2 points [-1.0, +0.8] (442 days)
+
+--- fog / linear / +rain: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'R6h']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.239 (single resamples 0.216 .. 0.319), kappa 0.079 (2 s)
+                         pred. other       pred. event
+    true other         8634 ( 82.6 %)     1819 ( 17.4 %)
+    true event           47 ( 30.3 %)      108 ( 69.7 %)
+    added value: +0.5 points [-0.2, +1.5] (442 days)
+
+--- fog / linear / +moisture: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'q925']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.273 (single resamples 0.230 .. 0.351), kappa 0.070 (2 s)
+                         pred. other       pred. event
+    true other         8660 ( 82.8 %)     1793 ( 17.2 %)
+    true event           58 ( 37.4 %)       97 ( 62.6 %)
+    added value: +3.9 points [+0.4, +7.8] (442 days)
+
+--- fog / linear / +air-sea: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'T2mL_TskS']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['V10', 'RH2m']
+    fold  4: ranking ['V10', 'LTS925']
+    fold  5: ranking ['V10', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['V10', 'RH2m']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.222 (single resamples 0.176 .. 0.290), kappa 0.090 (2 s)
+                         pred. other       pred. event
+    true other         8772 ( 83.9 %)     1681 ( 16.1 %)
+    true event           44 ( 28.4 %)      111 ( 71.6 %)
+    added value: -1.1 points [-2.9, +1.1] (442 days)
+
+--- fog / linear / all: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h', 'dV100_10', 'C_LW3h', 'R6h', 'q925', 'T2mL_TskS']
+    fold  1: ranking ['V10', 'LTS925']
+    fold  2: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  3: ranking ['V10', 'RH2m_max3h']
+    fold  4: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  5: ranking ['V10_mean3h', 'LTS925']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  8: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  9: ranking ['V10_mean3h', 'DTd_min3h']
+    fold 10: ranking ['V10_mean3h', 'LTS925']
+    TOE 0.260 (single resamples 0.199 .. 0.339), kappa 0.088 (4 s)
+                         pred. other       pred. event
+    true other         8987 ( 86.0 %)     1466 ( 14.0 %)
+    true event           59 ( 38.1 %)       96 ( 61.9 %)
+    added value: +2.7 points [-0.7, +7.8] (442 days)
+
+--- fog / knn / base: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'V10']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.164 (single resamples 0.157 .. 0.191), kappa 0.084 (3 s)
+                         pred. other       pred. event
+    true other         8239 ( 78.8 %)     2214 ( 21.2 %)
+    true event           18 ( 11.6 %)      137 ( 88.4 %)
+
+--- fog / knn / +history: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['V10_mean3h', 'LTS925']
+    fold  3: ranking ['LTS925', 'RH2m_max3h']
+    fold  4: ranking ['V10_mean3h', 'RH2m']
+    fold  5: ranking ['DTd_min3h', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'V10_mean3h']
+    fold  8: ranking ['RH2m_max3h', 'LTS925']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'DTd_min3h']
+    TOE 0.161 (single resamples 0.156 .. 0.188), kappa 0.090 (4 s)
+                         pred. other       pred. event
+    true other         8378 ( 80.1 %)     2075 ( 19.9 %)
+    true event           19 ( 12.3 %)      136 ( 87.7 %)
+    added value: -0.3 points [-1.6, +0.8] (442 days)
+
+--- fog / knn / +shear: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'dV100_10']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'V10']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.150 (single resamples 0.145 .. 0.200), kappa 0.094 (3 s)
+                         pred. other       pred. event
+    true other         8398 ( 80.3 %)     2055 ( 19.7 %)
+    true event           16 ( 10.3 %)      139 ( 89.7 %)
+    added value: -1.4 points [-3.2, +0.8] (442 days)
+
+--- fog / knn / +cooling: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'C_LW3h']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'V10']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.170 (single resamples 0.166 .. 0.202), kappa 0.083 (3 s)
+                         pred. other       pred. event
+    true other         8247 ( 78.9 %)     2206 ( 21.1 %)
+    true event           20 ( 12.9 %)      135 ( 87.1 %)
+    added value: +0.6 points [-0.1, +1.2] (442 days)
+
+--- fog / knn / +rain: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'R6h']
+    fold  1: ranking ['RH2m', 'R6h']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'R6h']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'R6h']
+    fold  9: ranking ['RH2m', 'R6h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.167 (single resamples 0.159 .. 0.186), kappa 0.086 (3 s)
+                         pred. other       pred. event
+    true other         8319 ( 79.6 %)     2134 ( 20.4 %)
+    true event           20 ( 12.9 %)      135 ( 87.1 %)
+    added value: +0.3 points [-0.5, +1.3] (442 days)
+
+--- fog / knn / +moisture: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'q925']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'V10']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.191 (single resamples 0.189 .. 0.281), kappa 0.077 (3 s)
+                         pred. other       pred. event
+    true other         8222 ( 78.7 %)     2231 ( 21.3 %)
+    true event           26 ( 16.8 %)      129 ( 83.2 %)
+    added value: +2.7 points [+0.3, +4.7] (442 days)
+
+--- fog / knn / +air-sea: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'T2mL_TskS']
+    fold  1: ranking ['RH2m', 'V10']
+    fold  2: ranking ['LTS925', 'V10']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'Un10']
+    fold  8: ranking ['RH2m', 'V10']
+    fold  9: ranking ['RH2m', 'dT2m_3h']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.182 (single resamples 0.171 .. 0.209), kappa 0.077 (3 s)
+                         pred. other       pred. event
+    true other         8133 ( 77.8 %)     2320 ( 22.2 %)
+    true event           22 ( 14.2 %)      133 ( 85.8 %)
+    added value: +1.8 points [+0.4, +3.4] (442 days)
+
+--- fog / knn / all: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h', 'dV100_10', 'C_LW3h', 'R6h', 'q925', 'T2mL_TskS']
+    fold  1: ranking ['RH2m', 'R6h']
+    fold  2: ranking ['V10_mean3h', 'LTS925']
+    fold  3: ranking ['LTS925', 'RH2m_max3h']
+    fold  4: ranking ['V10_mean3h', 'RH2m']
+    fold  5: ranking ['DTd_min3h', 'R6h']
+    fold  6: ranking ['V10', 'RH2m']
+    fold  7: ranking ['RH2m', 'V10_mean3h']
+    fold  8: ranking ['RH2m_max3h', 'R6h']
+    fold  9: ranking ['RH2m', 'R6h']
+    fold 10: ranking ['V10', 'DTd_min3h']
+    TOE 0.177 (single resamples 0.160 .. 0.229), kappa 0.093 (6 s)
+                         pred. other       pred. event
+    true other         8568 ( 82.0 %)     1885 ( 18.0 %)
+    true event           27 ( 17.4 %)      128 ( 82.6 %)
+    added value: +1.3 points [-2.3, +6.6] (442 days)
+
+--- fog / lightgbm / base: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.249 (single resamples 0.217 .. 0.315), kappa 0.097 (17 s)
+                         pred. other       pred. event
+    true other         9082 ( 86.9 %)     1371 ( 13.1 %)
+    true event           57 ( 36.8 %)       98 ( 63.2 %)
+
+--- fog / lightgbm / +history: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h']
+    fold  1: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  2: ranking ['DTd_min3h', 'V10']
+    fold  3: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  4: ranking ['DTd_min3h', 'V10_mean3h']
+    fold  5: ranking ['DTd_min3h', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10_mean3h', 'S_sun']
+    fold  9: ranking ['DTd_min3h', 'V10']
+    fold 10: ranking ['V10_mean3h', 'DTd_min3h']
+    TOE 0.248 (single resamples 0.228 .. 0.329), kappa 0.100 (24 s)
+                         pred. other       pred. event
+    true other         9116 ( 87.2 %)     1337 ( 12.8 %)
+    true event           57 ( 36.8 %)       98 ( 63.2 %)
+    added value: -0.2 points [-1.7, +1.4] (442 days)
+
+--- fog / lightgbm / +shear: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'dV100_10']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'dV100_10']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.233 (single resamples 0.204 .. 0.304), kappa 0.108 (20 s)
+                         pred. other       pred. event
+    true other         9154 ( 87.6 %)     1299 ( 12.4 %)
+    true event           53 ( 34.2 %)      102 ( 65.8 %)
+    added value: -1.6 points [-2.9, -0.5] (442 days)
+
+--- fog / lightgbm / +cooling: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'C_LW3h']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.247 (single resamples 0.202 .. 0.313), kappa 0.101 (20 s)
+                         pred. other       pred. event
+    true other         9128 ( 87.3 %)     1325 ( 12.7 %)
+    true event           57 ( 36.8 %)       98 ( 63.2 %)
+    added value: -0.2 points [-1.2, +0.6] (442 days)
+
+--- fog / lightgbm / +rain: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'R6h']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'R6h']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.247 (single resamples 0.229 .. 0.293), kappa 0.102 (19 s)
+                         pred. other       pred. event
+    true other         9143 ( 87.5 %)     1310 ( 12.5 %)
+    true event           57 ( 36.8 %)       98 ( 63.2 %)
+    added value: -0.3 points [-2.0, +1.1] (442 days)
+
+--- fog / lightgbm / +moisture: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'q925']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.271 (single resamples 0.228 .. 0.379), kappa 0.099 (19 s)
+                         pred. other       pred. event
+    true other         9247 ( 88.5 %)     1206 ( 11.5 %)
+    true event           66 ( 42.6 %)       89 ( 57.4 %)
+    added value: +2.1 points [+0.1, +3.7] (442 days)
+
+--- fog / lightgbm / +air-sea: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'T2mL_TskS']
+    fold  1: ranking ['V10', 'RH2m']
+    fold  2: ranking ['V10', 'RH2m']
+    fold  3: ranking ['LTS925', 'RH2m']
+    fold  4: ranking ['RH2m', 'V10']
+    fold  5: ranking ['RH2m', 'V10']
+    fold  6: ranking ['RH2m', 'V10']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10', 'RH2m']
+    fold  9: ranking ['RH2m', 'Un10']
+    fold 10: ranking ['V10', 'RH2m']
+    TOE 0.239 (single resamples 0.213 .. 0.302), kappa 0.102 (19 s)
+                         pred. other       pred. event
+    true other         9102 ( 87.1 %)     1351 ( 12.9 %)
+    true event           54 ( 34.8 %)      101 ( 65.2 %)
+    added value: -1.1 points [-2.8, +0.3] (442 days)
+
+--- fog / lightgbm / all: ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun', 'RH2m_max3h', 'DTd_min3h', 'V10_mean3h', 'dV100_10', 'C_LW3h', 'R6h', 'q925', 'T2mL_TskS']
+    fold  1: ranking ['V10_mean3h', 'DTd_min3h']
+    fold  2: ranking ['DTd_min3h', 'V10']
+    fold  3: ranking ['V10_mean3h', 'RH2m_max3h']
+    fold  4: ranking ['DTd_min3h', 'V10_mean3h']
+    fold  5: ranking ['DTd_min3h', 'V10']
+    fold  6: ranking ['RH2m', 'R6h']
+    fold  7: ranking ['V10', 'RH2m']
+    fold  8: ranking ['V10_mean3h', 'S_sun']
+    fold  9: ranking ['DTd_min3h', 'V10']
+    fold 10: ranking ['V10_mean3h', 'DTd_min3h']
+    TOE 0.244 (single resamples 0.218 .. 0.353), kappa 0.123 (36 s)
+                         pred. other       pred. event
+    true other         9402 ( 89.9 %)     1051 ( 10.1 %)
+    true event           60 ( 38.7 %)       95 ( 61.3 %)
+    added value: -0.6 points [-2.4, +1.8] (442 days)
+
+=== hwe: 54 event hours; sets ['base', '+persistence', '+mixing', '+synoptic', '+vorticity', 'all']
+
+--- hwe / linear / base: ['V10', 'G10', 'V100', 'V925', 'dp_3h']
+    fold  1: ranking ['G10', 'dp_3h']
+    fold  2: ranking ['G10', 'V100']
+    fold  3: ranking ['G10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['G10', 'V10']
+    fold  8: ranking ['G10', 'V100']
+    fold  9: ranking ['G10', 'V10']
+    fold 10: ranking ['G10', 'V100']
+    TOE 0.033 (single resamples 0.030 .. 0.036), kappa 0.165 (1 s)
+                         pred. other       pred. event
+    true other        10048 ( 95.2 %)      506 (  4.8 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+
+--- hwe / linear / +persistence: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h']
+    fold  1: ranking ['G10', 'G10_max3h']
+    fold  2: ranking ['G10', 'G10_max3h']
+    fold  3: ranking ['G10', 'G10_max3h']
+    fold  4: ranking ['G10_max3h', 'dp_3h']
+    fold  5: ranking ['G10', 'G10_max3h']
+    fold  6: ranking ['G10', 'G10_max3h']
+    fold  7: ranking ['G10', 'G10_max3h']
+    fold  8: ranking ['G10', 'G10_max3h']
+    fold  9: ranking ['G10', 'G10_max3h']
+    fold 10: ranking ['G10', 'G10_max3h']
+    TOE 0.033 (single resamples 0.029 .. 0.036), kappa 0.164 (2 s)
+                         pred. other       pred. event
+    true other        10044 ( 95.2 %)      510 (  4.8 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.0 points [-0.1, +0.1] (442 days)
+
+--- hwe / linear / +mixing: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dV925_10', 'LTS925']
+    fold  1: ranking ['G10', 'LTS925']
+    fold  2: ranking ['G10', 'V100']
+    fold  3: ranking ['G10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['G10', 'LTS925']
+    fold  8: ranking ['G10', 'V100']
+    fold  9: ranking ['G10', 'LTS925']
+    fold 10: ranking ['G10', 'LTS925']
+    TOE 0.034 (single resamples 0.031 .. 0.038), kappa 0.162 (2 s)
+                         pred. other       pred. event
+    true other        10037 ( 95.1 %)      517 (  4.9 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.1 points [-0.0, +0.1] (442 days)
+
+--- hwe / linear / +synoptic: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'gradp_syn', 'Vg']
+    fold  1: ranking ['G10', 'dp_3h']
+    fold  2: ranking ['G10', 'V100']
+    fold  3: ranking ['G10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['G10', 'V10']
+    fold  8: ranking ['G10', 'V100']
+    fold  9: ranking ['G10', 'V10']
+    fold 10: ranking ['G10', 'V100']
+    TOE 0.033 (single resamples 0.030 .. 0.036), kappa 0.165 (2 s)
+                         pred. other       pred. event
+    true other        10048 ( 95.2 %)      506 (  4.8 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.0 points [-0.1, +0.1] (442 days)
+
+--- hwe / linear / +vorticity: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'zeta850']
+    fold  1: ranking ['G10', 'zeta850']
+    fold  2: ranking ['G10', 'zeta850']
+    fold  3: ranking ['G10', 'V100']
+    fold  4: ranking ['G10', 'zeta850']
+    fold  5: ranking ['G10', 'zeta850']
+    fold  6: ranking ['G10', 'zeta850']
+    fold  7: ranking ['G10', 'zeta850']
+    fold  8: ranking ['G10', 'zeta850']
+    fold  9: ranking ['G10', 'zeta850']
+    fold 10: ranking ['G10', 'zeta850']
+    TOE 0.031 (single resamples 0.025 .. 0.034), kappa 0.180 (2 s)
+                         pred. other       pred. event
+    true other        10097 ( 95.7 %)      457 (  4.3 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: -0.2 points [-0.4, -0.1] (442 days)
+
+--- hwe / linear / all: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h', 'dV925_10', 'LTS925', 'gradp_syn', 'Vg', 'zeta850']
+    fold  1: ranking ['G10', 'zeta850']
+    fold  2: ranking ['G10', 'G10_max3h']
+    fold  3: ranking ['G10', 'G10_max3h']
+    fold  4: ranking ['G10_max3h', 'zeta850']
+    fold  5: ranking ['G10', 'zeta850']
+    fold  6: ranking ['G10', 'zeta850']
+    fold  7: ranking ['G10', 'G10_max3h']
+    fold  8: ranking ['G10', 'zeta850']
+    fold  9: ranking ['G10', 'G10_max3h']
+    fold 10: ranking ['G10', 'zeta850']
+    TOE 0.029 (single resamples 0.023 .. 0.066), kappa 0.198 (3 s)
+                         pred. other       pred. event
+    true other        10144 ( 96.1 %)      410 (  3.9 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: -0.5 points [-0.7, -0.3] (442 days)
+
+--- hwe / knn / base: ['V10', 'G10', 'V100', 'V925', 'dp_3h']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['V100', 'dp_3h']
+    TOE 0.032 (single resamples 0.029 .. 0.034), kappa 0.174 (2 s)
+                         pred. other       pred. event
+    true other        10078 ( 95.5 %)      476 (  4.5 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+
+--- hwe / knn / +persistence: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10_max3h', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['G10_max3h', 'dp_3h']
+    TOE 0.034 (single resamples 0.031 .. 0.036), kappa 0.162 (3 s)
+                         pred. other       pred. event
+    true other        10035 ( 95.1 %)      519 (  4.9 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.2 points [+0.1, +0.3] (442 days)
+
+--- hwe / knn / +mixing: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dV925_10', 'LTS925']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['V100', 'dp_3h']
+    TOE 0.037 (single resamples 0.034 .. 0.039), kappa 0.147 (2 s)
+                         pred. other       pred. event
+    true other         9975 ( 94.5 %)      579 (  5.5 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.5 points [+0.3, +0.6] (442 days)
+
+--- hwe / knn / +synoptic: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'gradp_syn', 'Vg']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['V100', 'dp_3h']
+    TOE 0.031 (single resamples 0.029 .. 0.050), kappa 0.178 (2 s)
+                         pred. other       pred. event
+    true other        10091 ( 95.6 %)      463 (  4.4 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: -0.1 points [-0.2, +0.1] (442 days)
+
+--- hwe / knn / +vorticity: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'zeta850']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['V100', 'dp_3h']
+    TOE 0.031 (single resamples 0.028 .. 0.033), kappa 0.180 (2 s)
+                         pred. other       pred. event
+    true other        10097 ( 95.7 %)      457 (  4.3 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: -0.1 points [-0.2, -0.0] (442 days)
+
+--- hwe / knn / all: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h', 'dV925_10', 'LTS925', 'gradp_syn', 'Vg', 'zeta850']
+    fold  1: ranking ['V10', 'dp_3h']
+    fold  2: ranking ['V10', 'dp_3h']
+    fold  3: ranking ['V10', 'V100']
+    fold  4: ranking ['G10_max3h', 'dp_3h']
+    fold  5: ranking ['G10', 'dp_3h']
+    fold  6: ranking ['G10', 'V10']
+    fold  7: ranking ['V100', 'dp_3h']
+    fold  8: ranking ['V100', 'dp_3h']
+    fold  9: ranking ['V10', 'dp_3h']
+    fold 10: ranking ['G10_max3h', 'dp_3h']
+    TOE 0.034 (single resamples 0.032 .. 0.070), kappa 0.163 (4 s)
+                         pred. other       pred. event
+    true other        10039 ( 95.1 %)      515 (  4.9 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.2 points [+0.0, +0.3] (442 days)
+
+--- hwe / lightgbm / base: ['V10', 'G10', 'V100', 'V925', 'dp_3h']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10']
+    fold  3: ranking ['V100', 'V925']
+    fold  4: ranking ['G10', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['V100', 'V10']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10']
+    TOE 0.021 (single resamples 0.022 .. 0.070), kappa 0.284 (6 s)
+                         pred. other       pred. event
+    true other        10296 ( 97.6 %)      258 (  2.4 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+
+--- hwe / lightgbm / +persistence: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10_max3h']
+    fold  3: ranking ['G10_max3h', 'G10']
+    fold  4: ranking ['G10_max3h', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['G10_max3h', 'V100']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10_max3h']
+    TOE 0.022 (single resamples 0.021 .. 0.072), kappa 0.273 (9 s)
+                         pred. other       pred. event
+    true other        10281 ( 97.4 %)      273 (  2.6 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.1 points [-0.0, +0.2] (442 days)
+
+--- hwe / lightgbm / +mixing: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dV925_10', 'LTS925']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10']
+    fold  3: ranking ['V100', 'V925']
+    fold  4: ranking ['G10', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['V100', 'LTS925']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10']
+    TOE 0.023 (single resamples 0.025 .. 0.067), kappa 0.265 (8 s)
+                         pred. other       pred. event
+    true other        10270 ( 97.3 %)      284 (  2.7 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.1 points [+0.0, +0.2] (442 days)
+
+--- hwe / lightgbm / +synoptic: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'gradp_syn', 'Vg']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10']
+    fold  3: ranking ['V100', 'Vg']
+    fold  4: ranking ['G10', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['V100', 'V10']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10']
+    TOE 0.022 (single resamples 0.025 .. 0.070), kappa 0.272 (8 s)
+                         pred. other       pred. event
+    true other        10280 ( 97.4 %)      274 (  2.6 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.1 points [+0.0, +0.1] (442 days)
+
+--- hwe / lightgbm / +vorticity: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'zeta850']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10']
+    fold  3: ranking ['V100', 'V925']
+    fold  4: ranking ['G10', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['V100', 'zeta850']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10']
+    TOE 0.031 (single resamples 0.030 .. 0.069), kappa 0.269 (7 s)
+                         pred. other       pred. event
+    true other        10282 ( 97.4 %)      272 (  2.6 %)
+    true event            2 (  3.7 %)       52 ( 96.3 %)
+    added value: +1.0 points [+0.0, +3.9] (442 days)
+
+--- hwe / lightgbm / all: ['V10', 'G10', 'V100', 'V925', 'dp_3h', 'dp_6h', 'G10_max3h', 'V925_mean3h', 'dV925_10', 'LTS925', 'gradp_syn', 'Vg', 'zeta850']
+    fold  1: ranking ['V100', 'G10']
+    fold  2: ranking ['V100', 'G10_max3h']
+    fold  3: ranking ['G10_max3h', 'Vg']
+    fold  4: ranking ['G10_max3h', 'V100']
+    fold  5: ranking ['G10', 'V10']
+    fold  6: ranking ['G10', 'dp_3h']
+    fold  7: ranking ['G10_max3h', 'V100']
+    fold  8: ranking ['V100', 'G10']
+    fold  9: ranking ['V100', 'G10']
+    fold 10: ranking ['V100', 'G10_max3h']
+    TOE 0.022 (single resamples 0.026 .. 0.063), kappa 0.282 (15 s)
+                         pred. other       pred. event
+    true other        10293 ( 97.5 %)      261 (  2.5 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+    added value: +0.0 points [-0.1, +0.1] (442 days)
+
+=== TOE and added value against the Phase-1 set (negative = better)
+
+ event    model          set   TOE   dTOE  dTOE_low  dTOE_high
+breeze   linear         base 0.112    NaN       NaN        NaN
+breeze   linear  +transition 0.112 -0.000    -0.010      0.009
+breeze   linear    +pressure 0.114  0.002    -0.000      0.005
+breeze   linear +convergence 0.115  0.003    -0.000      0.011
+breeze   linear     +heating 0.114  0.002    -0.009      0.012
+breeze   linear   +stability 0.114  0.001    -0.010      0.016
+breeze   linear        +skin 0.110 -0.003    -0.010      0.004
+breeze   linear          all 0.118  0.006    -0.009      0.023
+breeze      knn         base 0.120    NaN       NaN        NaN
+breeze      knn  +transition 0.124  0.004    -0.002      0.011
+breeze      knn    +pressure 0.119 -0.001    -0.006      0.004
+breeze      knn +convergence 0.116 -0.004    -0.010      0.001
+breeze      knn     +heating 0.120  0.000    -0.008      0.008
+breeze      knn   +stability 0.121  0.001    -0.005      0.006
+breeze      knn        +skin 0.121  0.001    -0.004      0.007
+breeze      knn          all 0.122  0.003    -0.010      0.014
+breeze lightgbm         base 0.100    NaN       NaN        NaN
+breeze lightgbm  +transition 0.094 -0.006    -0.013     -0.001
+breeze lightgbm    +pressure 0.101  0.000    -0.002      0.004
+breeze lightgbm +convergence 0.098 -0.002    -0.009      0.005
+breeze lightgbm     +heating 0.092 -0.009    -0.016     -0.001
+breeze lightgbm   +stability 0.095 -0.005    -0.011     -0.000
+breeze lightgbm        +skin 0.104  0.003    -0.000      0.008
+breeze lightgbm          all 0.097 -0.003    -0.011      0.005
+   fog   linear         base 0.234    NaN       NaN        NaN
+   fog   linear     +history 0.243  0.010    -0.001      0.023
+   fog   linear       +shear 0.233 -0.000    -0.026      0.041
+   fog   linear     +cooling 0.232 -0.002    -0.010      0.008
+   fog   linear        +rain 0.239  0.005    -0.002      0.015
+   fog   linear    +moisture 0.273  0.039     0.004      0.078
+   fog   linear     +air-sea 0.222 -0.011    -0.029      0.011
+   fog   linear          all 0.260  0.027    -0.007      0.078
+   fog      knn         base 0.164    NaN       NaN        NaN
+   fog      knn     +history 0.161 -0.003    -0.016      0.008
+   fog      knn       +shear 0.150 -0.014    -0.032      0.008
+   fog      knn     +cooling 0.170  0.006    -0.001      0.012
+   fog      knn        +rain 0.167  0.003    -0.005      0.013
+   fog      knn    +moisture 0.191  0.027     0.003      0.047
+   fog      knn     +air-sea 0.182  0.018     0.004      0.034
+   fog      knn          all 0.177  0.013    -0.023      0.066
+   fog lightgbm         base 0.249    NaN       NaN        NaN
+   fog lightgbm     +history 0.248 -0.002    -0.017      0.014
+   fog lightgbm       +shear 0.233 -0.016    -0.029     -0.005
+   fog lightgbm     +cooling 0.247 -0.002    -0.012      0.006
+   fog lightgbm        +rain 0.247 -0.003    -0.020      0.011
+   fog lightgbm    +moisture 0.271  0.021     0.001      0.037
+   fog lightgbm     +air-sea 0.239 -0.011    -0.028      0.003
+   fog lightgbm          all 0.244 -0.006    -0.024      0.018
+   hwe   linear         base 0.033    NaN       NaN        NaN
+   hwe   linear +persistence 0.033  0.000    -0.001      0.001
+   hwe   linear      +mixing 0.034  0.001    -0.000      0.001
+   hwe   linear    +synoptic 0.033  0.000    -0.001      0.001
+   hwe   linear   +vorticity 0.031 -0.002    -0.004     -0.001
+   hwe   linear          all 0.029 -0.005    -0.007     -0.003
+   hwe      knn         base 0.032    NaN       NaN        NaN
+   hwe      knn +persistence 0.034  0.002     0.001      0.003
+   hwe      knn      +mixing 0.037  0.005     0.003      0.006
+   hwe      knn    +synoptic 0.031 -0.001    -0.002      0.001
+   hwe      knn   +vorticity 0.031 -0.001    -0.002     -0.000
+   hwe      knn          all 0.034  0.002     0.000      0.003
+   hwe lightgbm         base 0.021    NaN       NaN        NaN
+   hwe lightgbm +persistence 0.022  0.001    -0.000      0.002
+   hwe lightgbm      +mixing 0.023  0.001     0.000      0.002
+   hwe lightgbm    +synoptic 0.022  0.001     0.000      0.001
+   hwe lightgbm   +vorticity 0.031  0.010     0.000      0.039
+   hwe lightgbm          all 0.022  0.000    -0.001      0.001
+
+Results in /Users/schaefer.bastian/Programming/ULCO/weather_classification/results/phase2/20261204_1200

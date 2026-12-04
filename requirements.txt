@@ -1,0 +1,19 @@
+# Tested with Python 3.13 (conda env "weather_classification")
+cdsapi==0.7.7
+matplotlib==3.11.2
+netCDF4==1.7.5.1.post1
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.1
+pvlib==0.16.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.18.1
+xarray==2026.9.0
+# Phase-1 classifiers
+lightgbm==4.7.0
+torch==2.15.0
+huggingface_hub==2.4.0
+safetensors==0.8.0
+# NVIDIA Kumo-Tabular (install without its dependencies, pinned like TabArena):
+#   pip install --no-deps "git+https://github.com/NVIDIA/structured-data-models.git@98f61289c7a4e1bce3b33771223ac2e123b63f19"

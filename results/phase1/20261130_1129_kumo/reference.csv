@@ -1,0 +1,10 @@
+event,model,input,n_hours,n_events,TOE,caught,true_alarms
+breeze,kumo,sun,10608,326,0.2537,0.8037,0.0757
+breeze,kumo,station,10608,326,0.1216,0.8773,0.1877
+breeze,kumo,cerra,10608,326,0.1122,0.9018,0.1846
+fog,kumo,sun,10608,155,0.4059,0.6581,0.0203
+fog,kumo,station,10608,155,0.1360,0.8645,0.0858
+fog,kumo,cerra,10608,155,0.3109,0.5548,0.0445
+hwe,kumo,sun,10608,54,0.4543,0.7778,0.0058
+hwe,kumo,station,10608,54,0.0259,0.9815,0.1312
+hwe,kumo,cerra,10608,54,0.0272,0.9815,0.1230

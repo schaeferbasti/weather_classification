@@ -1,0 +1,122 @@
+Phase-1 experiment, 2026-11-30 11:29
+Settings: {'dataset': PosixPath('/Users/schaefer.bastian/Programming/ULCO/weather_classification/data/phase1/cerra_dataset/dataset.parquet'), 'events': ['breeze', 'fog', 'hwe'], 'sets': ['rapid', 'direct'], 'models': ['kumo'], 'label': 'tolerant', 'n_resamples': 20, 'others_ratio': 1.0, 'n_others': None, 'fs': 'forward', 'fs_model': 'linear', 'threshold': 0.5, 'knn_k': 15, 'kumo_size': 'large', 'kumo_estimators': 8, 'no_plots': False, 'seed': 0, 'out_dir': PosixPath('results/phase1/20261130_1129_kumo')}
+
+10608 hours, 2013-07-01 00:00:00 .. 2014-09-15 23:00:00, blocks [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10)]
+
+=== breeze: target y_breeze, 326 event hours (3.07 %)
+
+--- breeze / rapid ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun'] / kumo
+    fold  1: selected ['dT_LS', 'V10', 'dUn10_3h', 'Un10', 'Un925', 'RH2m'] (inner TOE 0.100)
+    fold  2: selected ['dT_LS', 'V10'] (inner TOE 0.113)
+    fold  3: selected ['dT_LS', 'V10', 'Un10', 'Un925', 'RH2m', 'dUn10_3h'] (inner TOE 0.087)
+    fold  4: selected ['dT_LS', 'V10', 'dUn10_3h'] (inner TOE 0.112)
+    fold  5: selected ['dT_LS', 'V10', 'S_sun'] (inner TOE 0.114)
+    fold  6: selected ['dT_LS', 'V10'] (inner TOE 0.113)
+    fold  7: selected ['dT_LS', 'V10', 'C_L'] (inner TOE 0.103)
+    fold  8: selected ['dT_LS', 'V10', 'dUn10_3h'] (inner TOE 0.108)
+    fold  9: selected ['dT_LS', 'V10', 'C_L'] (inner TOE 0.114)
+    fold 10: selected ['dT_LS', 'V10', 'dUn10_3h'] (inner TOE 0.106)
+    TOE 0.112 (single resamples 0.104 .. 0.123), kappa 0.269 (1225 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other         8983 ( 87.4 %)     1299 ( 12.6 %)
+    true event           32 (  9.8 %)      294 ( 90.2 %)
+
+--- breeze / direct ['T2m_L', 'T2m_S', 'V10', 'u10', 'Un10', 'RH2m', 'C_L', 'u925', 'Un925'] / kumo
+    fold  1: selected ['RH2m', 'V10', 'Un10', 'Un925'] (inner TOE 0.117)
+    fold  2: selected ['RH2m', 'V10', 'Un10', 'Un925', 'C_L'] (inner TOE 0.117)
+    fold  3: selected ['T2m_L', 'T2m_S', 'V10', 'Un10', 'Un925', 'u10'] (inner TOE 0.089)
+    fold  4: selected ['RH2m', 'V10', 'Un10', 'Un925'] (inner TOE 0.129)
+    fold  5: selected ['RH2m', 'V10', 'Un10', 'Un925', 'C_L'] (inner TOE 0.131)
+    fold  6: selected ['RH2m', 'V10', 'Un10', 'Un925'] (inner TOE 0.131)
+    fold  7: selected ['RH2m', 'V10', 'Un10', 'Un925', 'C_L'] (inner TOE 0.116)
+    fold  8: selected ['RH2m', 'V10', 'Un10', 'Un925'] (inner TOE 0.133)
+    fold  9: selected ['RH2m', 'V10', 'Un10', 'Un925', 'C_L'] (inner TOE 0.123)
+    fold 10: selected ['RH2m', 'V10', 'Un10', 'Un925', 'T2m_S', 'T2m_L', 'C_L'] (inner TOE 0.115)
+    TOE 0.138 (single resamples 0.134 .. 0.155), kappa 0.288 (1228 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other         9207 ( 89.5 %)     1075 ( 10.5 %)
+    true event           56 ( 17.2 %)      270 ( 82.8 %)
+
+=== fog: target y_fog, 155 event hours (1.46 %)
+
+--- fog / rapid ['RH2m', 'V10', 'C_L', 'dT2m_3h', 'LTS925', 'Un10', 'S_sun'] / kumo
+    fold  1: selected ['V10', 'LTS925', 'dT2m_3h', 'C_L'] (inner TOE 0.170)
+    fold  2: selected ['V10', 'RH2m', 'S_sun'] (inner TOE 0.194)
+    fold  3: selected ['V10', 'RH2m', 'dT2m_3h'] (inner TOE 0.171)
+    fold  4: selected ['V10', 'LTS925', 'dT2m_3h', 'C_L'] (inner TOE 0.173)
+    fold  5: selected ['V10', 'LTS925', 'C_L'] (inner TOE 0.187)
+    fold  6: selected ['RH2m', 'V10', 'LTS925', 'C_L'] (inner TOE 0.183)
+    fold  7: selected ['V10', 'RH2m', 'dT2m_3h', 'Un10'] (inner TOE 0.173)
+    fold  8: selected ['V10', 'RH2m', 'S_sun'] (inner TOE 0.185)
+    fold  9: selected ['V10', 'RH2m', 'S_sun'] (inner TOE 0.188)
+    fold 10: selected ['V10', 'RH2m', 'S_sun'] (inner TOE 0.191)
+    TOE 0.311 (single resamples 0.228 .. 0.336), kappa 0.057 (998 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other         8607 ( 82.3 %)     1846 ( 17.7 %)
+    true event           69 ( 44.5 %)       86 ( 55.5 %)
+
+--- fog / direct ['RH2m', 'V10', 'C_L', 'T2m', 'T925', 'p_s'] / kumo
+    fold  1: selected ['V10', 'RH2m', 'p_s'] (inner TOE 0.190)
+    fold  2: selected ['V10', 'T2m'] (inner TOE 0.193)
+    fold  3: selected ['V10', 'RH2m'] (inner TOE 0.171)
+    fold  4: selected ['V10', 'RH2m', 'p_s'] (inner TOE 0.154)
+    fold  5: selected ['V10', 'RH2m', 'p_s'] (inner TOE 0.172)
+    fold  6: selected ['RH2m', 'V10'] (inner TOE 0.185)
+    fold  7: selected ['V10', 'RH2m', 'p_s'] (inner TOE 0.162)
+    fold  8: selected ['V10', 'RH2m'] (inner TOE 0.196)
+    fold  9: selected ['V10', 'RH2m'] (inner TOE 0.189)
+    fold 10: selected ['V10', 'RH2m', 'p_s'] (inner TOE 0.186)
+    TOE 0.207 (single resamples 0.179 .. 0.236), kappa 0.097 (970 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other         8825 ( 84.4 %)     1628 ( 15.6 %)
+    true event           40 ( 25.8 %)      115 ( 74.2 %)
+
+=== hwe: target y_hwe, 54 event hours (0.51 %)
+
+--- hwe / rapid ['V10', 'G10', 'V100', 'V925', 'dp_3h'] / kumo
+    fold  1: selected ['G10', 'dp_3h', 'V10'] (inner TOE 0.038)
+    fold  2: selected ['G10', 'V100', 'dp_3h', 'V10'] (inner TOE 0.034)
+    fold  3: selected ['G10', 'V100', 'V10'] (inner TOE 0.019)
+    fold  4: selected ['G10', 'dp_3h'] (inner TOE 0.041)
+    fold  5: selected ['G10', 'dp_3h'] (inner TOE 0.028)
+    fold  6: selected ['G10', 'V10'] (inner TOE 0.033)
+    fold  7: selected ['G10', 'V10', 'V100'] (inner TOE 0.033)
+    fold  8: selected ['G10', 'V100', 'dp_3h', 'V10'] (inner TOE 0.029)
+    fold  9: selected ['G10', 'V10', 'V100'] (inner TOE 0.033)
+    fold 10: selected ['G10', 'V100', 'dp_3h', 'V10'] (inner TOE 0.031)
+    TOE 0.027 (single resamples 0.025 .. 0.064), kappa 0.211 (831 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other        10176 ( 96.4 %)      378 (  3.6 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+
+--- hwe / direct ['V10', 'G10', 'V100', 'u925', 'Un925', 'p_msl'] / kumo
+    fold  1: selected ['G10', 'p_msl', 'Un925'] (inner TOE 0.033)
+    fold  2: selected ['G10', 'p_msl', 'Un925'] (inner TOE 0.029)
+    fold  3: selected ['G10', 'V100', 'V10', 'Un925'] (inner TOE 0.019)
+    fold  4: selected ['G10', 'p_msl', 'V10', 'Un925'] (inner TOE 0.029)
+    fold  5: selected ['G10', 'p_msl', 'V10', 'Un925'] (inner TOE 0.026)
+    fold  6: selected ['G10', 'p_msl'] (inner TOE 0.021)
+    fold  7: selected ['G10', 'p_msl', 'V100', 'V10', 'Un925'] (inner TOE 0.029)
+    fold  8: selected ['G10', 'V100'] (inner TOE 0.030)
+    fold  9: selected ['G10', 'V10', 'V100'] (inner TOE 0.033)
+    fold 10: selected ['G10', 'p_msl'] (inner TOE 0.025)
+    TOE 0.026 (single resamples 0.024 .. 0.078), kappa 0.226 (845 s)
+    confusion matrix, every hour once (rows true, columns predicted):
+                         pred. other       pred. event
+    true other        10205 ( 96.7 %)      349 (  3.3 %)
+    true event            1 (  1.9 %)       53 ( 98.1 %)
+
+=== TOE (every hour once): rapid vs. direct predictor sets
+
+set           direct  rapid
+event  model               
+breeze kumo    0.138  0.112
+fog    kumo    0.207  0.311
+hwe    kumo    0.026  0.027
+
+Results in results/phase1/20261130_1129_kumo

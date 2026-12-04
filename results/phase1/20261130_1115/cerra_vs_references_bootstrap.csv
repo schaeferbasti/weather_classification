@@ -1,0 +1,19 @@
+model,event,CERRA minus,diff_pts,low,high,share_CERRA_better
+linear,breeze,station,-3.83,-7.22,-0.56,0.99
+linear,breeze,sun,-13.24,-16.08,-10.45,1.0
+linear,fog,station,10.26,4.64,15.45,0.0
+linear,fog,sun,-18.51,-26.81,-8.78,1.0
+linear,hwe,station,0.15,-2.38,3.35,0.43
+linear,hwe,sun,-39.28,-51.56,-30.12,1.0
+knn,breeze,station,-1.69,-3.99,0.8,0.92
+knn,breeze,sun,-13.27,-16.41,-10.48,1.0
+knn,fog,station,5.35,-0.61,12.77,0.04
+knn,fog,sun,-23.39,-33.97,-14.81,1.0
+knn,hwe,station,0.05,-2.43,3.29,0.47
+knn,hwe,sun,-48.82,-66.36,-34.5,1.0
+lightgbm,breeze,station,-1.7,-5.25,1.97,0.82
+lightgbm,breeze,sun,-14.52,-17.93,-10.95,1.0
+lightgbm,fog,station,5.87,0.17,12.96,0.02
+lightgbm,fog,sun,-23.13,-29.5,-15.64,1.0
+lightgbm,hwe,station,1.8,-1.7,6.32,0.16
+lightgbm,hwe,sun,-40.47,-51.36,-31.06,1.0

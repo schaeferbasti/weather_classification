@@ -1,0 +1,81 @@
+{
+  "points": {
+    "station": [
+      51.04902,
+      2.36448
+    ],
+    "coast": [
+      51.058333,
+      2.366667
+    ],
+    "land": [
+      50.875,
+      2.366667
+    ],
+    "sea": [
+      51.15,
+      2.366667
+    ]
+  },
+  "rapid_sets": {
+    "breeze": [
+      "dT_LS",
+      "Un10",
+      "V10",
+      "dUn10_3h",
+      "Un925",
+      "RH2m",
+      "C_L",
+      "S_sun"
+    ],
+    "fog": [
+      "RH2m",
+      "V10",
+      "C_L",
+      "dT2m_3h",
+      "LTS925",
+      "Un10",
+      "S_sun"
+    ],
+    "hwe": [
+      "V10",
+      "G10",
+      "V100",
+      "V925",
+      "dp_3h"
+    ]
+  },
+  "direct_sets": {
+    "breeze": [
+      "T2m_L",
+      "T2m_S",
+      "V10",
+      "u10",
+      "Un10",
+      "RH2m",
+      "C_L",
+      "u925",
+      "Un925"
+    ],
+    "fog": [
+      "RH2m",
+      "V10",
+      "C_L",
+      "T2m",
+      "T925",
+      "p_s"
+    ],
+    "hwe": [
+      "V10",
+      "G10",
+      "V100",
+      "u925",
+      "Un925",
+      "p_msl"
+    ]
+  },
+  "label_file": "/Users/schaefer.bastian/Documents/1. Studium/PhD/Data/matrice_cluster_usa_AS_PlusFronts.xlsx",
+  "cerra_dir": "/Users/schaefer.bastian/Programming/ULCO/weather_classification/data/phase1/cerra_rapid",
+  "end": "2014-09-15",
+  "n_rows": 10608
+}

@@ -1,0 +1,315 @@
+# Handoff — weather_classification
+
+Notes for the next session: where the project stands, what was done, what is open.
+**Update this file at the end of every session** (newest status at the top of "Current status").
+
+Last updated: 2026-11-30
+
+---
+
+## Current status (2026-11-30)
+
+- **Phase-1 download COMPLETE** (done on the cluster). 193 files (480 MB) copied from `~/Downloads/cerra/` to
+  `data/phase1/cerra_rapid/` (checksums identical; `*.nc` under `data/` is git-ignored). New defaults in
+  `config.py`: `DEFAULT_LOCAL_DIR` = `data/phase1/cerra_rapid`, `DEFAULT_PHASE2_DIR` = `data/phase2/cerra_phase2`.
+- **Phase-1 dataset built** -> `data/phase1/cerra_dataset/` (8 s): 10608 h, no missing values, 326 / 155 / 54
+  event hours. Full period vs station: T2m r = 0.97 (bias -0.96 K), RH r = 0.83, V10 r = 0.82 (-0.33 m/s),
+  p_s r = 0.999. User chose to run the experiments on the laptop.
+- **FIRST REAL PHASE-1 RESULT** `results/phase1/20261130_1115/` (linear/KNN/LightGBM, 20 resamples, ~5 min) +
+  `reference_<model>.png` there (`run_station_benchmark --cerra-run`). TOE % sun / station / CERRA (rapid set):
+  linear breeze 24/15/11, fog 42/13/24, HWE 42/3/3; KNN 25/13/11, 43/14/20, 52/3/3; LightGBM 26/13/12,
+  45/16/22, 44/2/4. Breeze: CERRA better than station (land-sea contrast?). Fog: CERRA halfway. HWE: equal.
+  Day bootstrap of CERRA - station (2000 draws, paired, `cerra_vs_references_bootstrap.csv` in the run folder;
+  script in the session scratchpad `cerra_vs_station_bootstrap.py`), points [95 %]: breeze linear -3.8 [-7.2, -0.6]
+  (better), KNN -1.7 [-4.0, +0.8], LightGBM -1.7 [-5.3, +2.0] (not clear); fog +10.3 [+4.6, +15.5], +5.4
+  [-0.6, +12.8], +5.9 [+0.2, +13.0] (worse); HWE +0.2, +0.1, +1.8 (all include 0 = equal). CERRA beats sun
+  everywhere (all intervals far below 0). User said NO Phase 2 for now (30 Nov).
+- **Kumo on CERRA DONE** (`results/phase1/20261130_1129_kumo/`, 1 h 50 + 1 h 45 for the references, selection
+  with linear): sun / station / CERRA TOE %: breeze 25/12/11, fog 41/14/31, HWE 45/3/3. Fog rapid is poor
+  (direct set 21 %). No bootstrap for Kumo (would need another ~2 h station run).
+- Fog check: the linear selection drops RH2m in folds 1, 4, 5 (Kumo inherits it). Without selection (`--fs none`,
+  rapid, fog): linear 23.4 (same), KNN 16.4 (was 19.8), LightGBM 24.9 (was 21.7) -> selection is not the main
+  reason; fog stays the weak event (station 13-16 %).
+
+## Status (2026-11-24)
+
+- **Kumo station reference done** (user ran it, 23 Nov 11:24): sun / station TOE in % for breeze, fog, HWE:
+  25/12, 41/14, 45/3. In `reference.csv` together with the other three classifiers.
+- **New combined figure** `reference_all_models.png` (uncommitted code in `src/phase1/run_station_benchmark.py`):
+  one panel per event, one line per classifier, so each comparison still stays within one classifier. Written
+  automatically when more than one model is in the table. New flag `--from-csv <reference.csv>` redraws all figures
+  without recomputing (Kumo takes ~2 h). Per-model figures pixel-identical to the old code on the same CSV.
+
+## Status (2026-11-23)
+
+- **Repository refactored per phase (uncommitted, all with `git mv`).** Layout in README "Repository layout":
+  `src/common/` (CERRA download/loading/collocation/labels, classifiers, `binary_experiment.py` = old
+  `model_eval/phase1.py`, `eval_utils.py`, `sokolov_meteo.py`, new `paths.py`, new `bootstrap.py`),
+  `src/phase0/` (`run_pipeline.py`, `feature_selection/`), `src/phase1/` (`build_dataset.py` = old
+  `build_cerra_dataset.py`, `run_experiment.py` = old `run_phase1.py`, `predictors.py`, `station_hourly.py`,
+  `run_station_benchmark.py`, `run_transfer_check.py`), `src/phase2/`. Data: `data/phase<N>/`, old tracked files in
+  `data/legacy/`. Results: `results/phase0/` (old KNN results), `results/phase1/station_benchmark/`.
+  - Verified: byte-identical outputs before/after the moves (Phase-0 quick run, Phase-1 full and partial build of
+    the fake campaign, run_experiment, station benchmark, transfer check), also after the later loader/build edits.
+  - The cluster copy of `download.py` is independent (user said 23 Nov), so the module path could change.
+  - Paths in the history sections below are the OLD ones.
+- **Phase 2 code written and tested (uncommitted), waiting for data.**
+  - `src/phase2/physics.py`: humidity, θ, plane fits, geostrophic wind, de-accumulation, trailing sums, sunrise,
+    heating since sunrise. 28/28 known-answer checks.
+  - `src/phase2/predictors.py`: group A (15 columns from Phase-1 fields), group B (8 columns from Phase-2 fields).
+    22/22 checks on the 2 real test days + synthetic Phase-2 files: vorticity of a solid-body rotation exact also
+    with grid-relative winds, de-accumulation, H_SW, LTS850, q925; DTd vs station r = 0.97; gradn_p vs transect
+    r = 0.90; geostrophic direction within 12° of the 925-hPa wind (median).
+  - `src/phase2/build_dataset.py` (`--without-phase2-download`, `--end`) and `src/phase2/run_experiment.py`
+    (base / +block / all, paired day bootstrap, `added_value_<model>.png`). Tested end to end on the fake campaign:
+    Phase-1 columns equal to the Phase-1 build (to 1e-11, the whole crop is loaded), partial build = full build cut.
+  - Design decision: **no feature selection in Phase 2 by default** (`--fs none`): with selection, a constant
+    column changed fog TOE by 0.3 points (greedy path change); without, exactly 0.
+  - Tests live in the session scratchpad only (`phase2_draft/test_physics.py`, `test_phase2_predictors.py`,
+    `make_phase2_files.py`).
+  - Unknown until the first real Phase-2 file: GRIB short names (aliases in `loading.VARIABLE_NAMES`), the level
+    dimension name (handled by `select_level`), whether skin temperature analysis exists. Test with one month first.
+- **Next for Phase 2:** once Phase-1 data reach Dec 2013, `python -m src.phase2.build_dataset --phase0-data-dir ...
+  --without-phase2-download --end 2013-12-31` and `python -m src.phase2.run_experiment --dataset
+  data/phase2/cerra_dataset_until_20131231_phase1_fields/dataset.parquet` give a first look at group A.
+
+## Status (2026-11-22, 22:06)
+
+- **Branch:** `cerra-phase1-pipeline`; the user committed and pushed the fixes in `d0409ae` "minor fix" (22 Nov).
+  Committed and pushed by the user: `58de3a4` (reference figure), `7243b03` (station coordinate, LightGBM/Kumo in
+  the benchmark, partial builds with `--end`, G.4 reporting: each hour once, counts + row %).
+  **Uncommitted:** `download.py --phase 2` (112 requests -> `<Data>/cerra_phase2`: skin temperature, net
+  solar/thermal + precipitation at +1..+3 h, T/u/v/RH at 850+925 hPa; names checked in the CDS catalogue, no test
+  request yet; for the cluster agent to run after the Phase-1 download).
+- **The user takes the Phase-1 decisions themselves (22 Nov), no need to ask Arnaud for these:**
+  1. Station = anemometer 51.04902 N, 2.36448 E (`STATION` in config, done). Lidar 51.03532 N, 2.36783 E. Per
+     Gengembre (2018) 1.4.4.3 T/RH/p/radiation/rain come from the MREI roof (lidar site), wind from the anemometer
+     on a ~10 m mast. Both sites -> same pure land cell (5.5 / 4.3 km). Coast points unchanged.
+  2. Success criterion: OPEN. The user asked what a climatology baseline is; recommended keeping sun only.
+     Tested out of fold (breeze/fog/HWE): threshold 0.5 -> 50 % (the reason the plan omits it); threshold = event
+     frequency, by hour 26/43/51 %, by month+hour 25/55/43 % (21 % of test hours have no training example).
+  3. Classifiers: all four (linear, KNN, LightGBM, Kumo). Kumo station reference NOT run yet (up to ~2 h):
+     `python -m src.phase1.run_station_benchmark --models linear knn lightgbm kumo`.
+- **Full download RUNNING on the user's other cluster since 22 Nov 11:58 local.** Do NOT start a download or send
+  any CDS request from the laptop meanwhile. Cluster progress is visible read-only via the CDS jobs API.
+  - 20:58: invariant + 2 requests done in 8 h, the 3rd queued. ~4 h/request -> ~32 days for the rest (2 samples;
+    the earlier 1-11 day estimate was too optimistic).
+  - Options proposed, not decided: (a) `--start 2013-07-01` saves the 9 remaining buffer-day requests (only the
+    first hours get NaN, no events there); (b) quarterly requests with all leads: 42 requests in total, all within
+    cost limits, but needs code changes, a layout test (not in parallel) and ~20 GB temporary disk.
+- **Earlier prototypes, secondary analyses (22 Nov, session scratchpad `tests/bench_compute.py` + `bench_plots.py`, 6 prototype figures in
+  `figs/`; not in the repo).** Full hours, Phase-1 code, bagged TOE, better of linear/KNN (do not quote as a comparison):
+  - sun only 0.244 / 0.419 / 0.425; one key variable (onshore wind / RH / wind speed) 0.175 / 0.164 / 0.029;
+    **rapid-set analogue 0.128 / 0.126 / 0.030 (best benchmark)**; all 13 selected 0.132 / 0.141 / 0.056.
+  - HWE "selection worse than wind speed alone" is NOT significant (day bootstrap of the difference includes 0).
+  - Threshold 0.5: 13 / 8 / 11 % true alarms, 259 / 246 / 94 alarm days vs 43 / 20 / 10 event days (linear analogue).
+    In-fold threshold (max kappa): 34 / 37 / 51 % true but catches 42 / 34 / 70 % (was 88 / 90 / 98), TOE doubles or
+    worse. So threshold tuning is a trade-off, not a fix: report both, criterion to agree with Arnaud.
+  - Resampling intervals of `run_phase1` ignore sampling uncertainty; bootstrap over days is much wider.
+- **Reference figure, IN THE REPO (the framing the user understood):** per classifier, sun only = baseline, station
+  rapid-set analogue = benchmark, CERRA = question. Never mix classifiers within a comparison; linear is the main figure.
+  - `python -m src.phase1.run_station_benchmark [--cerra-run results/phase1/<run>]` -> `reference_<model>.png`, `reference.csv`.
+  - **Current numbers** (10608 h, 20 resamples), sun / station in % for breeze, fog, HWE: linear 24/15, 42/13, 42/3;
+    KNN 25/13, 43/14, 52/3; LightGBM 26/13, 45/16, 44/2. They replace the prototype numbers below (10606 h, 10 resamples).
+  - `python -m src.phase1.run_transfer_check`: station-trained model on the 2 CERRA days (no events): same decision in
+    142/144 cases, 2 fog false alarms at analysis hours (03, 06 UTC).
+  - **When is a partial result meaningful?** (station data cut at the same date, linear, sun / station in %):
+    49 files (to Sep 2013) breeze 27/26 = NOT informative (the user was first told it would be);
+    61 files (to Oct) breeze 27/23, fog 41/14; 85 files (to Dec) 22/17, 44/10, HWE 46/3 = first useful look at all
+    three, ~6 Dec at 4 h/request; 133 files (to Apr 2014) 23/14, 45/12, 45/3; 193 files = the result.
+- **CERRA test download DONE (13/13, 1-2 Oct 2013)** in `~/Documents/1. Studium/PhD/Data/cerra_test/`
+  (last file 00:22 on 22 Nov).
+- **Interpolation verified on the 2 test days (22 Nov), 49/49 checks pass** (after the restart fix):
+  - independent Lambert projection (user guide 5.1.5): crop indices, bilinear weights, cell choice, rotation angle;
+  - all predictors except `dT_LS_mean3` recomputed from the raw files; a separate full-Europe file of 1 Oct
+    gives identical cropped values; hourly labels match a brute-force loop (326 / 155 / 54);
+  - station observations: no time shift (best lag 0 for T, RH, p, sun), T r=0.98, RH r=0.97;
+  - rehearsal with the 2 days repeated over the campaign (193 files): 10608 h, no gaps, all 4 classifiers run
+    (Kumo: only HWE/rapid, 1 resample). The tutorial notebook runs.
+  - Scripts are in the session scratchpad only (`tests/`), not in the repo.
+- **Findings of these tests (no code changed):**
+  1. Station cell: on these 2 days the pure land cell is worse than bilinear against the station: wind bias
+     -0.85 vs +0.02 m/s (RMSE 1.22 vs 0.83), T RMSE 0.90 vs 0.73. Only 2 days, confirm on the full period.
+  2. 3-hourly sawtooth from stitching analyses and forecasts: mean 1-h RH step 5.7 % into analysis hours vs
+     2.6-3.6 % otherwise (station 1.9-2.5); T 1.11 vs 0.72-0.79 K. 3 h differences always compare equal leads.
+  3. **Sun-only baseline** (real sun, real labels): TOE breeze 0.245, fog 0.419, HWE 0.426 (linear), kappa
+     0.11 / 0.01 / 0.00. Report it next to every CERRA result; TOE alone looks good without any weather.
+  4. A missing monthly file was silent in `build_dataset`. FIXED 22 Nov: the build stops and lists the
+     incomplete months; `--end 2013-12-31` builds only complete months into `data/phase1/cerra_dataset_until_20131231/`
+     (tested: identical to the full build cut at that date, also with files of a later month present).
+  5. xarray/netCDF4 in this env gives HDF errors or segfaults if one file is open twice at the same time.
+     The pipeline does not do this (50/50 fresh runs OK); in notebooks use `with xr.open_dataset(...)`.
+  6. Wind direction is true-north (user guide). 925 hPa u/v being grid-relative is NOT proven: the GRIB flag
+     is 1 on every variable and the guide says zonal/meridional; the CARRA docs say grid-relative.
+     If wrong: Un925 off by 0.30 m/s on average (max 0.57), V925 unaffected.
+- **Correction to the 21 Nov note:** the `si100` alias added to `loading.py` was NOT needed. The loader already
+  matched GRIB_shortName `ws` (tested with the old aliases). The edit is a harmless fallback; keep or revert.
+- **Full CERRA download, key numbers.** 193 requests.
+  - Monthly requests are within CDS limits (largest cost 10416 of 90000, checked with the costing endpoint).
+  - About 314 GB transfer (extrapolated from the test), up to ~3.3 GB per raw file, deleted after cropping;
+    ~0.6 GB kept. 217 GB free on the laptop, enough because only one raw file is kept at a time.
+  - Queue wait of the 13 test jobs: median 5 min, mean 83 min, max 8.3 h. Sequentially: 1 day if lucky,
+    ~11 days at the mean, plus processing and transfer. An always-on machine is preferable.
+  - Restart bug **FIXED 22 Nov** (`d0409ae`): `download.py` retrieves to `*_raw.nc.part` and renames afterwards.
+    Tested with an interrupted transfer and with the real CDS client.
+  - **The user starts the download themselves** (said 22 Nov): `nohup caffeinate -i python -u -m
+    src.common.cerra.download >> ~/cerra_download.log 2>&1 &`. Check with `pgrep -fl cerra.download`,
+    the log and the file count in `cerra_rapid/` before doing anything; do not start a second one.
+- **Where to run (asked 22 Nov, 11:00; user chose the laptop):** the cluster is down for an unknown time and the
+  other cluster is not for this project. Recommended: the laptop (M4 Pro, 24 GB, enough for all of Phase 1) or
+  any always-on lab PC; run the full period directly (no pilot); check July 2013 once 25 files are done.
+  - **CDS policy since 22 Oct 2026** (forum.ecmwf.int/t/15481): requests **sequential only, no parallel or large
+    batches**, accounts get suspended. Never run two downloads (also not on two machines). Killing the script
+    leaves its job queued: delete it at cds.climate.copernicus.eu/requests before restarting.
+  - Possible later reduction, untested: all leads in one request (193 -> 113 requests; cost within limits,
+    needs a check of the file layout in `loading.py`).
+
+### Next steps
+1. First look at ~85 files (to Dec 2013, ~6 Dec): copy the files, `src.phase1.build_dataset ... --end 2013-12-31`,
+   `src.phase1.run_experiment --dataset data/phase1/cerra_dataset_until_20131231/dataset.parquet`, then `src.phase1.run_station_benchmark --cerra-run`.
+2. Start the full download into the default folder `<Data>/cerra_rapid/` (never put test files there — files
+   are named per month, a 2-day test file would count as the whole month).
+3. When it is complete: `python -m src.phase1.build_dataset --phase0-data-dir ~/Downloads/Physics/Data/EventsFromLocalMeteo_2020`,
+   check `data/phase1/cerra_dataset/cells_map.png`, `cells_qc.csv`, missing values, event counts
+   (expected ≈ 326 breeze, 155 fog, 54 HWE hours with the tolerant labels).
+4. Run the experiment: `python -m src.phase1.run_experiment --models linear knn lightgbm` and
+   `python -m src.phase1.run_experiment --models kumo --fs-model linear` (~2 h).
+5. Add CERRA to the reference figure: `python -m src.phase1.run_station_benchmark --cerra-run results/phase1/<timestamp>`
+   (same `--events` / `--models` as the run if it has fewer).
+6. Commit the open changes when the user asks (experiment code is already in `03cb28d`).
+
+### Open questions for Arnaud
+- Is `DIRECT_SETS` (in `predictors.py`) the right definition of "downloaded direct CERRA fields only"?
+  It contains wind components (`u10`, `Un10`), which are computed from speed/direction.
+- **Station cell rule** (location is decided): the plan's pure land cell (kept) had wind bias -0.85 m/s on the 2 test
+  days, bilinear -0.18 m/s at the anemometer. Recheck on the full period.
+- Is the analysis/forecast sawtooth acceptable (finding 2)? Are 925 hPa u/v grid-relative (finding 6)?
+- Imbalance handling (Planning G.3 "to be discussed"): now balanced resampling of "others".
+
+---
+
+## The project in short
+
+Source plan: `~/Documents/1. Studium/PhD/Weather Classification/Planning.md` (Version 5; identical copy
+`climate_event_predictors_cerra_era5_v6_AS.md` in the data-foundry repo).
+
+**Goal:** classify local weather events at Dunkerque — sea breeze, fog, high-wind event (HWE), later front
+passage and low-level jet — from reanalysis data (CERRA, later ERA5) instead of in-situ measurements, and
+later apply the classifiers to climate models (CMIP6, separate document).
+
+Starting point: Sokolov et al. (2020), JTECH 37, doi:10.1175/JTECH-D-19-0120.1 — classification from 15-min
+station data (July 2013 – Sept 2014, 42 431 rows, expert labels).
+
+| Milestone | Content | Status |
+|---|---|---|
+| M0 | Reproduce Sokolov et al. (KNN), save CV blocks | **done** (only KNN; other paper classifiers not ported) |
+| M1 | CDS access, fixed points, CERRA download | code done, CDS set up, test download nearly done, full download open |
+| M2 | Hourly CERRA dataset: 14 rapid predictors, hourly labels, blocks | code done, tested on synthetic data |
+| M3 | Phase-1 experiment, Planning 1.3 steps 5–9 | code done, tested on synthetic data, waiting for data |
+| M4 | Phase 2: accumulated/spatial predictors, fronts, LLJ | open |
+| M5 | ERA5 robustness, independent test on the recent labelled period | open |
+| M6 | Long reconstruction, CMIP6 transfer | open |
+
+Rules from the plan that the code follows: 10 **contiguous chronological blocks** (never random rows);
+selection, scaling, imputation and resampling **inside the training folds**; test blocks at natural
+prevalence; TOE (= balanced error for binary tasks) as the main measure.
+
+---
+
+## What was done (chronological)
+
+### 1. Phase 0 — reproduction of Sokolov et al. (KNN)  → `src/run_pipeline.py`
+Done before 2026-11-20 (results from 2026-10-23 in `results/`), committed on 2026-11-20 (`7670d55`).
+- Python port of the MATLAB KNN code; `docs/sokolov_knn_port.md` lists 16 differences/bugs of the earlier
+  code (e.g. the old selection kept the *worst* feature, random split instead of block CV, no scaling).
+- Reproduces paper Tables 4–7 within resampling noise (Table 4: TOE 0.162 vs 0.159, κ 0.724 vs 0.723;
+  Table 6: identical sequence).
+- Data: `MeteoUSAClassified20130707_20140915_PlusFrontsPassage.mat` in
+  `~/Downloads/Physics/Data/EventsFromLocalMeteo_2020/`.
+
+### 2. CERRA code moved from the data-foundry repo  → `src/data_loading/cerra/`
+The first CERRA work was in `~/Programming/ULCO/Autogluon/data-foundry/datasets/meteorology/cerra/`
+(untracked notebooks; `cerra_extended_rapid.ipynb` = the real Phase-1 work). It was ported into modules,
+without the data-foundry wrappers (they shuffled rows and used random IID splits).
+
+| File | Content |
+|---|---|
+| `config.py` | period, points x_c (51.058333, 2.366667), x_L (50.875, 2.366667), x_S (51.15, 2.366667), m ≥ 0.8 / ≤ 0.2, crop box 50–52°N 1–4°E |
+| `download.py` | CDS requests per month: `sl` (an, fc1, fc2), `gust` (fc1–3), `pl925` (an, fc1, fc2), `hl100` (an, fc1, fc2), `invariant`; crop + delete raw; `--dry-run` |
+| `loading.py` | open cropped files, stack analysis/leads into hourly series (`lead_hour` kept) |
+| `collocation.py` | nearest pure land/sea cell, bilinear weights (curvilinear grid), grid rotation, QC table, map |
+| `predictors.py` | the 14 rapid predictors, `RAPID_SETS`, `DIRECT_SETS`, `FEATURE_COLUMNS` |
+| `labels.py` | 15-min labels → hourly: tolerant (±30 min, main), exact, majority |
+| `src/build_cerra_dataset.py` | runs everything → `data/cerra_phase1/dataset.parquet` (+ `cells_qc.csv`, `block_edges.csv`, `cells_map.png`) |
+| `src/model_eval/eval_utils.py` | new `time_block_edges`, `assign_time_blocks` (Phase-0 blocks for hourly rows) |
+| `notebooks/cerra_interpolation_tutorial.ipynb` | worked example of grid → point |
+
+Facts checked on the way:
+- The label file `~/Documents/1. Studium/PhD/Data/matrice_cluster_usa_AS_PlusFronts.xlsx` has the **same
+  time stamps and labels as the .mat file** (no 1-day shift — that was only in the old `data/matrice_cluster_*.parquet`).
+  Its rows are **not chronological** → sorted in `labels.py`. Front flags overlap with fog/HWE in a few rows.
+- Phase-0 blocks (42 427 rows after NaN removal) start: 2013-07-01, 08-14, 09-27, 11-10, 12-24, 2014-02-06,
+  03-23, 05-06, 06-19, 08-02.
+- Hourly label counts on the full campaign: exact 286 / 144 / 47, tolerant 326 / 155 / 54 (breeze / fog / HWE).
+
+### 3. Environment and CDS access
+- Conda env **`weather_classification`** (Python 3.13): see `requirements.txt` (pandas 3.1, xarray, netCDF4,
+  pvlib, cdsapi, pyarrow, lightgbm, torch 2.15, NVIDIA `sdm` pinned commit 98f61289, installed with `--no-deps`).
+  Phase-0 loading works under pandas 3; a full Phase-0 rerun under pandas 3 was **not** done.
+- `~/.cdsapirc` created (mode 600). CERRA licences accepted. The token was pasted in the chat on 2026-11-20 →
+  consider regenerating it on the CDS profile page.
+
+### 4. Real CERRA files checked (test download)
+- Variables/units as expected: t2m K, r2 %, si10 m/s, wdir10 "Degree true", sp/msl Pa, lcc %, lsm 0–1, orog m.
+- Cropped files 43 × 41 cells (crop offset y0=536, x0=444), ~0.4 MB each → full download small on disk.
+- Hourly stacking works (48 h, no gaps). Gust at analysis hours comes from lead +3 h (first hour of the
+  period is NaN — the full download has a buffer day for that).
+- 925-hPa u/v are **assumed** grid-relative (`GRIB_uvRelativeToGrid = 1`, not conclusive: see finding 6 in the
+  status) → rotated to east/north (4.34° at Dunkerque).
+- Cell selection on the real mask: land point 2.4 km, sea point 2.2 km from target (pure cells);
+  station land cell 6.5 km (see open questions).
+
+### 5. Phase-1 experiment (Planning 1.3 steps 5–9)  → `src/run_phase1.py`
+| File | Content |
+|---|---|
+| `src/model_eval/classifiers.py` | `linear` (L2 logistic regression), `knn` (k=15, capped), `lightgbm`, `kumo` (NVIDIA Kumo-Tabular, pretrained in-context learner via `sdm`) |
+| `src/model_eval/phase1.py` | resampling, in-fold forward selection, block CV, measures, decision-boundary plot |
+| `src/run_phase1.py` | CLI over events × sets (rapid/direct) × models → `results/phase1/<timestamp>/` |
+
+Design:
+- Outer CV = the `block` column (Phase-0 blocks). Per training fold: forward selection (inner
+  leave-one-block-out CV, minimises TOE, stops when TOE stops decreasing, ties → earlier feature), then
+  `--n-resamples` (default 20) draws of "others" = all events + `--others-ratio` (default 1 = balanced) × others.
+- Per resample: pooled out-of-fold 2×2 matrix → TOE, TCE, κ, TE/TA, OE/PA, CE/UA; summary = mean and
+  2.5/97.5 % over resamples, summed matrix (as Phase 0) and a bagged matrix (mean probability).
+  (22 Nov: reporting changed to G.4, every hour once; the summed matrix is gone.)
+- Step 9: pair most often in the first two selection positions; ten fold-specific boundaries (each fitted on
+  its own training rows, two predictors only); grid 120² (50² for Kumo).
+- Defaults chosen without Arnaud: KNN k=15 (not 49: balanced HWE training folds have ~100 rows),
+  threshold 0.5, LightGBM 200 trees / 15 leaves, Kumo large with 8 estimators on CPU.
+
+Tested on a synthetic dataset (real hours, labels, blocks; planted signal): selection finds the planted
+predictors; rapid beats direct for breeze as expected. Runtime (Mac CPU): linear+knn+lightgbm ≈ 4 min with
+3 resamples; Kumo ≈ 1 min per resample per event×set (Kumo weights already in `~/.cache/huggingface`);
+Kumo plot ≈ 1.5 min. Selection with Kumo itself is far too slow → use `--fs-model linear` or `lightgbm`.
+
+---
+
+## Useful locations
+| What | Where |
+|---|---|
+| Plan | `~/Documents/1. Studium/PhD/Weather Classification/Planning.md` |
+| Label file | `~/Documents/1. Studium/PhD/Data/matrice_cluster_usa_AS_PlusFronts.xlsx` |
+| Phase-0 .mat | `~/Downloads/Physics/Data/EventsFromLocalMeteo_2020/` |
+| CERRA full download target | `~/Documents/1. Studium/PhD/Data/cerra_rapid/` (empty) |
+| CERRA test files | `~/Documents/1. Studium/PhD/Data/cerra_test/` |
+| One-day full-Europe CERRA file (old) | `~/Documents/1. Studium/PhD/Data/cerra_surface_01_10_13.nc` |
+| Old CERRA notebooks | `~/Programming/ULCO/Autogluon/data-foundry/datasets/meteorology/cerra/` |
+| Kumo usage elsewhere | `~/Programming/ULCO/prior_for_tabfs/utils/fs/kumo_fs.py` |
+
+## Leftovers / housekeeping
+- `data/matrice_cluster_*.parquet` and `data/cerra.parquet` (old, superseded) are still tracked.
+- `backup_before_sokolov_port/` and `data/selected_features_list.txt` were committed in `4f06269`.
+- `phase0-sokolov-knn-port` shows `[origin/...: gone]` (remote branch deleted, maybe merged on GitHub;
+  local `main` was not pulled since).
+- Add `.DS_Store` and `.idea/` to `.gitignore`.
