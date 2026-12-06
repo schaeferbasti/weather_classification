@@ -16,7 +16,7 @@ Phase 2 uses all predictors of the set (no selection, see src/phase2/run_experim
         --references results/phase1/20261130_1115/reference_with_kumo.csv \\
         --phase2-runs results/phase2/20261204_1200 [results/phase2/<kumo run>]
 
-Output: ``results/phase2/overview_all_models.png`` (or ``--out``).
+Output: ``results/phase2/overview_all_models.png`` (or ``--out``); ``--wide`` gives a slide version.
 """
 from __future__ import annotations
 
@@ -94,15 +94,44 @@ def plot_overview(table: pd.DataFrame):
     return fig
 
 
+def plot_overview_wide(table: pd.DataFrame):
+    """Slide version: the three events side by side, markers only (numbers go into a table)."""
+    events = [e for e in EVENT_TITLES if e in set(table["event"])]
+    models = [m for m in MODEL_TITLES if m in set(table["model"])]
+    fig, axes = plt.subplots(1, len(events), figsize=(13, 1.9 + 0.75 * len(models)), sharey=True,
+                             layout="constrained", squeeze=False)
+    for ax, event in zip(axes[0], events):
+        for j, model in enumerate(models):
+            toe = table[(table["event"] == event) & (table["model"] == model)].set_index("input")["TOE"]
+            low, high = sorted([toe["sun"], toe["station"]])
+            ax.plot([low, high], [j, j], color="#e1e0d9", lw=10, solid_capstyle="butt", zorder=1)
+            for name, (label, color, marker) in STYLE.items():
+                if name in toe:
+                    ax.plot(toe[name], j, marker, color=color, ms=12, mec="#fcfcfb",
+                            zorder=3 if name.startswith("cerra") else 2,
+                            label=label if (ax is axes[0, 0] and j == 0) else None)
+        ax.set_yticks(range(len(models)), [MODEL_TITLES[m] for m in models], fontsize=13)
+        ax.set_ylim(len(models) - 0.5, -0.5)
+        ax.set_xlim(0, max(50.0, table["TOE"].max() + 3))
+        ax.set_title(EVENT_TITLES[event], fontsize=15, fontweight="bold")
+        ax.set_xlabel("TOE (%), lower is better", fontsize=12)
+        ax.tick_params(axis="x", labelsize=11)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=4, frameon=False,
+               fontsize=12)
+    return fig
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--references", type=Path, nargs="+",
                    default=[results_dir(1) / "20261130_1115" / "reference_with_kumo.csv"])
     p.add_argument("--phase2-runs", type=Path, nargs="+", default=[results_dir(2) / "20261204_1200"])
     p.add_argument("--out", type=Path, default=results_dir(2) / "overview_all_models.png")
+    p.add_argument("--wide", action="store_true", help="slide version: events side by side, no numbers")
     a = p.parse_args()
     table = load_table(a.references, a.phase2_runs)
-    fig = plot_overview(table)
+    fig = plot_overview_wide(table) if a.wide else plot_overview(table)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=110)
     plt.close(fig)

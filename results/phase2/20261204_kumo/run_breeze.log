@@ -1,0 +1,155 @@
+Phase-2 experiment, 2026-12-04 12:44
+Settings: {'dataset': PosixPath('/nfs/home/lisic/bschafer/5_weather/weather_classification/data/phase2/cerra_dataset/dataset.parquet'), 'events': ['breeze'], 'models': ['kumo'], 'blocks': None, 'label': 'tolerant', 'n_resamples': 20, 'others_ratio': 1.0, 'fs': 'none', 'threshold': 0.5, 'knn_k': 15, 'n_boot': 2000, 'seed': 0, 'out_dir': PosixPath('results/phase2/20261204_kumo_breeze')}
+
+10608 hours, 2013-07-01 00:00:00 .. 2014-09-15 23:00:00
+
+=== breeze: 326 event hours; sets ['base', '+transition', '+pressure', '+convergence', '+heating', '+stability', '+skin', 'all']
+
+--- breeze / kumo / base: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.110 (single resamples 0.103 .. 0.137), kappa 0.366 (2000 s)
+                         pred. other       pred. event
+    true other         9474 ( 92.1 %)      808 (  7.9 %)
+    true event           46 ( 14.1 %)      280 ( 85.9 %)
+
+--- breeze / kumo / +transition: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.131 (single resamples 0.122 .. 0.157), kappa 0.365 (2139 s)
+                         pred. other       pred. event
+    true other         9534 ( 92.7 %)      748 (  7.3 %)
+    true event           62 ( 19.0 %)      264 ( 81.0 %)
+    added value: +2.2 points [+0.3, +4.4] (442 days)
+
+--- breeze / kumo / +pressure: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'gradn_p']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.142 (single resamples 0.125 .. 0.178), kappa 0.356 (2051 s)
+                         pred. other       pred. event
+    true other         9532 ( 92.7 %)      750 (  7.3 %)
+    true event           69 ( 21.2 %)      257 ( 78.8 %)
+    added value: +3.2 points [+0.4, +6.6] (442 days)
+
+--- breeze / kumo / +convergence: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'conv10']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.121 (single resamples 0.115 .. 0.147), kappa 0.357 (2047 s)
+                         pred. other       pred. event
+    true other         9471 ( 92.1 %)      811 (  7.9 %)
+    true event           53 ( 16.3 %)      273 ( 83.7 %)
+    added value: +1.1 points [-0.6, +3.0] (442 days)
+
+--- breeze / kumo / +heating: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'H_SW']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.142 (single resamples 0.131 .. 0.178), kappa 0.379 (2046 s)
+                         pred. other       pred. event
+    true other         9610 ( 93.5 %)      672 (  6.5 %)
+    true event           71 ( 21.8 %)      255 ( 78.2 %)
+    added value: +3.2 points [+1.1, +5.3] (442 days)
+
+--- breeze / kumo / +stability: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'LTS850']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.154 (single resamples 0.145 .. 0.196), kappa 0.379 (2047 s)
+                         pred. other       pred. event
+    true other         9646 ( 93.8 %)      636 (  6.2 %)
+    true event           80 ( 24.5 %)      246 ( 75.5 %)
+    added value: +4.4 points [+1.4, +8.0] (442 days)
+
+--- breeze / kumo / +skin: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.110 (single resamples 0.111 .. 0.146), kappa 0.383 (2031 s)
+                         pred. other       pred. event
+    true other         9536 ( 92.7 %)      746 (  7.3 %)
+    true event           48 ( 14.7 %)      278 ( 85.3 %)
+    added value: +0.0 points [-1.3, +1.5] (442 days)
+
+--- breeze / kumo / all: ['dT_LS', 'Un10', 'V10', 'dUn10_3h', 'Un925', 'RH2m', 'C_L', 'S_sun', 'dUn10_1h', 'dT_LS_3h', 'gradn_p', 'conv10', 'H_SW', 'LTS850', 'dT_sk']
+    fold  1: ranking ['dT_LS', 'V10']
+    fold  2: ranking ['dT_LS', 'V10']
+    fold  3: ranking ['dT_LS', 'V10']
+    fold  4: ranking ['dT_LS', 'V10']
+    fold  5: ranking ['dT_LS', 'V10']
+    fold  6: ranking ['dT_LS', 'V10']
+    fold  7: ranking ['dT_LS', 'V10']
+    fold  8: ranking ['dT_LS', 'V10']
+    fold  9: ranking ['dT_LS', 'V10']
+    fold 10: ranking ['dT_LS', 'V10']
+    TOE 0.253 (single resamples 0.218 .. 0.277), kappa 0.344 (2488 s)
+                         pred. other       pred. event
+    true other         9838 ( 95.7 %)      444 (  4.3 %)
+    true event          151 ( 46.3 %)      175 ( 53.7 %)
+    added value: +14.3 points [+9.5, +19.5] (442 days)
+
+=== TOE and added value against the Phase-1 set (negative = better)
+
+ event model          set   TOE  dTOE  dTOE_low  dTOE_high
+breeze  kumo         base 0.110   NaN       NaN        NaN
+breeze  kumo  +transition 0.131 0.022     0.003      0.044
+breeze  kumo    +pressure 0.142 0.032     0.004      0.066
+breeze  kumo +convergence 0.121 0.011    -0.006      0.030
+breeze  kumo     +heating 0.142 0.032     0.011      0.053
+breeze  kumo   +stability 0.154 0.044     0.014      0.080
+breeze  kumo        +skin 0.110 0.000    -0.013      0.015
+breeze  kumo          all 0.253 0.143     0.095      0.195
+
+Results in results/phase2/20261204_kumo_breeze

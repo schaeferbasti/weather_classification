@@ -3,11 +3,25 @@
 Notes for the next session: where the project stands, what was done, what is open.
 **Update this file at the end of every session** (newest status at the top of "Current status").
 
-Last updated: 2026-12-04
+Last updated: 2026-12-06
 
 ---
 
-## Current status (2026-12-04)
+## Current status (2026-12-06)
+
+- **Kumo Phase 2 DONE on the cluster** (3 folders, one per event, from `~/Downloads/phase2/`) -> merged into
+  `results/phase2/20261204_kumo/` (summary.csv, run_<event>.log, added_value_kumo.png redrawn from the merged table).
+  Kumo DEGRADES with more predictors: base / all TOE % breeze 11.0 / 25.3, fog 34.3 / 47.4, HWE 2.5 / 2.4; every
+  breeze block except skin makes it worse (+1..+4). It raises far fewer alarms (fog all: 14/155 caught).
+  Checked locally (scratchpad `kumo_diag.py`, `kumo_diag2.py`, 10 folds, 1 resample): reproduced (breeze 15 -> 26,
+  fog 32 -> 47); standardising inputs changes nothing; no dependence on the test batch; LightGBM on the same rows is
+  fine (12 / 24). So a Kumo property (~600 in-context rows, 15 predictors), not a pipeline bug.
+- Overview figures redrawn with Kumo: `results/phase2/overview_all_models.png` and `_wide.png` (`--wide`, slide version).
+- **Presentation 9 Dec** (`~/Documents/1. Studium/PhD/Meetings/Presentation 26:12:09/`): new `CERRA.tex` (9 slides,
+  French) included in `Done.tex` (the user has since rewritten the other Done slides), CERRA frames in `ToDo.tex` and
+  `Questions.tex`, images in `img/cerra/`. Compiles (24 pages). Backup of the original .tex in the session scratchpad.
+
+## Status (2026-12-04)
 
 - **Overview figure** `results/phase2/overview_all_models.png` (+ `.csv`), script `src/phase2/plot_overview.py`
   (reads reference_with_kumo.csv + Phase-2 summary.csv, `all` set; nothing recomputed). Kumo Phase 2 NOT run:
