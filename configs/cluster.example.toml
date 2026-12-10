@@ -21,3 +21,9 @@ cpus = 4
 gpus = 1                     # SLURM --gres=gpu:1
 walltime = "12:00:00"
 property = ""
+
+[resources.download]         # CDS download chain (python -m src.download.chain): 1 core, internet access needed
+oar = "/nodes=1/core=1"
+walltime = "24:00:00"
+budget_hours = 23            # the job stops waiting/starting work after this; its successor continues
+property = ""

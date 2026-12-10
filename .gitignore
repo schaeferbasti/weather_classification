@@ -225,3 +225,6 @@ data/**/*.nc
 
 # Phase 3: machine-specific cluster settings
 configs/cluster.toml
+# CDS download chain: state, logs and temporary full-Europe files
+data/**/_state/
+data/**/_raw/

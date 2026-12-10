@@ -7,6 +7,24 @@ Last updated: 2026-12-09
 
 ---
 
+## Extra CERRA + ERA5 download for 2013/14 (2026-12-10, code done, NOT started)
+
+- User wants additional CERRA fields and ERA5 for the labelled period only (2013-06-30..2014-09-15), NOT the full
+  CERRA period (that would be ~2 years at the old speed; Phase 1+2 took ~3 weeks for 305 requests).
+- Code: `src/download/catalogue.py` (streams; names checked against the CDS catalogue + constraints),
+  `src/download/chain.py` (plan / status / submit / run / stop). Chained OAR jobs (SLURM via `configs/cluster.toml`):
+  each job submits its successor with a dependency, one CDS request at a time, request id saved before waiting
+  (reattach instead of resubmit), lock + heartbeat, crop CERRA, split to monthly files like Phases 1-2.
+- Plan: 300 requests. ERA5 first (115: local box hourly SL + PL 1000-500 hPa, synoptic box 850 hPa + SL), then CERRA
+  (185: height-level T/RH, cloud water/TKE, cloud layers/IWV, fluxes/Tmax/Tmin, height-level wind, PL cloud water,
+  PL 1000-500 hPa). CERRA ~1.4 M fields = ~5x Phase 1+2 -> raw files up to ~25 GB (`--max-fields` to lower).
+  Cost = 6 x fields; limits CERRA 90k, ERA5 SL 121k, ERA5 PL 60k.
+- Tested locally with a fake CDS client only (split identical to Phase-2 files, zip merge, retry, reattach, lock).
+  No CDS data request sent; only catalogue/constraints/costing calls.
+- Output default `data/phase3/download/{cerra,era5}/`, state in `_state/` (git-ignored). Loading code for the new
+  fields is not written yet.
+- Open: whether OAR compute nodes have internet (else `run` in tmux on the frontend).
+
 ## Phase 3 implementation (2026-12-10, code done, NOTHING run on the cluster yet)
 
 - Code in `src/phase3/` (uncommitted): `settings.py` (names, sets, grids), `models.py` (TabArena/AutoGluon linear,
