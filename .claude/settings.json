@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(oarstat *)",
+      "Bash(oarnodes *)",
+      "Bash(oarstat)",
+      "Bash(nvidia-smi -L)"
+    ]
+  }
+}
