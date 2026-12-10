@@ -4,7 +4,7 @@ This repository contains the code of an pipeline and its components to classify 
 
 ## Repository layout
 
-Code, data and results are split by phase of `Planning.md`; code shared by several phases is in `src/common/`.
+Code, data and results are split by phase of the project plan [`docs/Planning.md`](docs/Planning.md) (the working copy; edit it there); code shared by several phases is in `src/common/`.
 All commands run from the repository root (`python -m src.<phase>.<script>`).
 
 | Folder | Content |

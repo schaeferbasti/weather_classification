@@ -1,0 +1,13 @@
+event,model,cerra,cerra_p2,station,sun
+breeze,knn,12.0,12.2,13.1,24.7
+breeze,kumo,11.0,25.3,12.2,25.4
+breeze,lightgbm,10.0,9.7,13.4,26.2
+breeze,linear,11.2,11.8,15.0,24.4
+fog,knn,16.4,17.7,14.5,43.2
+fog,kumo,34.3,47.4,13.6,40.6
+fog,lightgbm,25.0,24.4,15.8,44.8
+fog,linear,23.4,26.0,13.2,42.0
+hwe,knn,3.2,3.4,3.0,51.8
+hwe,kumo,2.5,2.4,2.6,45.4
+hwe,lightgbm,2.2,2.2,2.2,44.5
+hwe,linear,3.3,2.9,3.0,42.5

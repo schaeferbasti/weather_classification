@@ -1,0 +1,10 @@
+event,model,sun,station,cerra,cerra_p2
+breeze,knn,0.813,0.931,0.93,0.944
+breeze,lightgbm,0.801,0.933,0.933,0.952
+breeze,linear,0.809,0.921,0.939,0.944
+fog,knn,0.609,0.936,0.88,0.889
+fog,lightgbm,0.561,0.922,0.861,0.847
+fog,linear,0.577,0.948,0.84,0.852
+hwe,knn,0.458,0.993,0.982,0.99
+hwe,lightgbm,0.506,0.995,0.977,0.992
+hwe,linear,0.574,0.995,0.992,0.994

@@ -222,3 +222,6 @@ __marimo__/
 # CERRA netCDF files (cropped downloads, ~0.5 GB): kept locally, not in git
 data/**/*.nc
 .DS_Store
+
+# Phase 3: machine-specific cluster settings
+configs/cluster.toml

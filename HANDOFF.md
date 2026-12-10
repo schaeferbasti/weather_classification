@@ -7,7 +7,42 @@ Last updated: 2026-12-09
 
 ---
 
-## Current status (2026-12-09)
+## Phase 3 design (2026-12-10, NOT implemented — wait for the user's go)
+
+- Rule: **all experiments run on the cluster** (Kumo always); prepare code + commands only.
+- Nested block CV (Planning.md 1.4). Decisions: predictor pool = all ~45 Phase-2 predictors for every event;
+  selection methods SFS (forward, TOE), F-test (ANOVA), LightGBM gain, LassoNet, CD-PFN — reuse the user's code from
+  https://github.com/schaeferbasti/SelectArena. Front passage left out of Phase 3.
+- Names (use consistently, see Planning.md 1.4): baselines B-P1-all, B-P1-SFS, B-P2-all (exist), B-P2-SFS (to run);
+  experiments P3-Threshold (first), P3-Selection, P3-Tuning, P3-Full. Counts experiment moved to Phase 4 (P4-Counts).
+  Always write "ROC AUC", never bare "AUC".
+- Classifiers in Phase 3: linear, KNN, LightGBM, Kumo + NEW SVM (RBF) and RealMLP (pytabkit); their baselines
+  must be run (cluster).
+- SFS always uses LightGBM as proxy model (as in SelectArena), for every classifier. So B-P1-SFS exists only for
+  LightGBM; rerun for the other five (old Phase-1 run selected with the classifier itself, Kumo with linear).
+- **Reminder for early January 2027:** ask the user to think about more CERRA data, ERA5 data and front passage.
+
+## Status (2026-12-10)
+
+- **Station data moved** by the user to `~/Documents/1. Studium/PhD/Weather Classification/Physics/Data/` (no longer in
+  ~/Downloads): pass `--station-dir` until the default in `station_hourly.py` is changed. The label xlsx in that
+  folder is a different copy (md5 differs, time column fails to parse); the default `PhD/Data/...xlsx` still works.
+- **AUC overview**: `run_station_benchmark --save-oof` saves sun/station out-of-fold P(event);
+  `plot_overview --metric AUC` -> `results/phase2/overview_all_models_wide_auc.png` (+csv), sun/station oof in
+  `results/phase1/20261210_reference_oof/` (TOE identical to the old reference.csv). Kumo NOT in it: its sun/station
+  rerun (~2 h) was stopped on request.
+- **Kumo diagnosis** (saved oof): breeze P2 "all" AUC 0.943 = others, best-threshold TOE 9.9 vs 25.3 at 0.5 ->
+  miscalibrated (median P of events 0.54). Fog: miscalibrated AND lower AUC (0.80-0.82 vs 0.85-0.90).
+- **Presentation moved to `Presentation 26:12:10`.** CERRA Phase-1 numbers there are now WITHOUT selection
+  (= Phase-2 `base`, identical to 4 decimals); station/sun references stay WITH selection (user's choice, no
+  rerun; a no-selection station rerun was made and deleted on request). Tables/figures from existing results in
+  `results/phase1/20261210_cerra_no_selection/` (reference_with_kumo.csv, bootstrap, reference_*.png, wide TOE/AUC).
+  Fog explanation: RH alone AUC station 0.92 vs CERRA 0.86; 23 % of non-fog hours as humid as 80 % of fog hours
+  in CERRA vs 14 % at the station (CERRA humid also without fog).
+- Presentation: new slides "Construction des jeux de données", "Protocole expérimental", "Modèles et calcul",
+  "Phase 2 : groupe A / B", "Vue d'ensemble : AUC" (30 pages).
+
+## Status (2026-12-09)
 
 - **Label sensitivity (Planning G.2) DONE** for linear/KNN/LightGBM, Phase 1 rapid set + sun/station references:
   `results/phase1/20261209_label_{exact,majority}/` (logs `results/phase1/run_label_*.log`). Exact and majority
@@ -245,8 +280,9 @@ Last updated: 2026-12-09
 
 ## The project in short
 
-Source plan: `~/Documents/1. Studium/PhD/Weather Classification/Planning.md` (Version 5; identical copy
-`climate_event_predictors_cerra_era5_v6_AS.md` in the data-foundry repo).
+Source plan: `docs/Planning.md` in this repo, the working copy since 2026-12-10; edit only this one.
+(Older copies, not updated any more: `~/Documents/1. Studium/PhD/Weather Classification/Planning.md` (Version 5) and
+`climate_event_predictors_cerra_era5_v6_AS.md` in the data-foundry repo.)
 
 **Goal:** classify local weather events at Dunkerque — sea breeze, fog, high-wind event (HWE), later front
 passage and low-level jet — from reanalysis data (CERRA, later ERA5) instead of in-situ measurements, and
@@ -353,7 +389,7 @@ Kumo plot ≈ 1.5 min. Selection with Kumo itself is far too slow → use `--fs-
 ## Useful locations
 | What | Where |
 |---|---|
-| Plan | `~/Documents/1. Studium/PhD/Weather Classification/Planning.md` |
+| Plan | `docs/Planning.md` (working copy; old copy in `~/Documents/1. Studium/PhD/Weather Classification/`) |
 | Label file | `~/Documents/1. Studium/PhD/Data/matrice_cluster_usa_AS_PlusFronts.xlsx` |
 | Phase-0 .mat | `~/Downloads/Physics/Data/EventsFromLocalMeteo_2020/` |
 | CERRA full download target | `~/Documents/1. Studium/PhD/Data/cerra_rapid/` (empty) |
