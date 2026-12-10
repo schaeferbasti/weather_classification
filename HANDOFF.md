@@ -3,11 +3,25 @@
 Notes for the next session: where the project stands, what was done, what is open.
 **Update this file at the end of every session** (newest status at the top of "Current status").
 
-Last updated: 2026-12-06
+Last updated: 2026-12-09
 
 ---
 
-## Current status (2026-12-06)
+## Current status (2026-12-09)
+
+- **Label sensitivity (Planning G.2) DONE** for linear/KNN/LightGBM, Phase 1 rapid set + sun/station references:
+  `results/phase1/20261209_label_{exact,majority}/` (logs `results/phase1/run_label_*.log`). Exact and majority
+  labels are IDENTICAL (286/144/47 event hours vs tolerant 326/155/54): the tolerant rule only adds edge hours.
+  TOE changes <= ~4 points; same picture (breeze CERRA 10.5-11.1 < station 12.4-14.5; fog CERRA 18-24 vs station
+  12-16; HWE ~equal). Kumo not rerun. Episode evaluation (+-1 h) NOT done.
+- **Quick front test** `src/phase2/front_test.py` (uncommitted) -> `results/phase2/20261209_front/`: sun / station /
+  CERRA 3-h changes (dT2m, dRH2m, dVvec, dp, R3h) / + theta_e850 gradient (Bolton, 150 km plane fit), its 3-h change,
+  zeta850. TOE %: linear 58/19/18/19, KNN 48/20/21/24, LightGBM 49/18/17/17. CERRA = station, spatial adds nothing.
+  Only ~7 % of alarms are true (fronts last 1-2 h). d_f / G_f (objective front mask) need a synoptic box -> ERA5.
+- Asked the user for the dates + label file of the "recent labelled period" (independent test); proposed writing an
+  ERA5 download script (local box + synoptic box) for the cluster. Not started.
+
+## Status (2026-12-06)
 
 - **Kumo Phase 2 DONE on the cluster** (3 folders, one per event, from `~/Downloads/phase2/`) -> merged into
   `results/phase2/20261204_kumo/` (summary.csv, run_<event>.log, added_value_kumo.png redrawn from the merged table).
