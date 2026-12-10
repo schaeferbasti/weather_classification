@@ -7,7 +7,22 @@ Last updated: 2026-12-09
 
 ---
 
-## Phase 3 design (2026-12-10, NOT implemented — wait for the user's go)
+## Phase 3 implementation (2026-12-10, code done, NOTHING run on the cluster yet)
+
+- Code in `src/phase3/` (uncommitted): `settings.py` (names, sets, grids), `models.py` (TabArena/AutoGluon linear,
+  KNN, LightGBM, RealMLP, Kumo-Tabular; sklearn SVM), `nested.py` (nested block CV, TOE, inner threshold),
+  `selection.py` (SFS with TabArena-LightGBM proxy, SelectArena rankers, per part), `scoring.py` (inner + outer
+  scores per configuration), `collect.py` (all choices from inner scores, summary/choices/bootstrap/stability),
+  `cluster.py` (OAR array jobs, SLURM alternative), `run.py` (CLI: tasks, submit, status, collect).
+- Cluster: `configs/cluster.example.toml` → copy to `configs/cluster.toml` (git-ignored); env from
+  `requirements-phase3.txt` (+ NVIDIA sdm for Kumo). 210 selection tasks, 2280 CPU + 270 GPU scoring tasks.
+- Smoke-tested locally only on a tiny subsample (935 rows, 2 draws) in a scratch venv: all stages + OAR/SLURM
+  dry runs work. Kumo wrapper NOT tested (needs GPU → first cluster task should be a single Kumo task).
+- Because of the TabArena implementations, all baselines (B-P1-all etc.) are recomputed in Phase 3; old Phase-1/2
+  numbers are not mixed in.
+- Not yet done: run on cluster; ROC AUC wording on slides/figure axis still "AUC".
+
+## Phase 3 design (2026-12-10)
 
 - Rule: **all experiments run on the cluster** (Kumo always); prepare code + commands only.
 - Nested block CV (Planning.md 1.4). Decisions: predictor pool = all ~45 Phase-2 predictors for every event;

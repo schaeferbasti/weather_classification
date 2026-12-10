@@ -1,0 +1,9 @@
+# Phase 3 (cluster environment, Python 3.13): on top of pandas / pyarrow / numpy / scikit-learn / matplotlib
+# SelectArena (selectors) pulls TabArena (model implementations) and AutoGluon at the pinned versions:
+selectarena[models] @ git+https://github.com/schaeferbasti/SelectArena.git@d94c5d7
+#   pinned there: tabarena @ 57d47e71cf256920a844f965f13c9ebeb121acdc,
+#   autogluon.tabular[lightgbm]>=1.6.3b20260917,!=1.6.3,<1.7, varselpfn>=0.2.0 (CD-PFN), lassonet>=0.0.22
+# Install with:  uv pip install --prerelease=allow -r requirements-phase3.txt
+# RealMLP: pytabkit comes with it. Kumo-Tabular (needs a GPU): NVIDIA sdm at TabArena's pin, without its dependencies:
+#   uv pip install --no-deps "git+https://github.com/NVIDIA/structured-data-models.git@98f61289c7a4e1bce3b33771223ac2e123b63f19"
+#   plus huggingface_hub and safetensors (weights from huggingface.co/nvidia/Kumo-Tabular)
