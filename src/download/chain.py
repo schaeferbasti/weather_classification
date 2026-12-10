@@ -368,14 +368,16 @@ def work(out: Path, raw_dir: Path, budget_hours: float | None, after: str | None
 # ---------------------------------------------------------------------------------------------------------
 # Scheduler (configs/cluster.toml, section [resources.download])
 # ---------------------------------------------------------------------------------------------------------
-def submit_job(out: Path, raw_dir: Path, after: str | None = None, dry_run: bool = False) -> None:
+def submit_job(out: Path, raw_dir: Path, after: str | None = None, dry_run: bool = False, chain: bool = True) -> None:
+    """``chain=False``: the job does not submit a successor (nodes without ``oarsub``; use oar/cds_driver.sh)."""
     from src.phase3.cluster import _setup_lines, load_config
 
     cfg = load_config()
-    res = cfg["resources"]["download"]
+    res = cfg["resources"]["download"]  # its own "python" may override the global one (download env)
     logs = (out / "_state" / "logs").resolve()
     logs.mkdir(parents=True, exist_ok=True)
-    args = f"run --chain --out {shlex.quote(str(out.resolve()))} --raw-dir {shlex.quote(str(raw_dir.resolve()))}"
+    args = ("run --chain" if chain else "run") + f" --out {shlex.quote(str(out.resolve()))}"
+    args += f" --raw-dir {shlex.quote(str(raw_dir.resolve()))}"
     args += f" --budget-hours {res.get('budget_hours', 23)}"
     scheduler = cfg.get("scheduler", "oar")
     if scheduler == "oar":
@@ -388,7 +390,7 @@ def submit_job(out: Path, raw_dir: Path, after: str | None = None, dry_run: bool
             head.append(f"#OAR -p {res['property']}")
         script = out / "_state" / "cds_chain.oar.sh"
         command = ["oarsub", "-S", str(script.resolve())] + (["-a", after] if after else [])
-        run_line = f'{cfg.get("python", "python")} -m src.download.chain {args}'
+        run_line = f'{res.get("python", cfg.get("python", "python"))} -m src.download.chain {args}'
     elif scheduler == "slurm":
         head = ["#!/bin/bash", "#SBATCH --job-name=cds_chain", f"#SBATCH --time={res['walltime']}",
                 "#SBATCH --cpus-per-task=1", f"#SBATCH --output={logs}/cds_chain.%j.out",
@@ -397,7 +399,7 @@ def submit_job(out: Path, raw_dir: Path, after: str | None = None, dry_run: bool
             head.append(f"#SBATCH --partition={cfg['queue']}")
         script = out / "_state" / "cds_chain.slurm.sh"
         command = ["sbatch"] + ([f"--dependency=afterany:{after}"] if after else []) + [str(script.resolve())]
-        run_line = f'{cfg.get("python", "python")} -m src.download.chain {args}'
+        run_line = f'{res.get("python", cfg.get("python", "python"))} -m src.download.chain {args}'
     else:
         raise SystemExit(f"unknown scheduler {scheduler!r}")
     script.write_text("\n".join(head + _setup_lines(cfg) + [run_line]) + "\n")
@@ -474,6 +476,7 @@ def main(argv=None) -> None:
     q = common(sub.add_parser("submit"))
     q.add_argument("--raw-dir", type=Path, default=None)
     q.add_argument("--dry-run", action="store_true")
+    q.add_argument("--no-chain", action="store_true", help="no successor job (compute nodes without oarsub)")
     common(sub.add_parser("stop"))
     a = p.parse_args(argv)
     a.out = a.out.expanduser()
@@ -486,7 +489,7 @@ def main(argv=None) -> None:
         work(a.out, raw_dir, a.budget_hours, a.after, a.chain)
     elif a.command == "submit":
         load_plan(a.out)
-        submit_job(a.out, raw_dir, dry_run=a.dry_run)
+        submit_job(a.out, raw_dir, dry_run=a.dry_run, chain=not a.no_chain)
     elif a.command == "stop":
         (State(a.out).dir / "STOP").touch()
         print("STOP written: the worker stops after its current step, no new job. Delete the file to resume.")

@@ -7,6 +7,48 @@ Last updated: 2026-12-09
 
 ---
 
+## calculco setup (2026-12-10, evening; nothing submitted yet)
+
+- `configs/cluster.toml` created (git-ignored). Phase 3 env = existing `~/venvs/selectarena` (TabArena, AutoGluon
+  1.6.4b, pytabkit, varselpfn, sdm; pandas 2.3.3; **lassonet missing** -> only `pool_lassonet` needs it).
+  Download env = `~/venvs/weather` (cdsapi, ecmwf-datastores, xarray, netCDF4) via new optional
+  `[resources.download] python` (2-line change in `src/download/chain.py`).
+- `data/phase3/download` -> symlink to `/nfs/data/unprotected/lisic/bschafer/weather_cds_phase3` ($HOME at 58/100 GB,
+  raw CERRA files up to ~25 GB). `chain plan` written there (300 requests); `submit --dry-run` OK.
+- Prepared, not submitted: `oar/phase3_kumo_test.oar` (1 Kumo task: breeze, outer 1, p1_all; GPU, 3 h) and
+  `oar/check_node_network.oar` (CDS/HF reachable + oarsub from a compute node, 5 min).
+- `~/.cdsapirc` now on calculco (mode 600; the user's copy in `configs/` was moved there). CDS login OK.
+- Check job 29085: compute nodes reach CDS + Hugging Face, but have **no oarsub/oarstat** -> the self-chaining
+  jobs cannot work. New: `chain submit --no-chain` and `oar/cds_driver.sh` (light loop on the FRONT END, nohup,
+  submits one download job at a time and waits for it). Driver NOT started yet.
+- **GPU gotcha:** `/gpu=1` alone also matches CPU nodes (their `gpu` value is empty); Kumo test 29086 landed on
+  chimay07 and failed ("CUDA is not available"). Fixed with `-p "gpumodel<>''"` (A100 nodes chimay31-35) in the test
+  script and in `cluster.toml` [resources.gpu]. The Phase-2 Kumo jobs (`oar/phase2_kumo.oar`) ran on chimay01, so
+  most likely on CPU. Kumo test resubmitted as 29087.
+- **chimay31 GPUs are invisible to jobs** (29087 with /gpu=1/core=4, 29089 with a whole GPU: "No devices found").
+  Diagnostic `oar/check_gpu.oar` (29090) on chimay33: GPU visible, torch CUDA OK, no module needed. GPU request now
+  `/host=1/gpu=1` + `-p "gpumodel<>'' AND host<>'chimay31'"` (test script + cluster.toml). Possibly report chimay31
+  to the admins.
+- **Kumo test OK** (29092, chimay33, A100): one task (breeze, outer 1, p1_all, 20 draws x 10 parts) = 100 s, 3 GB RAM,
+  output `results/phase3/20261210_kumo_test/scores/...`. ROC AUC per part 0.92-0.97 (outer block 1: 0.921),
+  consistent with Phase 2 (0.943). Blocks 4-6 have no breeze. -> The Phase-3 array jobs can be submitted.
+- Installed into `~/venvs/selectarena`: lassonet 0.0.22 (+ sortedcontainers) and ConfigSpace 1.2.2 (+ more-itertools;
+  TabArena's LightGBM/RealMLP tuning grids need it). Nothing else changed in that venv.
+- **Phase 3 SUBMITTED** 2026-12-10 ~19:10, run `20261210_p3` (`results/phase3/20261210_p3/`, logs in `logs/`):
+  selection 210 tasks (OAR 29094-29303), score CPU no-selection 1230 (29304-30533), score GPU no-selection 60
+  (30534-30593). **Still to submit when the selection is done:** `python -m src.phase3.run submit --run 20261210_p3
+  --stage score` (all score tasks; existing outputs are skipped), then `status` / `collect`.
+- **Apparent per-user cap ~192 running cores** (inferred: ~1000 cores free, but I stay at 47 x 4 cores + 1, user wsi
+  at exactly 192; not confirmed by the admins). User decision (2026-12-10 19:28): **2 cores for linear, KNN, SVM**,
+  4 for the rest. Code: new resource `cpu_small` (`SMALL_CLASSIFIERS` in `run.py`, `[resources.cpu_small]` in
+  `cluster.toml` + example; falls back to `cpu` if missing). Task files now `score_{cpu,cpu_small,gpu}[_noselection].txt`.
+  The 690 waiting linear/KNN/SVM subjobs of array 29304 were deleted (oardel; they show as Error with FRAG_JOB_REQUEST)
+  and resubmitted as array **30597** (`p3_20261210_p3`, 2 cores). Array 29304 keeps 540 LightGBM/RealMLP tasks.
+  `--stage score` later submits all three resource classes.
+- New user-level skill `~/.claude/skills/check-jobs/` (cluster status across all repos).
+- **Download driver STARTED** 2026-12-10 18:42 (front end `ritchie`, pid 615660, log
+  `data/phase3/download/_state/driver.log`); first job 29088 did 3 requests in 5 min (ERA5 invariants + sl 201306).
+
 ## Extra CERRA + ERA5 download for 2013/14 (2026-12-10, code done, NOT started)
 
 - User wants additional CERRA fields and ERA5 for the labelled period only (2013-06-30..2014-09-15), NOT the full

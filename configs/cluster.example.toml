@@ -15,6 +15,12 @@ cpus = 4                     # SLURM --cpus-per-task
 walltime = "12:00:00"
 property = ""                # OAR -p, e.g. "cluster='xyz'"
 
+[resources.cpu_small]        # cheap classifiers (linear, KNN, SVM); without this section they use [resources.cpu]
+oar = "/nodes=1/core=2"
+cpus = 2
+walltime = "12:00:00"
+property = ""
+
 [resources.gpu]              # Kumo-Tabular
 oar = "/nodes=1/gpu=1/core=4"
 cpus = 4

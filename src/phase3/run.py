@@ -32,6 +32,8 @@ from src.phase3.settings import (BLOCKS, EVENTS, N_RESAMPLES, RANKERS, RECIPES, 
 
 DATASET = data_dir(2) / "cerra_dataset" / "dataset.parquet"
 GPU_CLASSIFIERS = {"kumo"}  # TabArena's Kumo-Tabular needs a GPU
+SMALL_CLASSIFIERS = {"linear", "knn", "svm"}  # cheap models: resource "cpu_small" (2 cores on calculco)
+RESOURCES = ("cpu", "cpu_small", "gpu")
 CHUNK = {TUNING_RECIPE: 3}  # configurations per task (default: all configurations of a recipe in one task)
 
 
@@ -61,13 +63,14 @@ def selection_tasks(run: str, events, out_root) -> list[str]:
 
 
 def score_tasks(run: str, events, classifiers, recipes, out_root) -> dict[str, list[str]]:
-    """Task lines by resource ("cpu"/"gpu") and whether they need the selection stage."""
+    """Task lines by resource ("cpu"/"cpu_small"/"gpu") and whether they need the selection stage."""
     from src.phase3.scoring import configurations
 
     out = {}
     for event in events:
         for classifier in classifiers:
-            resource = "gpu" if classifier in GPU_CLASSIFIERS else "cpu"
+            resource = ("gpu" if classifier in GPU_CLASSIFIERS else
+                        "cpu_small" if classifier in SMALL_CLASSIFIERS else "cpu")
             for recipe in recipes:
                 if recipe == TUNING_RECIPE and classifier == "kumo":
                     continue  # no search space: P3-Tuning of Kumo-Tabular = p1_all
@@ -88,7 +91,7 @@ def write_tasks(args) -> None:
     target.mkdir(parents=True, exist_ok=True)
     files = {"selection.txt": selection_tasks(args.run, args.events, args.out_root)}
     score = score_tasks(args.run, args.events, args.classifiers, args.recipes, args.out_root)
-    for resource in ("cpu", "gpu"):
+    for resource in RESOURCES:
         files[f"score_{resource}.txt"] = score.get((resource, False), []) + score.get((resource, True), [])
         files[f"score_{resource}_noselection.txt"] = score.get((resource, False), [])
     for name, lines in files.items():
@@ -108,7 +111,9 @@ def status(args) -> None:
     missing_sel = [line for line in (tasks / "selection.txt").read_text().splitlines()
                    if not selection_path(out, *_selection_key(line)).exists()]
     print(f"selection: {len(missing_sel)} of {len((tasks / 'selection.txt').read_text().splitlines())} tasks missing")
-    for resource in ("cpu", "gpu"):
+    for resource in RESOURCES:
+        if not (tasks / f"score_{resource}.txt").exists():
+            continue
         lines = (tasks / f"score_{resource}.txt").read_text().splitlines()
         missing = []
         for line in lines:
@@ -154,7 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = common(sub.add_parser("submit", help="submit a task list as an array job"))
     p.add_argument("--stage", choices=["selection", "score", "score-noselection"])
     p.add_argument("--task-file", type=Path, help="submit this task list instead (e.g. missing_score_cpu.txt)")
-    p.add_argument("--resource", choices=["cpu", "gpu"], default="cpu", help="with --task-file")
+    p.add_argument("--resource", choices=list(RESOURCES), default="cpu", help="with --task-file")
     p.add_argument("--dry-run", action="store_true", help="write the job script, print the command, do not submit")
 
     p = common(sub.add_parser("status", help="count missing outputs"))
@@ -197,7 +202,7 @@ def main(argv=None) -> None:
             submit(tasks / "selection.txt", "cpu", f"p3sel_{args.run}", out, args.dry_run)
         else:
             suffix = "_noselection" if args.stage == "score-noselection" else ""
-            for resource in ("cpu", "gpu"):
+            for resource in RESOURCES:
                 submit(tasks / f"score_{resource}{suffix}.txt", resource, f"p3{resource}_{args.run}", out,
                        args.dry_run)
     elif args.command == "status":

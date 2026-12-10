@@ -1,0 +1,23 @@
+#!/bin/bash
+# Phase-2 Kumo run for one event. Submit from the repo root:
+#   oarsub -S "./oar/phase2_kumo.oar breeze"   (and fog, hwe)
+#OAR -l /gpu=1/core=8,walltime=10:00:00
+#OAR -q default
+#OAR -n weather_p2_kumo
+#OAR -O /nfs/data/unprotected/lisic/bschafer/weather_oar_out/OAR.%jobid%.out
+#OAR -E /nfs/data/unprotected/lisic/bschafer/weather_oar_out/OAR.%jobid%.err
+
+set -eo pipefail
+. /nfs/opt/env/env.sh
+export HF_HUB_DISABLE_PROGRESS_BARS=1
+set -u
+
+EVENT="$1"
+RUN_DATE="${RUN_DATE:-$(date +%Y%m%d)}"
+cd /nfs/home/lisic/bschafer/5_weather/weather_classification
+echo "OAR job ${OAR_JOB_ID:-?} on $(hostname), event ${EVENT}"
+nvidia-smi -L || true
+
+/nfs/home/lisic/bschafer/venvs/weather/bin/python -m src.phase2.run_experiment \
+    --models kumo --events "${EVENT}" \
+    --out-dir "results/phase2/${RUN_DATE}_kumo_${EVENT}"

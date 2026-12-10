@@ -1,0 +1,30 @@
+#!/bin/bash
+# Phase 3: ONE Kumo-Tabular scoring task as a test before the array jobs (Kumo wrapper never ran on a GPU).
+# breeze, outer block 1, recipe p1_all (B-P1-all), default config: 9 inner folds + outer fold, 20 draws each.
+# Submit from the repo root:   oarsub -S ./oar/phase3_kumo_test.oar
+# Output: results/phase3/20261210_kumo_test/ (per-task score files; the run name is only used for this test).
+#OAR -l /host=1/gpu=1,walltime=3:00:00
+#OAR -q default
+#OAR -p gpumodel<>'' AND host<>'chimay31'
+#OAR -n p3_kumo_test
+#OAR -O /nfs/data/unprotected/lisic/bschafer/weather_oar_out/p3_kumo_test.%jobid%.out
+#OAR -E /nfs/data/unprotected/lisic/bschafer/weather_oar_out/p3_kumo_test.%jobid%.err
+
+set -eo pipefail
+. /nfs/opt/env/env.sh
+export HF_HUB_DISABLE_PROGRESS_BARS=1
+set -u
+
+cd /nfs/home/lisic/bschafer/5_weather/weather_classification
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+export P3_NUM_CPUS=$(wc -l < "$OAR_NODEFILE")
+export OMP_NUM_THREADS="$P3_NUM_CPUS" MKL_NUM_THREADS="$P3_NUM_CPUS"
+echo "OAR job ${OAR_JOB_ID:-?} on $(hostname), $P3_NUM_CPUS cores, start $(date)"
+nvidia-smi -L || true
+/nfs/home/lisic/bschafer/venvs/selectarena/bin/python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+
+/usr/bin/time -v /nfs/home/lisic/bschafer/venvs/selectarena/bin/python -m src.phase3.run score \
+    --run 20261210_kumo_test --event breeze --classifier kumo --outer 1 --recipe p1_all --configs 0:1
+
+echo "end $(date)"
+ls -la results/phase3/20261210_kumo_test

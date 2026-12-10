@@ -1,0 +1,17 @@
+#!/bin/bash
+# Diagnostic: does an OAR job see its GPU? Submit from the repo root:  oarsub -S ./oar/check_gpu.oar
+#OAR -l /host=1/gpu=1,walltime=0:05:00
+#OAR -q default
+#OAR -p host='chimay33'
+#OAR -n check_gpu
+#OAR -O /nfs/data/unprotected/lisic/bschafer/weather_oar_out/check_gpu.%jobid%.out
+#OAR -E /nfs/data/unprotected/lisic/bschafer/weather_oar_out/check_gpu.%jobid%.err
+echo "node $(hostname), job $OAR_JOB_ID"
+echo "--- before env.sh"; echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES-unset}"; ls -l /dev/nvidia* 2>&1; nvidia-smi -L 2>&1
+. /nfs/opt/env/env.sh
+echo "--- after env.sh"; echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES-unset}"; nvidia-smi -L 2>&1
+echo "--- cgroup"; cat /proc/self/cgroup
+for f in $(grep -oE '[^:]+$' /proc/self/cgroup | sort -u); do cat /sys/fs/cgroup/devices$f/devices.list 2>/dev/null; done | head
+echo "--- OAR env"; env | grep -E '^OAR|GPU|CUDA' | sort
+echo "--- resources"; cat "$OAR_RESOURCE_PROPERTIES_FILE" 2>/dev/null | grep -oE "(gpu|gpudevice|host)\s*=\s*'[^']*'" | sort | uniq -c
+echo "--- torch"; /nfs/home/lisic/bschafer/venvs/selectarena/bin/python -c "import torch; print('torch', torch.__version__, 'cuda build', torch.version.cuda, 'available', torch.cuda.is_available())" 2>&1 | tail -2

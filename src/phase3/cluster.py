@@ -37,9 +37,9 @@ def _setup_lines(cfg: dict) -> list[str]:
 
 
 def oar_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
-    res = cfg["resources"][resource]
+    res = cfg["resources"].get(resource) or cfg["resources"]["cpu"]  # cpu_small falls back to cpu
     lines = ["#!/bin/bash", f"#OAR -n {job_name}", f"#OAR -l {res['oar']},walltime={res['walltime']}",
-             f"#OAR -O {log_dir}/%jobname%.%jobid%.out", f"#OAR -E {log_dir}/%jobname%.%jobid%.err"]
+             f"#OAR -O {log_dir}/{job_name}.%jobid%.out", f"#OAR -E {log_dir}/{job_name}.%jobid%.err"]  # OAR here does not expand %jobname%
     if cfg.get("queue"):
         lines.append(f"#OAR -q {cfg['queue']}")
     if res.get("property"):
@@ -54,7 +54,7 @@ def oar_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
 
 
 def slurm_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
-    res = cfg["resources"][resource]
+    res = cfg["resources"].get(resource) or cfg["resources"]["cpu"]  # cpu_small falls back to cpu
     lines = ["#!/bin/bash", f"#SBATCH --job-name={job_name}", f"#SBATCH --time={res['walltime']}",
              f"#SBATCH --cpus-per-task={res.get('cpus', 4)}", f"#SBATCH --output={log_dir}/%x.%A_%a.out",
              f"#SBATCH --error={log_dir}/%x.%A_%a.err"]

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Before the CDS download chain: can a compute node reach the CDS, and submit/inspect OAR jobs (successor jobs)?
+# Submit from the repo root:   oarsub -S ./oar/check_node_network.oar
+#OAR -l /nodes=1/core=1,walltime=0:05:00
+#OAR -q default
+#OAR -n check_network
+#OAR -O /nfs/data/unprotected/lisic/bschafer/weather_oar_out/check_network.%jobid%.out
+#OAR -E /nfs/data/unprotected/lisic/bschafer/weather_oar_out/check_network.%jobid%.err
+
+. /nfs/opt/env/env.sh
+echo "node $(hostname)"
+echo -n "CDS: ";         curl -s -o /dev/null -w "%{http_code}\n" --max-time 30 https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-single-levels || echo "no connection"
+echo -n "HuggingFace: "; curl -s -o /dev/null -w "%{http_code}\n" --max-time 30 https://huggingface.co || echo "no connection"
+echo -n "oarsub: ";      command -v oarsub || echo "not found"
+echo -n "oarstat: ";     oarstat -s -j "$OAR_JOB_ID" || echo "failed"

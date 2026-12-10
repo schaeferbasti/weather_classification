@@ -228,3 +228,6 @@ configs/cluster.toml
 # CDS download chain: state, logs and temporary full-Europe files
 data/**/_state/
 data/**/_raw/
+
+# machine-specific link to the download folder on /nfs/data (src.download.chain)
+data/phase3/download
