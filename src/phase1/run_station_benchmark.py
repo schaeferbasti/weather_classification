@@ -49,8 +49,12 @@ STYLE = {"sun": ("Sun only (baseline)", "#eb6834", "o", -0.2),
          "cerra": ("CERRA", "#1baf7a", "D", 0.32)}
 
 
-def compare_inputs(station: pd.DataFrame, event: str, model: str, cerra_run: Path | None = None) -> list[dict]:
-    """Bagged scores (every hour counted once) of the sun, the station and, if given, CERRA."""
+def compare_inputs(station: pd.DataFrame, event: str, model: str, cerra_run: Path | None = None,
+                   oof_dir: Path | None = None) -> list[dict]:
+    """Bagged scores (every hour counted once) of the sun, the station and, if given, CERRA.
+
+    With ``oof_dir`` the out-of-fold P(event) of sun and station are saved as ``<event>_<input>_<model>_oof.parquet``
+    (needed for threshold-free measures such as AUC, src/phase2/plot_overview.py --metric auc)."""
     df, target, settings, cerra = station, f"y_{event}", {"fs_model": SELECTION_MODEL.get(model)}, None
     if cerra_run is not None:
         stem = cerra_run / f"{event}_rapid_{model}"
@@ -64,8 +68,12 @@ def compare_inputs(station: pd.DataFrame, event: str, model: str, cerra_run: Pat
                                                 "feature_selection", "fs_model", "threshold", "seed")}
 
     inputs = {"sun": ["S_sun"], "station": STATION_SETS[event]}
-    scores = {name: run_experiment(df, target, cols, model, verbose=False, **settings)["bagged"]
-              for name, cols in inputs.items()}
+    scores = {}
+    for name, cols in inputs.items():
+        res = run_experiment(df, target, cols, model, verbose=False, **settings)
+        scores[name] = res["bagged"]
+        if oof_dir is not None:
+            res["oof"].to_parquet(oof_dir / f"{event}_{name}_{model}_oof.parquet", index=False)
     if cerra is not None:
         scores["cerra"] = cerra["bagged"]
     return [{"event": event, "model": model, "input": name, "n_hours": len(df), "n_events": int(df[target].sum()),
@@ -146,6 +154,8 @@ def main():
     p.add_argument("--out-dir", type=Path, default=None)
     p.add_argument("--from-csv", type=Path, default=None,
                    help="redraw the figures from an existing reference.csv, nothing is recomputed")
+    p.add_argument("--save-oof", action="store_true",
+                   help="also save the out-of-fold P(event) of sun and station (for AUC)")
     a = p.parse_args()
     out_dir = a.out_dir or a.cerra_run or (a.from_csv.parent if a.from_csv else BENCHMARK_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -155,7 +165,8 @@ def main():
     else:
         station = load_station_hourly(a.station_dir.expanduser(), a.label_file.expanduser())
         result = pd.DataFrame([row for model in a.models for event in a.events
-                               for row in compare_inputs(station, event, model, a.cerra_run)])
+                               for row in compare_inputs(station, event, model, a.cerra_run,
+                                                         out_dir if a.save_oof else None)])
         result.to_csv(out_dir / "reference.csv", index=False, float_format="%.4f")
     for model in result["model"].unique():
         fig = plot_references(result[result["model"] == model], model)

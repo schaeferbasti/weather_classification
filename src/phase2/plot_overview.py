@@ -27,6 +27,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from src.common.paths import results_dir
@@ -52,6 +53,37 @@ def load_table(references: list[Path], phase2_runs: list[Path]) -> pd.DataFrame:
     if table["n_hours"].nunique() != 1:
         raise ValueError(f"Results on different hours: {sorted(table['n_hours'].unique())}")
     return table.assign(TOE=100 * table["TOE"])
+
+
+def load_auc_table(reference_oofs: list[Path], phase1_runs: list[Path], phase2_runs: list[Path]) -> pd.DataFrame:
+    """event, model, input, n_hours, AUC from the saved out-of-fold P(event) (threshold-free, higher = better).
+
+    sun / station: ``run_station_benchmark --save-oof`` folders (``<event>_<input>_<model>_oof.parquet``);
+    cerra: Phase-1 runs (``<event>_rapid_<model>_oof.parquet``); cerra_p2: Phase-2 runs (``<event>_<model>_all_oof``).
+    Missing files are skipped, so a classifier without all four inputs is simply not drawn.
+    """
+    from sklearn.metrics import roc_auc_score
+
+    patterns = [(d, "{event}_{input}_{model}_oof.parquet", ("sun", "station")) for d in reference_oofs]
+    patterns += [(d, "{event}_rapid_{model}_oof.parquet", ("cerra",)) for d in phase1_runs]
+    patterns += [(d, "{event}_{model}_all_oof.parquet", ("cerra_p2",)) for d in phase2_runs]
+    rows, hours = [], None
+    for folder, pattern, inputs in patterns:
+        for event in EVENT_TITLES:
+            for model in MODEL_TITLES:
+                for name in inputs:
+                    path = folder / pattern.format(event=event, input=name, model=model)
+                    if not path.exists():
+                        continue
+                    oof = pd.read_parquet(path).sort_values("valid_time")
+                    hours = oof["valid_time"].to_numpy() if hours is None else hours
+                    if len(oof) != len(hours) or (oof["valid_time"].to_numpy() != hours).any():
+                        raise ValueError(f"{path}: different hours")
+                    rows.append({"event": event, "model": model, "input": name, "n_hours": len(oof),
+                                 "AUC": roc_auc_score(oof["y"], oof["p_mean"])})
+    table = pd.DataFrame(rows).drop_duplicates(["event", "model", "input"], keep="last")
+    complete = table.groupby(["event", "model"])["input"].transform("nunique") == len(STYLE)
+    return table[complete]
 
 
 def _draw_row(ax, y: float, toe: pd.Series, legend: bool):
@@ -94,15 +126,18 @@ def plot_overview(table: pd.DataFrame):
     return fig
 
 
-def plot_overview_wide(table: pd.DataFrame):
-    """Slide version: the three events side by side, markers only (numbers go into a table)."""
+def plot_overview_wide(table: pd.DataFrame, metric: str = "TOE"):
+    """Slide version: the three events side by side, markers only (numbers go into a table).
+
+    ``metric`` "TOE" (%, lower is better, axis from 0) or "AUC" (higher is better, axis from 0.5 = chance).
+    """
     events = [e for e in EVENT_TITLES if e in set(table["event"])]
     models = [m for m in MODEL_TITLES if m in set(table["model"])]
     fig, axes = plt.subplots(1, len(events), figsize=(13, 1.9 + 0.75 * len(models)), sharey=True,
                              layout="constrained", squeeze=False)
     for ax, event in zip(axes[0], events):
         for j, model in enumerate(models):
-            toe = table[(table["event"] == event) & (table["model"] == model)].set_index("input")["TOE"]
+            toe = table[(table["event"] == event) & (table["model"] == model)].set_index("input")[metric]
             low, high = sorted([toe["sun"], toe["station"]])
             ax.plot([low, high], [j, j], color="#e1e0d9", lw=10, solid_capstyle="butt", zorder=1)
             for name, (label, color, marker) in STYLE.items():
@@ -112,9 +147,15 @@ def plot_overview_wide(table: pd.DataFrame):
                             label=label if (ax is axes[0, 0] and j == 0) else None)
         ax.set_yticks(range(len(models)), [MODEL_TITLES[m] for m in models], fontsize=13)
         ax.set_ylim(len(models) - 0.5, -0.5)
-        ax.set_xlim(0, max(50.0, table["TOE"].max() + 3))
+        if metric == "AUC":
+            ax.axvline(0.5, color="#b5b3ad", lw=1, ls="--", zorder=0)
+            ax.set_xlim(min(0.5, np.floor(20 * table["AUC"].min()) / 20 - 0.02), 1.015)
+            ax.set_xticks(np.arange(0.5, 1.01, 0.1))
+            ax.set_xlabel("AUC, higher is better (0.5 = chance)", fontsize=12)
+        else:
+            ax.set_xlim(0, max(50.0, table["TOE"].max() + 3))
+            ax.set_xlabel("TOE (%), lower is better", fontsize=12)
         ax.set_title(EVENT_TITLES[event], fontsize=15, fontweight="bold")
-        ax.set_xlabel("TOE (%), lower is better", fontsize=12)
         ax.tick_params(axis="x", labelsize=11)
         ax.spines[["top", "right"]].set_visible(False)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=4, frameon=False,
@@ -129,7 +170,24 @@ def main():
     p.add_argument("--phase2-runs", type=Path, nargs="+", default=[results_dir(2) / "20261204_1200"])
     p.add_argument("--out", type=Path, default=results_dir(2) / "overview_all_models.png")
     p.add_argument("--wide", action="store_true", help="slide version: events side by side, no numbers")
+    p.add_argument("--metric", default="TOE", choices=["TOE", "AUC"],
+                   help="AUC: threshold-free, from saved out-of-fold probabilities (implies --wide)")
+    p.add_argument("--reference-oofs", type=Path, nargs="+", default=[results_dir(1) / "20261210_reference_oof"],
+                   help="for AUC: run_station_benchmark --save-oof folders")
+    p.add_argument("--phase1-runs", type=Path, nargs="+", default=[results_dir(1) / "20261130_1115"],
+                   help="for AUC: Phase-1 CERRA run folders")
     a = p.parse_args()
+    if a.metric == "AUC":
+        table = load_auc_table(a.reference_oofs, a.phase1_runs, a.phase2_runs)
+        fig = plot_overview_wide(table, "AUC")
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(a.out, dpi=110)
+        plt.close(fig)
+        pivot = table.pivot_table(index=["event", "model"], columns="input", values="AUC").reindex(columns=list(STYLE))
+        pivot.round(3).to_csv(a.out.with_suffix(".csv"))
+        print(pivot.round(3).to_string())
+        print(f"\nWritten to {a.out}")
+        return
     table = load_table(a.references, a.phase2_runs)
     fig = plot_overview_wide(table) if a.wide else plot_overview(table)
     a.out.parent.mkdir(parents=True, exist_ok=True)
