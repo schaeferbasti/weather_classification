@@ -7,6 +7,30 @@ Last updated: 2026-12-09
 
 ---
 
+## 2026-12-15 16:12 check-jobs: CDS driver restarted, Phase-3 collect
+
+- Phase 3 `20261210_p3`: `status` 0 missing in all stages -> `collect` done (exit 0, ~6 min on the front end):
+  `results/phase3/20261210_p3/collect/` (summary, choices, bootstrap, selection_stability .csv, oof.parquet). Not analysed yet.
+- CDS chain at 109/300. The driver (pid 615660) hung in its wait loop after both 33892 (~39 h) and 33921 (~6 h)
+  ended; its log on `/nfs/data/unprotected` gave I/O errors (cluster problem, per the user). 33892 died with
+  exit 135 (SIGBUS) during an 18 GB download on chimay01, same cause; no attempts lost.
+- Driver killed and **restarted with the log in `$HOME`**: pid 1464895, `~/cds_driver.log` (the old
+  `_state/driver.log` is no longer written). First job 34133 reattaches CDS request d7bf37d7 (hlt_fc1_201306).
+
+## 2026-12-11 16:45 check-jobs: visu2 failures fixed, missing Phase-3 score tasks submitted
+
+- Selection of `20261210_p3` complete (210/210). No-selection scoring ended with 67 failures, all on **visu2**
+  (RTX8000, old driver CUDA 12.8): 47 GPU tasks (array 30534) "CUDA is not available" (`gpumodel<>''` also matched
+  visu1/2), 20 RealMLP CPU tasks (array 31369) "NVIDIA driver too old" (torch sees the GPU on a CPU job).
+  10 RealMLP jobs of 31369 were killed by oardel on 10 Dec 23:11 (not in these notes).
+- `configs/cluster.toml` (git-ignored): `[resources.cpu] property = "host NOT IN ('visu1','visu2')"`,
+  `[resources.gpu] property = "gpumodel='A100' AND host<>'chimay31'"` (= chimay32/33). `cluster.example.toml` NOT changed.
+- `status --write-missing`, then `submit --task-file missing_score_<r>.txt --resource <r>` (only missing tasks,
+  incl. the with-selection scoring): arrays **32561** cpu 443 x 4 cores, **33004** cpu_small 630 x 2 cores,
+  **33634** gpu 257 x whole A100; all walltime 12 h, job name `p3_20261210_p3`. At submit: 46 cpu running
+  (~185 cores, the apparent cap), rest waiting.
+- Then: `status`, `collect`. Optionally report chimay31 (GPUs invisible) and visu2 (old driver) to the admins.
+
 ## calculco setup (2026-12-10, evening; nothing submitted yet)
 
 - `configs/cluster.toml` created (git-ignored). Phase 3 env = existing `~/venvs/selectarena` (TabArena, AutoGluon
