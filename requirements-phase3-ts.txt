@@ -1,0 +1,11 @@
+# Environment of the Phase-3 time-series models (src/phase3/ts_models.py, embed.py): own venv on the cluster,
+# e.g. ~/venvs/tsmodels, because momentfm may need other library versions than AutoGluon / TabArena.
+# Versions are not pinned yet: after the install, freeze them here (pip freeze) for reproducibility.
+numpy
+pandas
+pyarrow
+scikit-learn
+aeon            # MiniRocket, KNeighborsTimeSeriesClassifier (DTW)
+torch           # MOMENT, Mantis (GPU)
+momentfm        # MOMENT-1-large (AutonLab, MIT)
+mantis-tsfm     # Mantis-8M (Huawei Noah's Ark, Apache-2.0)
