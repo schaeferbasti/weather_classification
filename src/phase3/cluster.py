@@ -28,16 +28,31 @@ def load_config(path: Path = CONFIG) -> dict:
     return tomllib.loads(Path(path).read_text())
 
 
-def _setup_lines(cfg: dict) -> list[str]:
+def _resource(cfg: dict, resource: str) -> dict:
+    """Resource section; cpu_small falls back to cpu, ts_gpu to gpu (+ the ts environment), ts to cpu."""
+    res = cfg["resources"]
+    if resource in res:
+        return res[resource]
+    if resource == "ts_gpu" and "gpu" in res:
+        env = {k: v for k, v in res.get("ts", {}).items() if k in ("python", "setup")}
+        return res["gpu"] | env
+    return res["cpu"]
+
+
+def _python(cfg: dict, res: dict) -> str:
+    return res.get("python", cfg.get("python", "python"))  # a resource may use its own environment (ts models)
+
+
+def _setup_lines(cfg: dict, res: dict | None = None) -> list[str]:
     lines = ["set -eo pipefail", f"cd {shlex.quote(cfg['repo'])}"]
-    lines += cfg.get("setup", [])  # e.g. "module load cuda", "source ~/miniconda3/bin/activate p3"
+    lines += (res or {}).get("setup", cfg.get("setup", []))  # e.g. "module load cuda", "source .../activate p3"
     lines += ["export PYTHONPATH=\"$PWD${PYTHONPATH:+:$PYTHONPATH}\"",
               "export OMP_NUM_THREADS=\"$P3_NUM_CPUS\" MKL_NUM_THREADS=\"$P3_NUM_CPUS\""]
     return lines
 
 
 def oar_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
-    res = cfg["resources"].get(resource) or cfg["resources"]["cpu"]  # cpu_small falls back to cpu
+    res = _resource(cfg, resource)
     lines = ["#!/bin/bash", f"#OAR -n {job_name}", f"#OAR -l {res['oar']},walltime={res['walltime']}",
              f"#OAR -O {log_dir}/{job_name}.%jobid%.out", f"#OAR -E {log_dir}/{job_name}.%jobid%.err"]  # OAR here does not expand %jobname%
     if cfg.get("queue"):
@@ -48,13 +63,13 @@ def oar_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
         lines.append("#OAR -t besteffort")
         lines.append("#OAR -t idempotent")  # besteffort jobs that are killed are resubmitted
     lines += ['export P3_NUM_CPUS=$(wc -l < "$OAR_NODEFILE")']  # one line per reserved core
-    lines += _setup_lines(cfg)
-    lines.append(f'{cfg.get("python", "python")} -m src.phase3.run "$@"')
+    lines += _setup_lines(cfg, res)
+    lines.append(f'{_python(cfg, res)} -m src.phase3.run "$@"')
     return "\n".join(lines) + "\n"
 
 
 def slurm_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
-    res = cfg["resources"].get(resource) or cfg["resources"]["cpu"]  # cpu_small falls back to cpu
+    res = _resource(cfg, resource)
     lines = ["#!/bin/bash", f"#SBATCH --job-name={job_name}", f"#SBATCH --time={res['walltime']}",
              f"#SBATCH --cpus-per-task={res.get('cpus', 4)}", f"#SBATCH --output={log_dir}/%x.%A_%a.out",
              f"#SBATCH --error={log_dir}/%x.%A_%a.err"]
@@ -66,8 +81,8 @@ def slurm_script(cfg: dict, resource: str, job_name: str, log_dir: Path) -> str:
         lines.append(f"#SBATCH --partition={cfg['queue']}")
     lines += ['TASKS="$1"', 'ARGS=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$TASKS")',
               'export P3_NUM_CPUS="${SLURM_CPUS_PER_TASK:-1}"']
-    lines += _setup_lines(cfg)
-    lines.append(f'eval "{cfg.get("python", "python")} -m src.phase3.run $ARGS"')
+    lines += _setup_lines(cfg, res)
+    lines.append(f'eval "{_python(cfg, res)} -m src.phase3.run $ARGS"')
     return "\n".join(lines) + "\n"
 
 

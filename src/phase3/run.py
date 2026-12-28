@@ -9,6 +9,14 @@ Workflow for one run ``<run>`` (all outputs in ``results/phase3/<run>/``)::
     python -m src.phase3.run status  --run <run>
     python -m src.phase3.run collect --run <run>
 
+Time-series models (MiniRocket, KNN-DTW, MOMENT, Mantis; ``ts_models.py``) run in their own run folder and
+environment (resources ``ts`` / ``ts_gpu`` in ``configs/cluster.toml``), with the recipe ``p2_all`` only::
+
+    python -m src.phase3.run tasks   --run <tsrun> --classifiers minirocket knn_dtw moment mantis --recipes p2_all
+    python -m src.phase3.run submit  --run <tsrun> --stage embed     # MOMENT / Mantis embeddings (GPU), first
+    python -m src.phase3.run submit  --run <tsrun> --stage score     # all ts models (CPU), after the embeddings
+    python -m src.phase3.run collect --run <tsrun> --with-run 20261210_p3   # + the tabular p2_all scores
+
 The baselines ``p1_all``/``p2_all`` and the tuning recipe need no selection, so ``submit --stage score`` may start
 before the selection is done; their tasks are written to ``score_*_noselection.txt`` for that purpose. Every task
 skips configurations whose output file already exists, so resubmitting a task list only runs what is missing.
@@ -26,14 +34,15 @@ from pathlib import Path
 import pandas as pd
 
 from src.common.paths import data_dir, results_dir
-from src.phase3.models import MODEL_NAMES
-from src.phase3.settings import (BLOCKS, EVENTS, N_RESAMPLES, RANKERS, RECIPES, SFS_SETS, TUNING_RECIPE,
+from src.phase3.embed import EMBED_MODELS
+from src.phase3.models import ALL_MODELS, MODEL_NAMES, TS_MODELS
+from src.phase3.settings import (BLOCKS, EVENTS, N_RESAMPLES, RANKERS, RECIPES, SFS_SETS, TS_RECIPES, TUNING_RECIPE,
                                  recipe_features)
 
 DATASET = data_dir(2) / "cerra_dataset" / "dataset.parquet"
 GPU_CLASSIFIERS = {"kumo"}  # TabArena's Kumo-Tabular needs a GPU
 SMALL_CLASSIFIERS = {"linear", "knn", "svm"}  # cheap models: resource "cpu_small" (2 cores on calculco)
-RESOURCES = ("cpu", "cpu_small", "gpu")
+RESOURCES = ("cpu", "cpu_small", "gpu", "ts")  # ts = time-series models (own environment, CPU)
 CHUNK = {TUNING_RECIPE: 3}  # configurations per task (default: all configurations of a recipe in one task)
 
 
@@ -69,9 +78,11 @@ def score_tasks(run: str, events, classifiers, recipes, out_root) -> dict[str, l
     out = {}
     for event in events:
         for classifier in classifiers:
-            resource = ("gpu" if classifier in GPU_CLASSIFIERS else
+            resource = ("ts" if classifier in TS_MODELS else "gpu" if classifier in GPU_CLASSIFIERS else
                         "cpu_small" if classifier in SMALL_CLASSIFIERS else "cpu")
             for recipe in recipes:
+                if classifier in TS_MODELS and recipe not in TS_RECIPES:
+                    continue  # time-series models: windows of the P2 set, no selection, no tuning
                 if recipe == TUNING_RECIPE and classifier == "kumo":
                     continue  # no search space: P3-Tuning of Kumo-Tabular = p1_all
                 n_configs = len(configurations(recipe, classifier))
@@ -89,7 +100,11 @@ def score_tasks(run: str, events, classifiers, recipes, out_root) -> dict[str, l
 def write_tasks(args) -> None:
     target = run_dir(args.run, args.out_root) / "tasks"
     target.mkdir(parents=True, exist_ok=True)
-    files = {"selection.txt": selection_tasks(args.run, args.events, args.out_root)}
+    needs_selection = any(recipe_features(recipe)[1] != "all" for recipe in args.recipes)
+    files = {"selection.txt": selection_tasks(args.run, args.events, args.out_root) if needs_selection else []}
+    files["embed.txt"] = [f"embed --run {args.run} --model {model} --event {event}"
+                          + (f" --out-root {args.out_root}" if args.out_root else "")
+                          for model in EMBED_MODELS if model in args.classifiers for event in args.events]
     score = score_tasks(args.run, args.events, args.classifiers, args.recipes, args.out_root)
     for resource in RESOURCES:
         files[f"score_{resource}.txt"] = score.get((resource, False), []) + score.get((resource, True), [])
@@ -111,6 +126,13 @@ def status(args) -> None:
     missing_sel = [line for line in (tasks / "selection.txt").read_text().splitlines()
                    if not selection_path(out, *_selection_key(line)).exists()]
     print(f"selection: {len(missing_sel)} of {len((tasks / 'selection.txt').read_text().splitlines())} tasks missing")
+    from src.phase3.embed import embedding_path
+
+    embed_lines = (tasks / "embed.txt").read_text().splitlines() if (tasks / "embed.txt").exists() else []
+    missing_embed = [line for line in embed_lines
+                     if not embedding_path(out, _parse_task(line).model, _parse_task(line).event).exists()]
+    if embed_lines:
+        print(f"embed: {len(missing_embed)} of {len(embed_lines)} tasks missing")
     for resource in RESOURCES:
         if not (tasks / f"score_{resource}.txt").exists():
             continue
@@ -127,6 +149,7 @@ def status(args) -> None:
             (tasks / f"missing_score_{resource}.txt").write_text("".join(m + "\n" for m in missing))
     if args.write_missing:
         (tasks / "missing_selection.txt").write_text("".join(m + "\n" for m in missing_sel))
+        (tasks / "missing_embed.txt").write_text("".join(m + "\n" for m in missing_embed))
         print(f"missing tasks written to {tasks}/missing_*.txt (resubmit with submit --task-file)")
 
 
@@ -153,13 +176,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = common(sub.add_parser("tasks", help="write the task lists"))
     p.add_argument("--events", nargs="+", default=list(EVENTS), choices=EVENTS)
-    p.add_argument("--classifiers", nargs="+", default=list(MODEL_NAMES), choices=MODEL_NAMES)
+    p.add_argument("--classifiers", nargs="+", default=list(MODEL_NAMES), choices=ALL_MODELS)
     p.add_argument("--recipes", nargs="+", default=list(RECIPES), choices=RECIPES)
 
     p = common(sub.add_parser("submit", help="submit a task list as an array job"))
-    p.add_argument("--stage", choices=["selection", "score", "score-noselection"])
+    p.add_argument("--stage", choices=["selection", "embed", "score", "score-noselection"])
     p.add_argument("--task-file", type=Path, help="submit this task list instead (e.g. missing_score_cpu.txt)")
-    p.add_argument("--resource", choices=list(RESOURCES), default="cpu", help="with --task-file")
+    p.add_argument("--resource", choices=[*RESOURCES, "ts_gpu"], default="cpu", help="with --task-file")
     p.add_argument("--dry-run", action="store_true", help="write the job script, print the command, do not submit")
 
     p = common(sub.add_parser("status", help="count missing outputs"))
@@ -167,6 +190,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = common(sub.add_parser("collect", help="choices, scores and bootstrap from all outputs"))
     p.add_argument("--n-boot", type=int, default=2000)
+    p.add_argument("--with-run", nargs="*", default=[],
+                   help="also use these runs' score files of the recipes present in this run (e.g. 20261210_p3)")
+
+    p = common(sub.add_parser("embed", help="one embedding task: MOMENT / Mantis, one event (GPU cluster job)"))
+    p.add_argument("--model", required=True, choices=EMBED_MODELS)
+    p.add_argument("--event", required=True, choices=EVENTS)
+    p.add_argument("--overwrite", action="store_true")
 
     p = common(sub.add_parser("selection", help="one selection task (cluster job)"))
     p.add_argument("--event", required=True, choices=EVENTS)
@@ -177,7 +207,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = common(sub.add_parser("score", help="one scoring task (cluster job)"))
     p.add_argument("--event", required=True, choices=EVENTS)
-    p.add_argument("--classifier", required=True, choices=MODEL_NAMES)
+    p.add_argument("--classifier", required=True, choices=ALL_MODELS)
     p.add_argument("--outer", required=True, type=int, choices=BLOCKS)
     p.add_argument("--recipe", required=True, choices=RECIPES)
     p.add_argument("--configs", default="0:", help="slice of the configuration list, e.g. 0:3")
@@ -200,17 +230,25 @@ def main(argv=None) -> None:
             submit(args.task_file, args.resource, f"p3_{args.run}", out, args.dry_run)
         elif args.stage == "selection":
             submit(tasks / "selection.txt", "cpu", f"p3sel_{args.run}", out, args.dry_run)
+        elif args.stage == "embed":
+            submit(tasks / "embed.txt", "ts_gpu", f"p3emb_{args.run}", out, args.dry_run)
         else:
             suffix = "_noselection" if args.stage == "score-noselection" else ""
             for resource in RESOURCES:
-                submit(tasks / f"score_{resource}{suffix}.txt", resource, f"p3{resource}_{args.run}", out,
-                       args.dry_run)
+                if (tasks / f"score_{resource}{suffix}.txt").exists():  # older runs have no score_ts.txt
+                    submit(tasks / f"score_{resource}{suffix}.txt", resource, f"p3{resource}_{args.run}", out,
+                           args.dry_run)
     elif args.command == "status":
         status(args)
     elif args.command == "collect":
         from src.phase3.collect import run_collect
 
-        run_collect(load_dataset(), out, n_boot=args.n_boot)
+        run_collect(load_dataset(), out, n_boot=args.n_boot,
+                    extra_runs=[run_dir(r, args.out_root) for r in args.with_run])
+    elif args.command == "embed":
+        from src.phase3.embed import run_embedding
+
+        run_embedding(load_dataset(), args.model, args.event, out, overwrite=args.overwrite)
     elif args.command == "selection":
         from src.phase3.selection import run_selection
 

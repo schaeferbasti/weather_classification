@@ -7,6 +7,47 @@ Last updated: 2026-12-09
 
 ---
 
+## 2026-12-28 time-series models for Phase 3 (code written, NOTHING installed, run or tested)
+
+- User chose MiniRocket, KNN-DTW, MOMENT, Mantis; windows of **past hours only**, **12 h**, channels = **P2 set**,
+  recipe `p2_all` (no selection, defaults), own run folder (e.g. `20261228_p3_ts`), same seeds -> paired with
+  `20261210_p3`. KNN-DTW: 20 neighbours, distance weights (= TabArena KNN defaults). MOMENT-1-large / Mantis-8M
+  frozen; embeddings once per event (GPU, `embed` stage), RBF SVM on top (= our `svm`).
+- New: `src/phase3/windows.py`, `ts_models.py`, `embed.py`, `requirements-phase3-ts.txt` (own venv, e.g.
+  `~/venvs/tsmodels`; versions to freeze after install). Changed: `settings.py` (WINDOW_HOURS, TS_RECIPES),
+  `models.py` (ALL_MODELS, context), `scoring.py`, `run.py` (embed stage, resource `ts`/`ts_gpu`, `collect --with-run`),
+  `collect.py`, `cluster.py` (per-resource python/setup), `cluster.example.toml` (`[resources.ts]`, `[resources.ts_gpu]`).
+- On calculco, `configs/cluster.toml` needs `[resources.ts]` + `[resources.ts_gpu]` (ts_gpu property:
+  `gpumodel='A100' AND host<>'chimay31'`).
+- **Local smoke test done (2026-12-28, scratch venv, aeon 1.7.0, Python 3.13):** MiniRocket + KNN-DTW score HWE
+  outer 4 with 2 draws (12-16 s; outer ROC AUC 0.995/0.996), embedding-SVM path tested with FAKE random embeddings,
+  `tasks` (6 embed + 120 score_ts, 0 selection), OAR dry runs (ts env in the scripts), `collect` on 10 outer blocks.
+  Real MOMENT/Mantis NOT run (GPU); their APIs checked in the source: momentfm 0.1.4 `forward(x_enc=, input_mask=)`
+  -> `.embeddings` (batch, 1024) OK; mantis-tsfm 1.1.0 `MantisTrainer.transform` (n, c*256) OK.
+- momentfm 0.1.4 pins **transformers==4.33.3** -> own venv, preferably Python 3.10/3.11.
+- MOMENT normalises every window (RevIN): absolute levels (e.g. RH 98 %) are lost in its embedding. Mantis also
+  normalises but feeds patch mean/std back in as scalar tokens, so levels survive.
+
+## 2026-12-15 analysis of Phase 3 `20261210_p3` (first look, nothing written to disk)
+
+- Baselines reproduce Phase 1/2 (e.g. KNN breeze 11.9 vs 11.4, Kumo P2 breeze 26.3 vs 25.3): pipeline OK.
+- Inner-loop choices mostly do NOT beat the simple baselines. TOE x100, best baseline vs P3-Full:
+  breeze 9.1 (RealMLP/LightGBM P2-all) vs 10.7; fog 16.7 (KNN P1-all) vs 21.8; HWE 2.2 vs 7.0.
+- Cause: few independent events. Event *days*: breeze 43, fog 20 (block 6 holds 67 of 155 fog hours), HWE 10
+  (all in blocks 3-6). Optimism (outer TOE - inner TOE) grows with the number of candidates: ~0 for baselines,
+  P3-Full +2.0 (breeze), +6.8 (fog), +5.6 (HWE).
+- Threshold 0.5 is already TOE-optimal after 1:1 training; inner threshold only rescues Kumo (P2 at 0.5 misses
+  48 % breeze / 94 % fog hours; inner threshold -> 10.5 / 28.3).
+- Selection: lgbm_gain helps breeze (KNN 11.9 -> 9.3, significant; SVM 9.2 = best breeze); SFS is worse
+  everywhere; F-test cuts HWE false alarms (~1-2 %). Rankers hurt fog for nonlinear models (ROC AUC down).
+- HWE: baselines miss 1 of 54 hours; differences are false alarms only. P3-Full missed 5/16 hours in block 3.
+- 2026-12-21 mean-rank analysis (user OK'd; local, from oof.parquet, 500-draw day bootstrap; script only in the
+  session scratchpad `rank_p3.py`, not in the repo). No overall winner (max P(best) ~0.6). Per event:
+  breeze -> SVM / RealMLP / LightGBM (TOE), KNN (ROC AUC), selection = LGBM gain (P(best) 0.91);
+  fog -> linear / KNN, selection = none (P2), SFS or F-test; HWE -> Kumo by ROC AUC (P 0.76-0.93), LightGBM/
+  RealMLP/SVM by TOE, selection = F-test (P(best TOE) 0.96). Overall: F-test most robust, "no selection, P2 set"
+  equally good; CD-PFN last; SFS last except fog. Per-k curves need the cluster score files (user: later).
+
 ## 2026-12-15 16:12 check-jobs: CDS driver restarted, Phase-3 collect
 
 - Phase 3 `20261210_p3`: `status` 0 missing in all stages -> `collect` done (exit 0, ~6 min on the front end):

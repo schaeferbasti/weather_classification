@@ -2,7 +2,7 @@
 
 Choice rule (per event, outer block): for every candidate configuration, the threshold with the lowest pooled inner
 TOE (``best_threshold``) and that TOE; the candidate with the lowest inner TOE wins (ties: the first in the list,
-i.e. the default configuration / the smaller k / the classifier earlier in ``MODEL_NAMES``). The outer block is then
+i.e. the default configuration / the smaller k / the classifier earlier in ``ALL_MODELS``). The outer block is then
 predicted with the winner's outer scores and threshold. Baselines use the fixed default threshold instead.
 
 | Experiment                 | Candidates                                                   | Threshold   |
@@ -32,17 +32,26 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from src.common.bootstrap import paired_toe_difference
-from src.phase3.models import DEFAULT_THRESHOLD, MODEL_NAMES
+from src.phase3.models import ALL_MODELS, DEFAULT_THRESHOLD
 from src.phase3.nested import OUTER, best_threshold, toe
 from src.phase3.settings import BASELINE_RECIPES, BLOCKS, EVENTS, SELECTION_RECIPES, TARGET, TUNING_RECIPE
 
 N_BOOT = 2000
 
 
-def load_scores(out_dir: Path) -> pd.DataFrame:
-    """One row per (event, classifier, recipe, config, outer block) with its score frame and features."""
+def load_scores(out_dir: Path, extra_runs=()) -> pd.DataFrame:
+    """One row per (event, classifier, recipe, config, outer block) with its score frame and features.
+
+    ``extra_runs``: other run folders whose score files are added, for the recipes present in ``out_dir`` only (e.g.
+    the tabular models' ``p2_all`` next to the time-series models). All runs use the same seeds, so the training rows
+    of every draw are the same and the comparisons stay paired.
+    """
+    own = sorted((Path(out_dir) / "scores").glob("*/*/*/outer*.parquet"))
+    recipes = {path.parent.name for path in own}
+    extra = [path for run in extra_runs for path in sorted((Path(run) / "scores").glob("*/*/*/outer*.parquet"))
+             if path.parent.name in recipes]
     records = []
-    for path in sorted((Path(out_dir) / "scores").glob("*/*/*/outer*.parquet")):
+    for path in own + extra:
         meta = json.loads(path.with_suffix(".json").read_text())
         records.append({"event": meta["event"], "classifier": meta["classifier"], "recipe": meta["recipe"],
                         "config": meta["config"]["id"], "outer_block": meta["outer_block"],
@@ -99,9 +108,9 @@ def evaluate(index: pd.DataFrame, df: pd.DataFrame):
     cache: dict = {}
     for event in EVENTS:
         y = df[TARGET[event]].to_numpy(dtype=int)
-        groups = [(clf, experiment_candidates(index, event, clf)) for clf in MODEL_NAMES]
+        groups = [(clf, experiment_candidates(index, event, clf)) for clf in ALL_MODELS]
         full = index[index["event"] == event].copy()
-        full["order"] = full["classifier"].map({m: i for i, m in enumerate(MODEL_NAMES)})
+        full["order"] = full["classifier"].map({m: i for i, m in enumerate(ALL_MODELS)})
         groups.append(("chosen", {"P3-Full": (full.sort_values("order", kind="stable"), True)}))
         for classifier, experiments in groups:
             for name, (rows, inner_threshold) in experiments.items():
@@ -152,7 +161,7 @@ def bootstrap(oof: pd.DataFrame, n_boot: int = N_BOOT) -> pd.DataFrame:
     for (event, classifier, name), g in keyed.items():
         refs = [(classifier, b) for b in ("B-P1-all", "B-P2-all") if b != name]
         if classifier == "chosen":
-            refs = [(c, "B-P2-all") for c in MODEL_NAMES]
+            refs = [(c, "B-P2-all") for c in ALL_MODELS]
         for ref_classifier, ref in refs:
             a = keyed.get((event, ref_classifier, ref))
             if a is None or len(a) != len(g) or not np.array_equal(a["row"].to_numpy(), g["row"].to_numpy()):
@@ -182,8 +191,8 @@ def selection_stability(out_dir: Path) -> pd.DataFrame:
             .sort_values(["event", "set", "method", "n_outer", "mean_rank"], ascending=[True, True, True, False, True]))
 
 
-def run_collect(df: pd.DataFrame, out_dir: Path, n_boot: int = N_BOOT) -> Path:
-    index = load_scores(out_dir)
+def run_collect(df: pd.DataFrame, out_dir: Path, n_boot: int = N_BOOT, extra_runs=()) -> Path:
+    index = load_scores(out_dir, extra_runs)
     if index.empty:
         raise SystemExit(f"no score files in {out_dir}/scores")
     index = complete_candidates(index)

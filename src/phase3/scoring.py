@@ -69,8 +69,10 @@ def run_scoring(df: pd.DataFrame, event: str, classifier: str, outer_block: int,
         t0 = time.time()
         features = part_features(out_dir, event, outer_block, recipe, config["k"])
 
-        def make_model(seed, hp=config["hyperparameters"]):
-            return make_classifier(classifier, hp, seed=seed, num_cpus=num_cpus, num_gpus=num_gpus)
+        context = {"df": df, "event": event, "out_dir": out_dir}  # used only by the time-series models
+
+        def make_model(seed, hp=config["hyperparameters"], context=context):
+            return make_classifier(classifier, hp, seed=seed, num_cpus=num_cpus, num_gpus=num_gpus, context=context)
 
         result = nested_scores(df, target, outer_block, make_model, features.__getitem__, n_resamples,
                                seed=SEED)

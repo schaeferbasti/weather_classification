@@ -9,6 +9,9 @@
 | `kumo`     | TabArena ``KumoTabularModel`` (NVIDIA ``sdm``, large, GPU)   | P(event)         |
 | `svm`      | scikit-learn ``SVC`` (RBF kernel), median imputation, scaling | decision value   |
 
+The time-series models ``minirocket``, ``knn_dtw``, ``moment``, ``mantis`` (windows of past hours) are in
+``ts_models.py``; ``make_classifier`` creates them too (``ALL_MODELS``).
+
 Default hyperparameters are TabArena's default configurations (``manual_configs=[{}]``, i.e. the library defaults),
 the tuning grids (P3-Tuning) are random configurations from TabArena's search spaces, see ``tuning_configs``.
 
@@ -26,9 +29,12 @@ import tempfile
 import numpy as np
 import pandas as pd
 
-MODEL_NAMES = ("linear", "knn", "lightgbm", "realmlp", "kumo", "svm")
+from src.phase3.ts_models import TS_DEFAULT_THRESHOLD, TS_MODELS
+
+MODEL_NAMES = ("linear", "knn", "lightgbm", "realmlp", "kumo", "svm")  # tabular models (run 20261210_p3)
+ALL_MODELS = MODEL_NAMES + TS_MODELS  # + time-series models on windows of past hours (ts_models.py)
 PROBABILISTIC = {"linear", "knn", "lightgbm", "realmlp", "kumo"}  # svm scores are decision values
-DEFAULT_THRESHOLD = {name: 0.5 for name in PROBABILISTIC} | {"svm": 0.0}
+DEFAULT_THRESHOLD = {name: 0.5 for name in PROBABILISTIC} | {"svm": 0.0} | TS_DEFAULT_THRESHOLD
 VAL_FRACTION = 1 / 8
 EVAL_METRIC = "roc_auc"  # TabArena's metric for binary tasks (early stopping, RealMLP's validation metric)
 
@@ -110,12 +116,17 @@ class SVMBinary:
 
 
 def make_classifier(name: str, hyperparameters: dict | None = None, seed: int = 0, num_cpus: int = 1,
-                    num_gpus: int = 0):
-    """A new, unfitted classifier."""
+                    num_gpus: int = 0, context: dict | None = None):
+    """A new, unfitted classifier. Time-series models need ``context`` (whole dataset, event, run folder)."""
+    if name in TS_MODELS:
+        if hyperparameters:
+            raise ValueError(f"{name}: no hyperparameter tuning (defaults only)")
+        from src.phase3.ts_models import make_ts_classifier
+        return make_ts_classifier(name, seed, num_cpus, context)
     if name == "svm":
         return SVMBinary(hyperparameters, seed)
     if name not in MODEL_NAMES:
-        raise ValueError(f"Unknown classifier {name!r}; choose from {MODEL_NAMES}")
+        raise ValueError(f"Unknown classifier {name!r}; choose from {ALL_MODELS}")
     return TabArenaBinary(name, hyperparameters, seed, num_cpus, num_gpus)
 
 

@@ -64,6 +64,15 @@ TUNING_RECIPE = "p1_tuning"
 RECIPES = tuple(BASELINE_RECIPES) + SELECTION_RECIPES + (TUNING_RECIPE,)
 N_TUNING = 20  # random TabArena configurations in addition to the default (SVM: fixed 3 x 3 grid)
 
+# ---------------------------------------------------------------------------------------------------------
+# Time-series classifiers (ts_models.py): MiniRocket, KNN-DTW, MOMENT, Mantis
+# ---------------------------------------------------------------------------------------------------------
+# Decided 2026-12-28: windows of past hours only, 12 h long, channels = the P2 set; run with the recipe p2_all
+# (no selection, default hyperparameters), so their rows are B-P2-all / P3-Threshold/B-P2-all, comparable with the
+# tabular models.
+WINDOW_HOURS = 12
+TS_RECIPES = ("p2_all",)
+
 
 def recipe_features(recipe: str) -> tuple[str, str]:
     """(predictor set, selection method) of a recipe; method "all", "sfs" or a ranker name."""

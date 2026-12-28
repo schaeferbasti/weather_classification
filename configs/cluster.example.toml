@@ -28,6 +28,23 @@ gpus = 1                     # SLURM --gres=gpu:1
 walltime = "12:00:00"
 property = ""
 
+[resources.ts]               # time-series models (MiniRocket, KNN-DTW, MOMENT/Mantis heads): own environment
+oar = "/nodes=1/core=4"
+cpus = 4
+walltime = "12:00:00"
+property = ""
+python = "python"            # interpreter of the ts environment (requirements-phase3-ts.txt)
+setup = ["source ~/venvs/tsmodels/bin/activate"]
+
+[resources.ts_gpu]           # MOMENT / Mantis embeddings (one GPU job per model and event); ts environment
+oar = "/nodes=1/gpu=1/core=4"
+cpus = 4
+gpus = 1
+walltime = "3:00:00"
+property = ""
+python = "python"
+setup = ["source ~/venvs/tsmodels/bin/activate"]
+
 [resources.download]         # CDS download chain (python -m src.download.chain): 1 core, internet access needed
 oar = "/nodes=1/core=1"
 walltime = "24:00:00"
