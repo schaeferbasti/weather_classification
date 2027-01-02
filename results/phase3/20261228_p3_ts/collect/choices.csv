@@ -1,0 +1,631 @@
+event,classifier,experiment,outer_block,chosen_classifier,recipe,config,threshold,inner_TOE,n_candidates,n_features,features,hyperparameters
+breeze,linear,B-P2-all,1,linear,p2_all,default,0.5000,0.1232,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,2,linear,p2_all,default,0.5000,0.1424,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,3,linear,p2_all,default,0.5000,0.0933,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,4,linear,p2_all,default,0.5000,0.1294,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,5,linear,p2_all,default,0.5000,0.1340,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,6,linear,p2_all,default,0.5000,0.1315,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,7,linear,p2_all,default,0.5000,0.1148,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,8,linear,p2_all,default,0.5000,0.1270,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,9,linear,p2_all,default,0.5000,0.1435,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,B-P2-all,10,linear,p2_all,default,0.5000,0.1306,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,1,linear,p2_all,default,0.4857,0.1195,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,2,linear,p2_all,default,0.4573,0.1374,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,3,linear,p2_all,default,0.3988,0.0904,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,4,linear,p2_all,default,0.5050,0.1287,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,5,linear,p2_all,default,0.5166,0.1310,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,6,linear,p2_all,default,0.4672,0.1277,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,7,linear,p2_all,default,0.5722,0.1117,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,8,linear,p2_all,default,0.5115,0.1252,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,9,linear,p2_all,default,0.4154,0.1324,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,linear,P3-Threshold/B-P2-all,10,linear,p2_all,default,0.3990,0.1232,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,1,knn,p2_all,default,0.5000,0.1222,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,2,knn,p2_all,default,0.5000,0.1339,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,3,knn,p2_all,default,0.5000,0.1084,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,4,knn,p2_all,default,0.5000,0.1253,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,5,knn,p2_all,default,0.5000,0.1278,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,6,knn,p2_all,default,0.5000,0.1265,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,7,knn,p2_all,default,0.5000,0.1184,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,8,knn,p2_all,default,0.5000,0.1272,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,9,knn,p2_all,default,0.5000,0.1335,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,B-P2-all,10,knn,p2_all,default,0.5000,0.1250,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,1,knn,p2_all,default,0.5931,0.1103,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,2,knn,p2_all,default,0.5981,0.1243,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,3,knn,p2_all,default,0.6709,0.0935,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,4,knn,p2_all,default,0.6492,0.1159,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,5,knn,p2_all,default,0.6616,0.1156,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,6,knn,p2_all,default,0.5872,0.1148,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,7,knn,p2_all,default,0.6853,0.1075,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,8,knn,p2_all,default,0.6270,0.1113,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,9,knn,p2_all,default,0.6571,0.1158,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn,P3-Threshold/B-P2-all,10,knn,p2_all,default,0.7405,0.1139,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,1,lightgbm,p2_all,default,0.5000,0.0967,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,2,lightgbm,p2_all,default,0.5000,0.1106,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,3,lightgbm,p2_all,default,0.5000,0.0759,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,4,lightgbm,p2_all,default,0.5000,0.1018,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,5,lightgbm,p2_all,default,0.5000,0.1028,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,6,lightgbm,p2_all,default,0.5000,0.0990,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,7,lightgbm,p2_all,default,0.5000,0.1100,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,8,lightgbm,p2_all,default,0.5000,0.0989,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,9,lightgbm,p2_all,default,0.5000,0.1046,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,B-P2-all,10,lightgbm,p2_all,default,0.5000,0.1032,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,1,lightgbm,p2_all,default,0.6031,0.0894,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,2,lightgbm,p2_all,default,0.6165,0.1063,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,3,lightgbm,p2_all,default,0.4515,0.0731,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,4,lightgbm,p2_all,default,0.5220,0.0997,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,5,lightgbm,p2_all,default,0.5443,0.1001,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,6,lightgbm,p2_all,default,0.5413,0.0958,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,7,lightgbm,p2_all,default,0.5898,0.1047,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,8,lightgbm,p2_all,default,0.5969,0.0955,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,9,lightgbm,p2_all,default,0.5807,0.1003,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,lightgbm,P3-Threshold/B-P2-all,10,lightgbm,p2_all,default,0.4174,0.1007,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,1,realmlp,p2_all,default,0.5000,0.1099,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,2,realmlp,p2_all,default,0.5000,0.1203,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,3,realmlp,p2_all,default,0.5000,0.0870,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,4,realmlp,p2_all,default,0.5000,0.1129,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,5,realmlp,p2_all,default,0.5000,0.1105,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,6,realmlp,p2_all,default,0.5000,0.1100,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,7,realmlp,p2_all,default,0.5000,0.1053,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,8,realmlp,p2_all,default,0.5000,0.1211,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,9,realmlp,p2_all,default,0.5000,0.1262,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,B-P2-all,10,realmlp,p2_all,default,0.5000,0.1116,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,1,realmlp,p2_all,default,0.3141,0.0996,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,2,realmlp,p2_all,default,0.2949,0.1142,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,3,realmlp,p2_all,default,0.3288,0.0684,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,4,realmlp,p2_all,default,0.4191,0.1004,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,5,realmlp,p2_all,default,0.3113,0.1007,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,6,realmlp,p2_all,default,0.2760,0.0987,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,7,realmlp,p2_all,default,0.3317,0.0932,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,8,realmlp,p2_all,default,0.2561,0.1008,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,9,realmlp,p2_all,default,0.2651,0.1091,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,realmlp,P3-Threshold/B-P2-all,10,realmlp,p2_all,default,0.3395,0.1030,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,1,kumo,p2_all,default,0.5000,0.2170,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,2,kumo,p2_all,default,0.5000,0.2572,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,3,kumo,p2_all,default,0.5000,0.2212,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,4,kumo,p2_all,default,0.5000,0.2651,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,5,kumo,p2_all,default,0.5000,0.2765,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,6,kumo,p2_all,default,0.5000,0.2670,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,7,kumo,p2_all,default,0.5000,0.2562,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,8,kumo,p2_all,default,0.5000,0.2688,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,9,kumo,p2_all,default,0.5000,0.2712,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,B-P2-all,10,kumo,p2_all,default,0.5000,0.2672,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,1,kumo,p2_all,default,0.1052,0.1001,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,2,kumo,p2_all,default,0.1071,0.1178,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,3,kumo,p2_all,default,0.1207,0.0749,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,4,kumo,p2_all,default,0.0840,0.1047,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,5,kumo,p2_all,default,0.0659,0.1075,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,6,kumo,p2_all,default,0.0752,0.1059,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,7,kumo,p2_all,default,0.0794,0.1028,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,8,kumo,p2_all,default,0.1285,0.1029,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,9,kumo,p2_all,default,0.0751,0.1122,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,kumo,P3-Threshold/B-P2-all,10,kumo,p2_all,default,0.0706,0.0996,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,1,svm,p2_all,default,0.0000,0.1058,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,2,svm,p2_all,default,0.0000,0.1228,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,3,svm,p2_all,default,0.0000,0.0794,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,4,svm,p2_all,default,0.0000,0.1025,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,5,svm,p2_all,default,0.0000,0.1043,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,6,svm,p2_all,default,0.0000,0.1040,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,7,svm,p2_all,default,0.0000,0.0985,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,8,svm,p2_all,default,0.0000,0.1037,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,9,svm,p2_all,default,0.0000,0.1170,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,B-P2-all,10,svm,p2_all,default,0.0000,0.1026,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,1,svm,p2_all,default,0.2328,0.0996,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,2,svm,p2_all,default,0.1778,0.1146,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,3,svm,p2_all,default,-0.0223,0.0757,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,4,svm,p2_all,default,0.0529,0.1004,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,5,svm,p2_all,default,0.0733,0.1009,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,6,svm,p2_all,default,0.0903,0.0994,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,7,svm,p2_all,default,0.1208,0.0932,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,8,svm,p2_all,default,0.0236,0.1016,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,9,svm,p2_all,default,0.0770,0.1135,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,svm,P3-Threshold/B-P2-all,10,svm,p2_all,default,0.1327,0.0971,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,1,minirocket,p2_all,default,0.0000,0.1067,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,2,minirocket,p2_all,default,0.0000,0.1175,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,3,minirocket,p2_all,default,0.0000,0.0925,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,4,minirocket,p2_all,default,0.0000,0.1151,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,5,minirocket,p2_all,default,0.0000,0.1076,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,6,minirocket,p2_all,default,0.0000,0.1064,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,7,minirocket,p2_all,default,0.0000,0.1020,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,8,minirocket,p2_all,default,0.0000,0.1135,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,9,minirocket,p2_all,default,0.0000,0.1233,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,B-P2-all,10,minirocket,p2_all,default,0.0000,0.1034,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,1,minirocket,p2_all,default,-0.0780,0.0982,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,2,minirocket,p2_all,default,-0.1013,0.1110,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,3,minirocket,p2_all,default,-0.1415,0.0757,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,4,minirocket,p2_all,default,-0.0908,0.1018,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,5,minirocket,p2_all,default,0.0111,0.1068,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,6,minirocket,p2_all,default,-0.0923,0.1007,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,7,minirocket,p2_all,default,-0.1255,0.0981,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,8,minirocket,p2_all,default,-0.1165,0.1051,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,9,minirocket,p2_all,default,-0.0910,0.1116,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,minirocket,P3-Threshold/B-P2-all,10,minirocket,p2_all,default,-0.1171,0.0951,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,1,knn_dtw,p2_all,default,0.5000,0.1285,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,2,knn_dtw,p2_all,default,0.5000,0.1286,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,3,knn_dtw,p2_all,default,0.5000,0.1170,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,4,knn_dtw,p2_all,default,0.5000,0.1312,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,5,knn_dtw,p2_all,default,0.5000,0.1302,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,6,knn_dtw,p2_all,default,0.5000,0.1273,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,7,knn_dtw,p2_all,default,0.5000,0.1243,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,8,knn_dtw,p2_all,default,0.5000,0.1320,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,9,knn_dtw,p2_all,default,0.5000,0.1261,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,B-P2-all,10,knn_dtw,p2_all,default,0.5000,0.1295,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,1,knn_dtw,p2_all,default,0.6676,0.1026,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,2,knn_dtw,p2_all,default,0.6414,0.1070,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,3,knn_dtw,p2_all,default,0.6791,0.0940,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,4,knn_dtw,p2_all,default,0.6634,0.1111,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,5,knn_dtw,p2_all,default,0.6428,0.1102,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,6,knn_dtw,p2_all,default,0.6353,0.1080,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,7,knn_dtw,p2_all,default,0.7018,0.0952,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,8,knn_dtw,p2_all,default,0.6815,0.1040,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,9,knn_dtw,p2_all,default,0.6350,0.1066,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,knn_dtw,P3-Threshold/B-P2-all,10,knn_dtw,p2_all,default,0.7063,0.1017,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,1,moment,p2_all,default,0.0000,0.1419,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,2,moment,p2_all,default,0.0000,0.1499,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,3,moment,p2_all,default,0.0000,0.1254,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,4,moment,p2_all,default,0.0000,0.1456,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,5,moment,p2_all,default,0.0000,0.1448,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,6,moment,p2_all,default,0.0000,0.1422,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,7,moment,p2_all,default,0.0000,0.1346,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,8,moment,p2_all,default,0.0000,0.1597,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,9,moment,p2_all,default,0.0000,0.1683,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,B-P2-all,10,moment,p2_all,default,0.0000,0.1312,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,1,moment,p2_all,default,0.0245,0.1393,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,2,moment,p2_all,default,-0.0367,0.1440,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,3,moment,p2_all,default,-0.0423,0.1178,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,4,moment,p2_all,default,-0.0070,0.1436,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,5,moment,p2_all,default,0.0245,0.1410,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,6,moment,p2_all,default,0.0034,0.1418,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,7,moment,p2_all,default,-0.0333,0.1319,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,8,moment,p2_all,default,-0.0988,0.1517,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,9,moment,p2_all,default,-0.0919,0.1640,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,moment,P3-Threshold/B-P2-all,10,moment,p2_all,default,0.0787,0.1288,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,1,mantis,p2_all,default,0.0000,0.1090,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,2,mantis,p2_all,default,0.0000,0.1366,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,3,mantis,p2_all,default,0.0000,0.1006,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,4,mantis,p2_all,default,0.0000,0.1213,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,5,mantis,p2_all,default,0.0000,0.1206,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,6,mantis,p2_all,default,0.0000,0.1150,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,7,mantis,p2_all,default,0.0000,0.1131,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,8,mantis,p2_all,default,0.0000,0.1190,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,9,mantis,p2_all,default,0.0000,0.1309,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,B-P2-all,10,mantis,p2_all,default,0.0000,0.0996,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,1,mantis,p2_all,default,-0.2163,0.0949,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,2,mantis,p2_all,default,-0.2158,0.1098,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,3,mantis,p2_all,default,-0.2166,0.0860,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,4,mantis,p2_all,default,-0.2554,0.1056,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,5,mantis,p2_all,default,-0.2074,0.1060,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,6,mantis,p2_all,default,-0.2174,0.1033,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,7,mantis,p2_all,default,-0.1449,0.0956,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,8,mantis,p2_all,default,-0.1546,0.0995,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,9,mantis,p2_all,default,-0.2439,0.1090,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,mantis,P3-Threshold/B-P2-all,10,mantis,p2_all,default,-0.1566,0.0913,1,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,1,lightgbm,p2_all,default,0.6031,0.0894,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,2,lightgbm,p2_all,default,0.6165,0.1063,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,3,realmlp,p2_all,default,0.3288,0.0684,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,4,lightgbm,p2_all,default,0.5220,0.0997,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,5,lightgbm,p2_all,default,0.5443,0.1001,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,6,lightgbm,p2_all,default,0.5413,0.0958,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,7,realmlp,p2_all,default,0.3317,0.0932,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,8,lightgbm,p2_all,default,0.5969,0.0955,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,9,lightgbm,p2_all,default,0.5807,0.1003,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+breeze,chosen,P3-Full,10,mantis,p2_all,default,-0.1566,0.0913,10,15,dT_LS Un10 V10 dUn10_3h Un925 RH2m C_L S_sun dUn10_1h dT_LS_3h gradn_p conv10 H_SW LTS850 dT_sk,{}
+fog,linear,B-P2-all,1,linear,p2_all,default,0.5000,0.2108,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,2,linear,p2_all,default,0.5000,0.2877,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,3,linear,p2_all,default,0.5000,0.1868,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,4,linear,p2_all,default,0.5000,0.2665,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,5,linear,p2_all,default,0.5000,0.2681,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,6,linear,p2_all,default,0.5000,0.2031,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,7,linear,p2_all,default,0.5000,0.2104,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,8,linear,p2_all,default,0.5000,0.2379,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,9,linear,p2_all,default,0.5000,0.2994,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,B-P2-all,10,linear,p2_all,default,0.5000,0.2684,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,1,linear,p2_all,default,0.4518,0.2049,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,2,linear,p2_all,default,0.3346,0.2632,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,3,linear,p2_all,default,0.3394,0.1357,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,4,linear,p2_all,default,0.3107,0.2491,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,5,linear,p2_all,default,0.3349,0.2444,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,6,linear,p2_all,default,0.2241,0.1884,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,7,linear,p2_all,default,0.2668,0.1827,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,8,linear,p2_all,default,0.4160,0.2271,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,9,linear,p2_all,default,0.3406,0.2924,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,linear,P3-Threshold/B-P2-all,10,linear,p2_all,default,0.3677,0.2470,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,1,knn,p2_all,default,0.5000,0.1743,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,2,knn,p2_all,default,0.5000,0.1919,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,3,knn,p2_all,default,0.5000,0.1445,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,4,knn,p2_all,default,0.5000,0.1670,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,5,knn,p2_all,default,0.5000,0.2005,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,6,knn,p2_all,default,0.5000,0.2004,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,7,knn,p2_all,default,0.5000,0.1515,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,8,knn,p2_all,default,0.5000,0.1848,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,9,knn,p2_all,default,0.5000,0.2017,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,B-P2-all,10,knn,p2_all,default,0.5000,0.1724,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,1,knn,p2_all,default,0.4885,0.1711,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,2,knn,p2_all,default,0.4416,0.1864,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,3,knn,p2_all,default,0.4915,0.1430,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,4,knn,p2_all,default,0.4853,0.1615,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,5,knn,p2_all,default,0.5141,0.1958,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,6,knn,p2_all,default,0.6455,0.1460,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,7,knn,p2_all,default,0.5181,0.1466,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,8,knn,p2_all,default,0.4805,0.1795,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,9,knn,p2_all,default,0.4270,0.1819,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn,P3-Threshold/B-P2-all,10,knn,p2_all,default,0.4977,0.1698,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,1,lightgbm,p2_all,default,0.5000,0.2307,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,2,lightgbm,p2_all,default,0.5000,0.2399,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,3,lightgbm,p2_all,default,0.5000,0.2226,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,4,lightgbm,p2_all,default,0.5000,0.2584,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,5,lightgbm,p2_all,default,0.5000,0.2683,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,6,lightgbm,p2_all,default,0.5000,0.2325,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,7,lightgbm,p2_all,default,0.5000,0.2014,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,8,lightgbm,p2_all,default,0.5000,0.2721,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,9,lightgbm,p2_all,default,0.5000,0.2566,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,B-P2-all,10,lightgbm,p2_all,default,0.5000,0.2451,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,1,lightgbm,p2_all,default,0.1856,0.2029,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,2,lightgbm,p2_all,default,0.1811,0.2146,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,3,lightgbm,p2_all,default,0.1664,0.1548,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,4,lightgbm,p2_all,default,0.1244,0.2241,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,5,lightgbm,p2_all,default,0.1936,0.2369,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,6,lightgbm,p2_all,default,0.3155,0.2028,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,7,lightgbm,p2_all,default,0.1952,0.1794,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,8,lightgbm,p2_all,default,0.2229,0.2242,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,9,lightgbm,p2_all,default,0.0890,0.2321,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,lightgbm,P3-Threshold/B-P2-all,10,lightgbm,p2_all,default,0.2121,0.2018,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,1,realmlp,p2_all,default,0.5000,0.2664,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,2,realmlp,p2_all,default,0.5000,0.3102,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,3,realmlp,p2_all,default,0.5000,0.2621,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,4,realmlp,p2_all,default,0.5000,0.3176,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,5,realmlp,p2_all,default,0.5000,0.3705,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,6,realmlp,p2_all,default,0.5000,0.2431,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,7,realmlp,p2_all,default,0.5000,0.3097,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,8,realmlp,p2_all,default,0.5000,0.3414,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,9,realmlp,p2_all,default,0.5000,0.3640,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,B-P2-all,10,realmlp,p2_all,default,0.5000,0.3154,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,1,realmlp,p2_all,default,0.0055,0.2095,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,2,realmlp,p2_all,default,0.0583,0.2263,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,3,realmlp,p2_all,default,0.0521,0.1590,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,4,realmlp,p2_all,default,0.0736,0.2296,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,5,realmlp,p2_all,default,0.0583,0.2453,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,6,realmlp,p2_all,default,0.0500,0.1997,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,7,realmlp,p2_all,default,0.0989,0.1905,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,8,realmlp,p2_all,default,0.0500,0.2385,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,9,realmlp,p2_all,default,0.2559,0.2786,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,realmlp,P3-Threshold/B-P2-all,10,realmlp,p2_all,default,0.0497,0.2309,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,1,kumo,p2_all,default,0.5000,0.4840,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,2,kumo,p2_all,default,0.5000,0.4937,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,3,kumo,p2_all,default,0.5000,0.5017,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,4,kumo,p2_all,default,0.5000,0.4894,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,5,kumo,p2_all,default,0.5000,0.4972,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,6,kumo,p2_all,default,0.5000,0.4525,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,7,kumo,p2_all,default,0.5000,0.4643,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,8,kumo,p2_all,default,0.5000,0.4834,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,9,kumo,p2_all,default,0.5000,0.4877,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,B-P2-all,10,kumo,p2_all,default,0.5000,0.4867,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,1,kumo,p2_all,default,0.0132,0.2238,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,2,kumo,p2_all,default,0.0157,0.2559,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,3,kumo,p2_all,default,0.0330,0.1697,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,4,kumo,p2_all,default,0.0096,0.2652,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,5,kumo,p2_all,default,0.0107,0.2616,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,6,kumo,p2_all,default,0.0164,0.2316,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,7,kumo,p2_all,default,0.0242,0.2064,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,8,kumo,p2_all,default,0.0203,0.2549,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,9,kumo,p2_all,default,0.0121,0.2522,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,kumo,P3-Threshold/B-P2-all,10,kumo,p2_all,default,0.0129,0.2430,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,1,svm,p2_all,default,0.0000,0.3114,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,2,svm,p2_all,default,0.0000,0.3672,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,3,svm,p2_all,default,0.0000,0.2597,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,4,svm,p2_all,default,0.0000,0.3380,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,5,svm,p2_all,default,0.0000,0.3553,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,6,svm,p2_all,default,0.0000,0.2112,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,7,svm,p2_all,default,0.0000,0.3186,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,8,svm,p2_all,default,0.0000,0.3369,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,9,svm,p2_all,default,0.0000,0.3383,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,B-P2-all,10,svm,p2_all,default,0.0000,0.3226,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,1,svm,p2_all,default,-0.8484,0.2214,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,2,svm,p2_all,default,-0.6817,0.2505,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,3,svm,p2_all,default,-0.6186,0.1742,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,4,svm,p2_all,default,-0.6563,0.2424,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,5,svm,p2_all,default,-0.6450,0.2573,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,6,svm,p2_all,default,-0.0934,0.1975,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,7,svm,p2_all,default,-0.7588,0.1930,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,8,svm,p2_all,default,-0.6383,0.2501,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,9,svm,p2_all,default,-0.6025,0.2475,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,svm,P3-Threshold/B-P2-all,10,svm,p2_all,default,-0.7211,0.2390,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,1,minirocket,p2_all,default,0.0000,0.2981,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,2,minirocket,p2_all,default,0.0000,0.3461,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,3,minirocket,p2_all,default,0.0000,0.2850,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,4,minirocket,p2_all,default,0.0000,0.3140,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,5,minirocket,p2_all,default,0.0000,0.2944,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,6,minirocket,p2_all,default,0.0000,0.2721,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,7,minirocket,p2_all,default,0.0000,0.2814,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,8,minirocket,p2_all,default,0.0000,0.2979,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,9,minirocket,p2_all,default,0.0000,0.3290,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,B-P2-all,10,minirocket,p2_all,default,0.0000,0.3071,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,1,minirocket,p2_all,default,-0.4270,0.1886,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,2,minirocket,p2_all,default,-0.4866,0.2083,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,3,minirocket,p2_all,default,-0.3742,0.1881,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,4,minirocket,p2_all,default,-0.4188,0.1942,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,5,minirocket,p2_all,default,-0.4700,0.2083,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,6,minirocket,p2_all,default,-0.2583,0.1895,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,7,minirocket,p2_all,default,-0.2935,0.1995,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,8,minirocket,p2_all,default,-0.5332,0.2211,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,9,minirocket,p2_all,default,-0.4603,0.2154,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,minirocket,P3-Threshold/B-P2-all,10,minirocket,p2_all,default,-0.2992,0.2045,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,1,knn_dtw,p2_all,default,0.5000,0.1839,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,2,knn_dtw,p2_all,default,0.5000,0.1949,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,3,knn_dtw,p2_all,default,0.5000,0.1440,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,4,knn_dtw,p2_all,default,0.5000,0.1877,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,5,knn_dtw,p2_all,default,0.5000,0.1986,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,6,knn_dtw,p2_all,default,0.5000,0.2336,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,7,knn_dtw,p2_all,default,0.5000,0.1672,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,8,knn_dtw,p2_all,default,0.5000,0.1892,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,9,knn_dtw,p2_all,default,0.5000,0.2066,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,B-P2-all,10,knn_dtw,p2_all,default,0.5000,0.1773,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,1,knn_dtw,p2_all,default,0.5543,0.1729,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,2,knn_dtw,p2_all,default,0.5152,0.1905,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,3,knn_dtw,p2_all,default,0.5103,0.1407,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,4,knn_dtw,p2_all,default,0.5428,0.1724,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,5,knn_dtw,p2_all,default,0.5698,0.1790,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,6,knn_dtw,p2_all,default,0.6298,0.1835,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,7,knn_dtw,p2_all,default,0.5787,0.1548,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,8,knn_dtw,p2_all,default,0.4815,0.1773,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,9,knn_dtw,p2_all,default,0.4632,0.1925,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,knn_dtw,P3-Threshold/B-P2-all,10,knn_dtw,p2_all,default,0.5725,0.1697,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,1,moment,p2_all,default,0.0000,0.3293,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,2,moment,p2_all,default,0.0000,0.3682,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,3,moment,p2_all,default,0.0000,0.3403,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,4,moment,p2_all,default,0.0000,0.3365,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,5,moment,p2_all,default,0.0000,0.3477,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,6,moment,p2_all,default,0.0000,0.3564,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,7,moment,p2_all,default,0.0000,0.3263,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,8,moment,p2_all,default,0.0000,0.3752,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,9,moment,p2_all,default,0.0000,0.3553,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,B-P2-all,10,moment,p2_all,default,0.0000,0.3436,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,1,moment,p2_all,default,-0.0458,0.3248,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,2,moment,p2_all,default,-0.0183,0.3576,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,3,moment,p2_all,default,0.1085,0.3307,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,4,moment,p2_all,default,-0.1185,0.3258,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,5,moment,p2_all,default,-0.0209,0.3436,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,6,moment,p2_all,default,-0.1295,0.3226,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,7,moment,p2_all,default,0.1593,0.3180,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,8,moment,p2_all,default,-0.1397,0.3603,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,9,moment,p2_all,default,-0.0442,0.3398,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,moment,P3-Threshold/B-P2-all,10,moment,p2_all,default,-0.0678,0.3290,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,1,mantis,p2_all,default,0.0000,0.3214,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,2,mantis,p2_all,default,0.0000,0.3950,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,3,mantis,p2_all,default,0.0000,0.3662,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,4,mantis,p2_all,default,0.0000,0.3487,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,5,mantis,p2_all,default,0.0000,0.3736,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,6,mantis,p2_all,default,0.0000,0.3883,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,7,mantis,p2_all,default,0.0000,0.3025,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,8,mantis,p2_all,default,0.0000,0.3613,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,9,mantis,p2_all,default,0.0000,0.3463,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,B-P2-all,10,mantis,p2_all,default,0.0000,0.3270,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,1,mantis,p2_all,default,-0.4864,0.1738,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,2,mantis,p2_all,default,-0.5170,0.1991,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,3,mantis,p2_all,default,-0.5387,0.1506,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,4,mantis,p2_all,default,-0.4958,0.1763,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,5,mantis,p2_all,default,-0.4973,0.1919,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,6,mantis,p2_all,default,-0.5169,0.1975,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,7,mantis,p2_all,default,-0.4292,0.1553,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,8,mantis,p2_all,default,-0.5332,0.1769,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,9,mantis,p2_all,default,-0.5144,0.2028,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,mantis,P3-Threshold/B-P2-all,10,mantis,p2_all,default,-0.4596,0.1674,1,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,1,knn,p2_all,default,0.4885,0.1711,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,2,knn,p2_all,default,0.4416,0.1864,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,3,linear,p2_all,default,0.3394,0.1357,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,4,knn,p2_all,default,0.4853,0.1615,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,5,knn_dtw,p2_all,default,0.5698,0.1790,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,6,knn,p2_all,default,0.6455,0.1460,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,7,knn,p2_all,default,0.5181,0.1466,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,8,mantis,p2_all,default,-0.5332,0.1769,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,9,knn,p2_all,default,0.4270,0.1819,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+fog,chosen,P3-Full,10,mantis,p2_all,default,-0.4596,0.1674,10,15,RH2m V10 C_L dT2m_3h LTS925 Un10 S_sun RH2m_max3h DTd_min3h V10_mean3h dV100_10 C_LW3h R6h q925 T2mL_TskS,{}
+hwe,linear,B-P2-all,1,linear,p2_all,default,0.5000,0.0319,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,2,linear,p2_all,default,0.5000,0.0296,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,3,linear,p2_all,default,0.5000,0.0192,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,4,linear,p2_all,default,0.5000,0.0371,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,5,linear,p2_all,default,0.5000,0.0258,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,6,linear,p2_all,default,0.5000,0.0317,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,7,linear,p2_all,default,0.5000,0.0315,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,8,linear,p2_all,default,0.5000,0.0306,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,9,linear,p2_all,default,0.5000,0.0303,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,B-P2-all,10,linear,p2_all,default,0.5000,0.0320,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,1,linear,p2_all,default,0.6632,0.0234,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,2,linear,p2_all,default,0.6499,0.0224,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,3,linear,p2_all,default,0.7040,0.0100,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,4,linear,p2_all,default,0.6297,0.0316,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,5,linear,p2_all,default,0.5764,0.0228,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,6,linear,p2_all,default,0.5345,0.0303,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,7,linear,p2_all,default,0.6565,0.0243,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,8,linear,p2_all,default,0.6463,0.0232,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,9,linear,p2_all,default,0.6101,0.0249,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,linear,P3-Threshold/B-P2-all,10,linear,p2_all,default,0.6992,0.0220,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,1,knn,p2_all,default,0.5000,0.0357,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,2,knn,p2_all,default,0.5000,0.0355,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,3,knn,p2_all,default,0.5000,0.0510,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,4,knn,p2_all,default,0.5000,0.0429,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,5,knn,p2_all,default,0.5000,0.0286,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,6,knn,p2_all,default,0.5000,0.1000,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,7,knn,p2_all,default,0.5000,0.0365,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,8,knn,p2_all,default,0.5000,0.0345,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,9,knn,p2_all,default,0.5000,0.0545,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,B-P2-all,10,knn,p2_all,default,0.5000,0.0361,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,1,knn,p2_all,default,0.5213,0.0345,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,2,knn,p2_all,default,0.5048,0.0353,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,3,knn,p2_all,default,0.3015,0.0356,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,4,knn,p2_all,default,0.6170,0.0369,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,5,knn,p2_all,default,0.5352,0.0273,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,6,knn,p2_all,default,0.2619,0.0502,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,7,knn,p2_all,default,0.5460,0.0343,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,8,knn,p2_all,default,0.5544,0.0321,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,9,knn,p2_all,default,0.4834,0.0366,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn,P3-Threshold/B-P2-all,10,knn,p2_all,default,0.5444,0.0340,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,1,lightgbm,p2_all,default,0.5000,0.0260,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,2,lightgbm,p2_all,default,0.5000,0.0331,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,3,lightgbm,p2_all,default,0.5000,0.3011,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,4,lightgbm,p2_all,default,0.5000,0.2649,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,5,lightgbm,p2_all,default,0.5000,0.0483,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,6,lightgbm,p2_all,default,0.5000,0.0316,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,7,lightgbm,p2_all,default,0.5000,0.0259,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,8,lightgbm,p2_all,default,0.5000,0.0341,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,9,lightgbm,p2_all,default,0.5000,0.0337,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,B-P2-all,10,lightgbm,p2_all,default,0.5000,0.0257,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,1,lightgbm,p2_all,default,0.5372,0.0250,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,2,lightgbm,p2_all,default,0.4578,0.0257,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,3,lightgbm,p2_all,default,0.4090,0.0697,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,4,lightgbm,p2_all,default,0.4982,0.0776,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,5,lightgbm,p2_all,default,0.3401,0.0341,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,6,lightgbm,p2_all,default,0.5254,0.0306,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,7,lightgbm,p2_all,default,0.6284,0.0214,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,8,lightgbm,p2_all,default,0.4910,0.0250,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,9,lightgbm,p2_all,default,0.4402,0.0262,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,lightgbm,P3-Threshold/B-P2-all,10,lightgbm,p2_all,default,0.5211,0.0248,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,1,realmlp,p2_all,default,0.5000,0.0236,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,2,realmlp,p2_all,default,0.5000,0.0232,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,3,realmlp,p2_all,default,0.5000,0.0126,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,4,realmlp,p2_all,default,0.5000,0.0327,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,5,realmlp,p2_all,default,0.5000,0.0545,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,6,realmlp,p2_all,default,0.5000,0.0275,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,7,realmlp,p2_all,default,0.5000,0.0233,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,8,realmlp,p2_all,default,0.5000,0.0220,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,9,realmlp,p2_all,default,0.5000,0.0319,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,B-P2-all,10,realmlp,p2_all,default,0.5000,0.0243,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,1,realmlp,p2_all,default,0.6952,0.0177,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,2,realmlp,p2_all,default,0.6788,0.0180,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,3,realmlp,p2_all,default,0.7400,0.0071,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,4,realmlp,p2_all,default,0.7148,0.0251,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,5,realmlp,p2_all,default,0.4484,0.0244,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,6,realmlp,p2_all,default,0.7166,0.0197,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,7,realmlp,p2_all,default,0.6467,0.0205,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,8,realmlp,p2_all,default,0.6376,0.0188,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,9,realmlp,p2_all,default,0.4047,0.0255,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,realmlp,P3-Threshold/B-P2-all,10,realmlp,p2_all,default,0.7287,0.0183,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,1,kumo,p2_all,default,0.5000,0.0249,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,2,kumo,p2_all,default,0.5000,0.0240,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,3,kumo,p2_all,default,0.5000,0.0115,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,4,kumo,p2_all,default,0.5000,0.0342,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,5,kumo,p2_all,default,0.5000,0.0346,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,6,kumo,p2_all,default,0.5000,0.0287,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,7,kumo,p2_all,default,0.5000,0.0261,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,8,kumo,p2_all,default,0.5000,0.0251,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,9,kumo,p2_all,default,0.5000,0.0253,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,B-P2-all,10,kumo,p2_all,default,0.5000,0.0264,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,1,kumo,p2_all,default,0.6171,0.0203,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,2,kumo,p2_all,default,0.5442,0.0215,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,3,kumo,p2_all,default,0.6548,0.0073,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,4,kumo,p2_all,default,0.6863,0.0252,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,5,kumo,p2_all,default,0.4947,0.0240,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,6,kumo,p2_all,default,0.5290,0.0271,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,7,kumo,p2_all,default,0.6277,0.0202,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,8,kumo,p2_all,default,0.5494,0.0224,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,9,kumo,p2_all,default,0.5150,0.0241,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,kumo,P3-Threshold/B-P2-all,10,kumo,p2_all,default,0.6235,0.0207,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,1,svm,p2_all,default,0.0000,0.0346,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,2,svm,p2_all,default,0.0000,0.0334,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,3,svm,p2_all,default,0.0000,0.0333,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,4,svm,p2_all,default,0.0000,0.0269,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,5,svm,p2_all,default,0.0000,0.0391,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,6,svm,p2_all,default,0.0000,0.0700,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,7,svm,p2_all,default,0.0000,0.0344,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,8,svm,p2_all,default,0.0000,0.0331,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,9,svm,p2_all,default,0.0000,0.0337,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,B-P2-all,10,svm,p2_all,default,0.0000,0.0345,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,1,svm,p2_all,default,-0.0808,0.0277,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,2,svm,p2_all,default,-0.0359,0.0261,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,3,svm,p2_all,default,-0.0106,0.0204,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,4,svm,p2_all,default,0.0539,0.0249,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,5,svm,p2_all,default,-0.0524,0.0191,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,6,svm,p2_all,default,-0.1818,0.0330,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,7,svm,p2_all,default,-0.0366,0.0267,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,8,svm,p2_all,default,-0.0838,0.0272,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,9,svm,p2_all,default,-0.0430,0.0257,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,svm,P3-Threshold/B-P2-all,10,svm,p2_all,default,-0.0233,0.0259,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,1,minirocket,p2_all,default,0.0000,0.0566,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,2,minirocket,p2_all,default,0.0000,0.0547,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,3,minirocket,p2_all,default,0.0000,0.0269,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,4,minirocket,p2_all,default,0.0000,0.0827,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,5,minirocket,p2_all,default,0.0000,0.0686,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,6,minirocket,p2_all,default,0.0000,0.0841,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,7,minirocket,p2_all,default,0.0000,0.0572,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,8,minirocket,p2_all,default,0.0000,0.0565,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,9,minirocket,p2_all,default,0.0000,0.0570,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,B-P2-all,10,minirocket,p2_all,default,0.0000,0.0560,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,1,minirocket,p2_all,default,0.0143,0.0559,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,2,minirocket,p2_all,default,0.0735,0.0518,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,3,minirocket,p2_all,default,-0.0939,0.0171,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,4,minirocket,p2_all,default,-0.4562,0.0692,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,5,minirocket,p2_all,default,-0.4145,0.0432,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,6,minirocket,p2_all,default,-0.4915,0.0593,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,7,minirocket,p2_all,default,0.3658,0.0526,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,8,minirocket,p2_all,default,0.0990,0.0522,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,9,minirocket,p2_all,default,0.1951,0.0499,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,minirocket,P3-Threshold/B-P2-all,10,minirocket,p2_all,default,0.1240,0.0508,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,1,knn_dtw,p2_all,default,0.5000,0.0591,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,2,knn_dtw,p2_all,default,0.5000,0.0575,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,3,knn_dtw,p2_all,default,0.5000,0.0296,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,4,knn_dtw,p2_all,default,0.5000,0.0503,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,5,knn_dtw,p2_all,default,0.5000,0.0542,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,6,knn_dtw,p2_all,default,0.5000,0.0724,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,7,knn_dtw,p2_all,default,0.5000,0.0600,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,8,knn_dtw,p2_all,default,0.5000,0.0581,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,9,knn_dtw,p2_all,default,0.5000,0.0582,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,B-P2-all,10,knn_dtw,p2_all,default,0.5000,0.0594,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,1,knn_dtw,p2_all,default,0.5933,0.0522,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,2,knn_dtw,p2_all,default,0.5850,0.0505,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,3,knn_dtw,p2_all,default,0.5470,0.0261,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,4,knn_dtw,p2_all,default,0.4783,0.0369,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,5,knn_dtw,p2_all,default,0.5623,0.0507,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,6,knn_dtw,p2_all,default,0.2416,0.0490,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,7,knn_dtw,p2_all,default,0.6021,0.0522,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,8,knn_dtw,p2_all,default,0.6143,0.0502,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,9,knn_dtw,p2_all,default,0.5834,0.0523,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,knn_dtw,P3-Threshold/B-P2-all,10,knn_dtw,p2_all,default,0.6144,0.0507,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,1,moment,p2_all,default,0.0000,0.1806,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,2,moment,p2_all,default,0.0000,0.1817,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,3,moment,p2_all,default,0.0000,0.1299,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,4,moment,p2_all,default,0.0000,0.2300,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,5,moment,p2_all,default,0.0000,0.2104,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,6,moment,p2_all,default,0.0000,0.2209,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,7,moment,p2_all,default,0.0000,0.1828,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,8,moment,p2_all,default,0.0000,0.1827,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,9,moment,p2_all,default,0.0000,0.1826,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,B-P2-all,10,moment,p2_all,default,0.0000,0.1825,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,1,moment,p2_all,default,0.0046,0.1801,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,2,moment,p2_all,default,0.0569,0.1733,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,3,moment,p2_all,default,0.1981,0.1103,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,4,moment,p2_all,default,-0.0706,0.2146,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,5,moment,p2_all,default,-0.1619,0.1895,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,6,moment,p2_all,default,-0.2282,0.1936,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,7,moment,p2_all,default,0.0537,0.1751,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,8,moment,p2_all,default,0.0899,0.1695,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,9,moment,p2_all,default,0.0695,0.1719,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,moment,P3-Threshold/B-P2-all,10,moment,p2_all,default,0.0910,0.1704,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,1,mantis,p2_all,default,0.0000,0.1546,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,2,mantis,p2_all,default,0.0000,0.1523,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,3,mantis,p2_all,default,0.0000,0.1329,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,4,mantis,p2_all,default,0.0000,0.2184,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,5,mantis,p2_all,default,0.0000,0.1449,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,6,mantis,p2_all,default,0.0000,0.1632,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,7,mantis,p2_all,default,0.0000,0.1548,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,8,mantis,p2_all,default,0.0000,0.1441,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,9,mantis,p2_all,default,0.0000,0.1539,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,B-P2-all,10,mantis,p2_all,default,0.0000,0.1537,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,1,mantis,p2_all,default,-0.3321,0.0587,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,2,mantis,p2_all,default,-0.3507,0.0581,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,3,mantis,p2_all,default,-0.3240,0.0459,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,4,mantis,p2_all,default,-0.3435,0.0772,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,5,mantis,p2_all,default,-0.3621,0.0542,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,6,mantis,p2_all,default,-0.3836,0.0591,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,7,mantis,p2_all,default,-0.2583,0.0612,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,8,mantis,p2_all,default,-0.3350,0.0558,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,9,mantis,p2_all,default,-0.3339,0.0584,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,mantis,P3-Threshold/B-P2-all,10,mantis,p2_all,default,-0.2616,0.0602,1,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,1,realmlp,p2_all,default,0.6952,0.0177,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,2,realmlp,p2_all,default,0.6788,0.0180,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,3,realmlp,p2_all,default,0.7400,0.0071,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,4,svm,p2_all,default,0.0539,0.0249,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,5,svm,p2_all,default,-0.0524,0.0191,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,6,realmlp,p2_all,default,0.7166,0.0197,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,7,kumo,p2_all,default,0.6277,0.0202,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,8,realmlp,p2_all,default,0.6376,0.0188,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,9,kumo,p2_all,default,0.5150,0.0241,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
+hwe,chosen,P3-Full,10,realmlp,p2_all,default,0.7287,0.0183,10,13,V10 G10 V100 V925 dp_3h dp_6h G10_max3h V925_mean3h dV925_10 LTS925 gradp_syn Vg zeta850,{}
